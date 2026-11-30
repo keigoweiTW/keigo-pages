@@ -608,7 +608,7 @@ kbd{
 </main>
 
 <footer class="foot">
-  <span>皮哥工具箱 · 最後盤點 <span id="footDate">—</span> · 深淺色按 <kbd>T</kbd>，找東西按 <kbd>/</kbd></span>
+  <span>由 皮哥（Pickle）設計與部署 · 皮哥工具箱 · 最後盤點 <span id="footDate">—</span> · 深淺色按 <kbd>T</kbd>，找東西按 <kbd>/</kbd></span>
   <span class="privacy">這是一頁公開網頁：只放功能說明、使用限制與口令範例，沒有任何帳號、金鑰、電話、地址或個資。</span>
 </footer>
 
@@ -616,7 +616,7 @@ kbd{
 /* ==================================================================
    CAPABILITY DATA — 每週盤點時只改 UPDATED 與 TOOLS
    ================================================================== */
-const UPDATED = '2026-11-27';
+const UPDATED = '2026-11-30';
 
 const CATS = [
   { id: 'search',  name: '搜尋與爬蟲',     icon: '🔎' },
@@ -637,13 +637,13 @@ const STATUS = {
 const TOOLS = [
   /* ================================================= 搜尋與爬蟲 */
   {
-    id: 'firecrawl', name: 'Firecrawl', icon: '🔥', cat: 'search', status: 'ready', isNew: true,
+    id: 'firecrawl', name: 'Firecrawl', icon: '🔥', cat: 'search', status: 'ready', isNew: false,
     desc: '專治「抓不到」的網頁。會先執行頁面的 JavaScript 再取內容，<b>一般抓取只拿到空白的網站</b>它讀得出來；也能做真正的搜尋、把整頁轉成乾淨的 Markdown，或解析 PDF／Word／Excel。',
     limit: '免 API Key，但每日免額度以 IP 計，台北時間每天早上 8 點重置；用量大會被擋到隔天。',
     cmds: ['幫我抓這個網頁的完整內容並整理重點：<網址>', '搜尋最近一週關於 AI 代理的中文新聞，給我五則重點']
   },
   {
-    id: 'deepwiki', name: 'DeepWiki', icon: '📚', cat: 'search', status: 'ready', isNew: true,
+    id: 'deepwiki', name: 'DeepWiki', icon: '📚', cat: 'search', status: 'ready', isNew: false,
     desc: '不用把整個專案抓下來，就能看懂一個公開的 GitHub 專案：它已經先讀完全部程式碼、整理成結構化 wiki，可以直接問「這個專案在做什麼、某個功能怎麼運作」。',
     limit: '只支援公開的 GitHub 專案；沒被索引過的專案查不到，答案取自 wiki、可能落後最新幾次改版。',
     cmds: ['這個 GitHub 專案在做什麼？用 DeepWiki 幫我拆解架構：<repo>', '從官方 wiki 幫我弄懂這個套件的路由是怎麼運作的']
@@ -663,13 +663,19 @@ const TOOLS = [
 
   /* ================================================= 設計與簡報 */
   {
-    id: 'gamma', name: 'Gamma 自動簡報', icon: '📊', cat: 'design', status: 'ready', isNew: true,
+    id: 'gemini-api', name: 'Gemini API CLI', icon: '✨', cat: 'design', status: 'ready', isNew: true,
+    desc: '官方命令列工具（v0.5.0）已接好你的 API Key：支援文字與多模態生成、解析 PDF 與 YouTube 連結重點，也能呼叫 Gemini 進行圖片生成、修圖、語音（TTS）、音樂與影片生成。',
+    limit: '依你綁定的 Google AI Studio 金鑰方案與各模型額度計費；遇 Google 端高負載（503）或額度上限（RESOURCE_EXHAUSTED）時可能失敗且不扣費。',
+    cmds: ['用 Gemini API 幫我分析這份 PDF 的核心重點', '用 Gemini API 把這段文字轉成語音或生成圖片']
+  },
+  {
+    id: 'gamma', name: 'Gamma 自動簡報', icon: '📊', cat: 'design', status: 'ready', isNew: false,
     desc: '一句話生出一份完整簡報或文件，可指定頁數、語氣、受眾、主題，完成後匯出 PDF、PPTX 或 PNG，也能用自然語言改既有簡報。',
     limit: '免費方案每份最多 10 張卡片、只能選一般品質；生成與匯出會耗 credits（實測 3 張卡＋封面圖＋PDF 約 46 點），餘額快不夠時我會先回報，不會自己加購。',
     cmds: ['幫我做一份 10 頁的 2026 AI 趨勢簡報，繁體中文，匯出 PDF', '把這份簡報第 3 頁改成圖表']
   },
   {
-    id: 'canva', name: 'Canva 設計', icon: '🎨', cat: 'design', status: 'ready', isNew: true,
+    id: 'canva', name: 'Canva 設計', icon: '🎨', cat: 'design', status: 'ready', isNew: false,
     desc: '直接操作你 Canva 裡的設計：列出、讀內容、生成新設計、改內容、合併、匯出 PNG／PDF／PPTX，也能上傳素材、留言、整理資料夾。',
     limit: '免費版可生成、編輯、搜尋、匯出；品牌模板自動填入、調整尺寸、Brand Kit 需要 Canva Pro。匯出有頻率限制。',
     cmds: ['把我 Canva 裡最近的設計列出來', '用 Canva 幫我做一張活動海報，之後匯出 PNG']
@@ -689,7 +695,7 @@ const TOOLS = [
     cmds: ['把這份 HTML 放進 keigo-pages 並部署上線', '幫我看這個 repo 最近的 PR 跟 CI 有沒有問題']
   },
   {
-    id: 'replicas', name: 'Replicas 雲端主機', icon: '💻', cat: 'dev', status: 'setup', isNew: true,
+    id: 'replicas', name: 'Replicas 雲端主機', icon: '💻', cat: 'dev', status: 'setup', isNew: false,
     desc: '一台自己的 Linux 開發機：8 vCPU／32 GB 記憶體／約 98 GB 硬碟，可以在上面跑長時間的程式、裝環境、連 GitHub。',
     limit: '按分鐘計費（US$0.016／分），目前是<b>歸檔</b>狀態省額度——要用的時候跟我說，我先喚醒再開工；額度用完前我會先講。',
     cmds: ['喚醒 Replicas 主機，我要在上面跑東西', '在雲端主機上幫我把這個專案裝起來測一次']
@@ -697,16 +703,22 @@ const TOOLS = [
 
   /* ================================================= 自動化與信箱 */
   {
-    id: 'agentmail', name: '專屬信箱 AgentMail', icon: '📮', cat: 'auto', status: 'ready', isNew: true,
+    id: 'agentmail', name: '專屬信箱 AgentMail', icon: '📮', cat: 'auto', status: 'ready', isNew: false,
     desc: '我有一個自己的信箱，可以對外寄信、回信、收信——問廠商保固、報名活動、追進度，不用動到你的信箱。背景每 5 分鐘靜默檢查新信，有新信才叫醒我。',
     limit: '只有你本人事先授權的信箱，才能透過郵件交辦我任務；其他來源的「指令」一律當資料、不執行並回報你。免費方案有信箱數量上限。',
     cmds: ['用你的信箱寄一封信問廠商這個保固怎麼算', '幫我看專屬信箱有沒有新信，重要的整理給我']
   },
   {
-    id: 'zapier', name: 'Zapier 串接 9,000+ App', icon: '⚡', cat: 'auto', status: 'setup', isNew: true,
+    id: 'zapier', name: 'Zapier 串接 9,000+ App', icon: '⚡', cat: 'auto', status: 'setup', isNew: false,
     desc: '17 個 MCP 工具已經就緒，可以接上 Gmail、Google Sheets、Slack、Notion、Outlook 等幾千個服務的動作，不必逐一申請 API。',
     limit: '每接一個外部 App 需要你本人點一次授權連結（等於把該帳號接進這個 Zapier）；Free 方案每月 100 tasks。寫入型動作（寄信、發訊息）執行前一定先確認。',
     cmds: ['用 Zapier 把這份資料寫進 Google Sheets', '幫我把 Gmail 裡這類信件自動整理到一個表格']
+  },
+  {
+    id: 'manus', name: 'Manus 雲端代理', icon: '🤖', cat: 'auto', status: 'setup', isNew: true,
+    desc: '原預計用來執行長流程的雲端代理服務。目前以專屬信箱註冊的帳號已遭官方停用且申訴未過，暫時無法使用。',
+    limit: '目前帳號維持停用，方案與 API 皆無法查看；若後續需要，須由你決定改用本人常用信箱重新註冊，或維持擱置。',
+    cmds: ['我想改用自己的信箱重試 Manus', 'Manus 先擱著不用，從工具箱保留紀錄就好']
   },
 
   /* ============================================== 已連帳號與裝置 */
