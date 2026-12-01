@@ -13,7 +13,7 @@ var t=(s==='dark'||s==='light')?s:(window.matchMedia&&window.matchMedia('(prefer
 document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
 :root{
   --maxw:880px;
   --font:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -97,13 +97,11 @@ html[data-theme="light"] .toggle__lbl--light{display:none}
   transition:border-color .2s,color .2s,background-color .2s}
 .secnav a:hover{border-color:var(--accent);color:var(--text)}
 .secnav a b{color:var(--accent);font-weight:800}
-.secnav a.is-tpl{background:transparent;border-color:var(--line)}
-.secnav__sep{flex:0 0 auto;width:1px;margin:4px 4px;background:var(--line-strong)}
 
 /* ---------------------------------------------------------------------- main */
 main{flex:1 0 auto;width:100%;max-width:var(--maxw);margin:0 auto;padding:42px 20px 8px}
 .hero{position:relative;margin:0 0 26px}
-.hero::before{content:"";position:absolute;inset:-90px -40vw 0;background:var(--glow);
+.hero::before{content:"";position:absolute;inset:-90px -20px 0;background:var(--glow);
   pointer-events:none;z-index:-1}
 .hero__kicker{display:inline-block;margin:0 0 16px;padding:5px 12px;border-radius:999px;
   background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:800;
@@ -296,7 +294,7 @@ kbd{display:inline-block;padding:1px 6px;margin:0 1px;border:1px solid var(--lin
   </div>
 </header>
 
-<div class="secnav"><div class="secnav__inner"><a href="#sec0" title="名詞與範圍"><b>0</b>名詞與範圍</a><a href="#secA" title="研究摘要"><b>A</b>研究摘要</a><a href="#secB" title="實作案例索引"><b>B</b>實作案例索引</a><a href="#secC" title="可直接貼用的模板"><b>C</b>可直接貼用的模板</a><a href="#secD" title="Spaces 建立攻略"><b>D</b>Spaces 建立攻略</a><a href="#secE" title="搜尋覆蓋與限制"><b>E</b>搜尋覆蓋與限制</a><a href="#secF" title="一頁式結論"><b>F</b>一頁式結論</a><span class="secnav__sep" aria-hidden="true"></span><a class="is-tpl" href="#tpl1" title="C1 旅遊行程手冊">C1</a><a class="is-tpl" href="#tpl2" title="C2 晨間儀表板">C2</a><a class="is-tpl" href="#tpl3" title="C3 專案／研究追蹤">C3</a><a class="is-tpl" href="#tpl4" title="C4 選題庫 → 草稿">C4</a><a class="is-tpl" href="#tpl5" title="C5 訂閱與帳單">C5</a><a class="is-tpl" href="#tpl6" title="C6 定期資訊追蹤">C6</a><a class="is-tpl" href="#tpl7" title="C7 素材資料庫">C7</a><a class="is-tpl" href="#tpl8" title="C8 每日單字遊戲">C8</a></div></div>
+<div class="secnav"><div class="secnav__inner"><a href="#sec0" title="名詞與範圍"><b>0</b>名詞與範圍</a><a href="#secA" title="研究摘要"><b>A</b>研究摘要</a><a href="#secB" title="實作案例索引"><b>B</b>實作案例索引</a><a href="#secC" title="可直接貼用的模板"><b>C</b>可直接貼用的模板</a><a href="#secD" title="Spaces 建立攻略"><b>D</b>Spaces 建立攻略</a><a href="#secE" title="搜尋覆蓋與限制"><b>E</b>搜尋覆蓋與限制</a><a href="#secF" title="一頁式結論"><b>F</b>一頁式結論</a></div></div>
 
 <main>
   <article>
