@@ -158,6 +158,20 @@ tr:last-child td{border-bottom:0}
 td b{font-family:var(--mono);font-weight:700}
 td.num{font-family:var(--mono);white-space:nowrap}
 
+@media(max-width:600px){
+  .tablewrap{overflow:visible;border:0;background:transparent;box-shadow:none;border-radius:0}
+  table{min-width:0;width:100%;font-size:13px}
+  thead{display:none}
+  tbody,tr,td{display:block;width:100%}
+  tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;box-shadow:var(--shadow)}
+  td{border:0;padding:1px 0;font-size:13px}
+  td+td{margin-top:5px}
+  td[data-label]::before{content:attr(data-label);display:block;font-size:10.5px;letter-spacing:.06em;color:var(--faint);font-weight:800;margin-bottom:1px}
+  td:first-child{font-size:15px;font-weight:800;margin-bottom:3px}
+  td:first-child:empty{display:none}
+  td.num{font-size:14px}
+}
+
 /* ---------- grid cards ---------- */
 .grid{display:grid;gap:10px}
 @media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
@@ -258,24 +272,24 @@ footer .sig{margin-top:6px;font-weight:800;color:var(--text)}
         </thead>
         <tbody>
           <tr>
-            <td>去程</td><td class="num">09:23 → 10:08</td>
-            <td>北投站 1 號入口 → 淡水信義線（往廣慈／奉天宮）12 站到台北車站 → 站內轉乘約 4 分 → 板南線（往南港展覽館）5 站 → 國父紀念館站 4 號出口</td>
-            <td class="num">$40／人</td>
+            <td>去程</td><td class="num" data-label="時間">09:23 → 10:08</td>
+            <td data-label="路線">北投站 1 號入口 → 淡水信義線（往廣慈／奉天宮）12 站到台北車站 → 站內轉乘約 4 分 → 板南線（往南港展覽館）5 站 → 國父紀念館站 4 號出口</td>
+            <td class="num" data-label="票價">$40／人</td>
           </tr>
           <tr>
-            <td>步行進園</td><td class="num">10:08 → 10:17</td>
-            <td>4 號出口沿光復南路往北，約 600 m／9 分鐘到東向製菸工廠</td>
-            <td class="num">—</td>
+            <td>步行進園</td><td class="num" data-label="時間">10:08 → 10:17</td>
+            <td data-label="路線">4 號出口沿光復南路往北，約 600 m／9 分鐘到東向製菸工廠</td>
+            <td class="num" data-label="—">—</td>
           </tr>
           <tr>
-            <td>回程</td><td class="num">19:35 → 20:24</td>
-            <td>Garden City 步行 10 分到市政府站 2 號入口 → 板南線（往頂埔）6 站到台北車站 → 淡水信義線（往北投）12 站 → 北投站 1 號出口</td>
-            <td class="num">$40／人</td>
+            <td>回程</td><td class="num" data-label="時間">19:35 → 20:24</td>
+            <td data-label="路線">Garden City 步行 10 分到市政府站 2 號入口 → 板南線（往頂埔）6 站到台北車站 → 淡水信義線（往北投）12 站 → 北投站 1 號出口</td>
+            <td class="num" data-label="票價">$40／人</td>
           </tr>
           <tr>
-            <td>合計</td><td class="num">全程 46–49 分／趟</td>
-            <td>三人來回 <b>240 元</b>（悠遊卡直接嗶）</td>
-            <td class="num">—</td>
+            <td>合計</td><td class="num" data-label="時間">全程 46–49 分／趟</td>
+            <td data-label="路線">三人來回 <b>240 元</b>（悠遊卡直接嗶）</td>
+            <td class="num" data-label="—">—</td>
           </tr>
         </tbody>
       </table>
@@ -288,24 +302,24 @@ footer .sig{margin-top:6px;font-weight:800;color:var(--text)}
         </thead>
         <tbody>
           <tr>
-            <td>去程</td><td class="num">09:30 → 10:02</td>
-            <td>稻香路 → 大業路 → 洲美快速道路 → 環河南北快速道路 → 市民大道高架 → 光復南路出口 → 市民大道五段（嘟嘟房偶戲博物館站）</td>
-            <td class="num">16.7 km／32 分</td>
+            <td>去程</td><td class="num" data-label="時間">09:30 → 10:02</td>
+            <td data-label="路線">稻香路 → 大業路 → 洲美快速道路 → 環河南北快速道路 → 市民大道高架 → 光復南路出口 → 市民大道五段（嘟嘟房偶戲博物館站）</td>
+            <td class="num" data-label="距離">16.7 km／32 分</td>
           </tr>
           <tr>
-            <td>步行進園</td><td class="num">10:02 → 10:10</td>
-            <td>市民大道五段 99 號 B1 出場，經菸廠路約 500 m／7 分鐘到東向製菸工廠</td>
-            <td class="num">0.5 km</td>
+            <td>步行進園</td><td class="num" data-label="時間">10:02 → 10:10</td>
+            <td data-label="路線">市民大道五段 99 號 B1 出場，經菸廠路約 500 m／7 分鐘到東向製菸工廠</td>
+            <td class="num" data-label="距離">0.5 km</td>
           </tr>
           <tr>
-            <td>回程</td><td class="num">19:35 → 20:06</td>
-            <td>忠孝東路 → 建國高架 → 國道 1 號（有過路費）→ 重慶北路 → 洲美快速道路 → 大業路 → 稻香路</td>
-            <td class="num">16.6 km／32 分</td>
+            <td>回程</td><td class="num" data-label="時間">19:35 → 20:06</td>
+            <td data-label="路線">忠孝東路 → 建國高架 → 國道 1 號（有過路費）→ 重慶北路 → 洲美快速道路 → 大業路 → 稻香路</td>
+            <td class="num" data-label="距離">16.6 km／32 分</td>
           </tr>
           <tr>
-            <td>備註</td><td class="num">回程約 20:06</td>
-            <td>週日 19:30 後建國高架與國道 1 號北向大致順暢；<b>過路費約 20 元內</b></td>
-            <td class="num">—</td>
+            <td>備註</td><td class="num" data-label="時間">回程約 20:06</td>
+            <td data-label="路線">週日 19:30 後建國高架與國道 1 號北向大致順暢；<b>過路費約 20 元內</b></td>
+            <td class="num" data-label="—">—</td>
           </tr>
         </tbody>
       </table>
@@ -667,12 +681,12 @@ footer .sig{margin-top:6px;font-weight:800;color:var(--text)}
           <tr><th>項目</th><th class="only-mrt">搭捷運版</th><th class="only-drive">開車自駕版</th><th>說明</th></tr>
         </thead>
         <tbody>
-          <tr><td>交通</td><td class="num only-mrt">240</td><td class="num only-drive">約 400（停車 380＋油資與過路費）</td><td>捷運三人來回；自駕以偶戲博物館站 40 元／時估</td></tr>
-          <tr><td>午餐</td><td colspan="2" class="num" style="text-align:left">700–900</td><td>誠品 B1 美食街，三人各點一份</td></tr>
-          <tr><td>晚餐</td><td colspan="2" class="num" style="text-align:left">1,000–1,800</td><td>B2 美食街約 600–800；7F 餐廳約 1,500 上下</td></tr>
-          <tr><td>禮物</td><td colspan="2" class="num" style="text-align:left">≤ 220</td><td>預算上限</td></tr>
-          <tr><td>門票</td><td colspan="2" class="num" style="text-align:left">0</td><td>《消失的法老》已購（Klook SNB329761）；松菸各檔期免費</td></tr>
-          <tr><td><b>小計</b></td><td class="num only-mrt"><b>2,000–3,200</b></td><td class="num only-drive"><b>2,200–3,400</b></td><td>不含臨時買的飲料、零食</td></tr>
+          <tr><td>交通</td><td class="num only-mrt" data-label="金額">240</td><td class="num only-drive" data-label="金額">約 400（停車 380＋油資與過路費）</td><td data-label="說明">捷運三人來回；自駕以偶戲博物館站 40 元／時估</td></tr>
+          <tr><td>午餐</td><td colspan="2" class="num" data-label="金額" style="text-align:left">700–900</td><td data-label="說明">誠品 B1 美食街，三人各點一份</td></tr>
+          <tr><td>晚餐</td><td colspan="2" class="num" data-label="金額" style="text-align:left">1,000–1,800</td><td data-label="說明">B2 美食街約 600–800；7F 餐廳約 1,500 上下</td></tr>
+          <tr><td>禮物</td><td colspan="2" class="num" data-label="金額" style="text-align:left">≤ 220</td><td data-label="說明">預算上限</td></tr>
+          <tr><td>門票</td><td colspan="2" class="num" data-label="金額" style="text-align:left">0</td><td data-label="說明">《消失的法老》已購（Klook SNB329761）；松菸各檔期免費</td></tr>
+          <tr><td><b>小計</b></td><td class="num only-mrt" data-label="金額"><b>2,000–3,200</b></td><td class="num only-drive" data-label="金額"><b>2,200–3,400</b></td><td data-label="說明">不含臨時買的飲料、零食</td></tr>
         </tbody>
       </table>
     </div>
