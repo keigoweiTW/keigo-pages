@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark" data-mode="mrt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="2026/12/13（日）松山文創園區＋遠東 Garden City 一日行程：搭捷運版與開車自駕版一鍵切換，含交通時間、停車攻略、減肥友善餐點與 220 元耶誕禮物清單。">
+<title>12/13 松菸・大巨蛋一日行程｜捷運版／自駕版</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<script>(function(){try{var t=localStorage.getItem('songshan-trip-theme');
+if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';}
+document.documentElement.setAttribute('data-theme',t);
+var m=localStorage.getItem('songshan-trip-mode');
+if(m==='drive'){document.documentElement.setAttribute('data-mode','drive');}}catch(e){}})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+:root{
+  --maxw:820px;
+  --font:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:18px;
+  --bar:64px;
+  --accent:#22d3b8;
+  --accent2:#f2b544;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1020;
+  --bg-glow:radial-gradient(760px 420px at 8% -8%,rgba(34,211,184,.20),transparent 70%),
+            radial-gradient(640px 360px at 96% 4%,rgba(242,181,68,.14),transparent 72%);
+  --surface:#121a2e;
+  --surface-2:#16203a;
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.20);
+  --text:#e9f0fb;
+  --dim:#a3b3cc;
+  --faint:#7d8ea8;
+  --chip:rgba(255,255,255,.06);
+  --shadow:0 20px 50px -28px rgba(0,0,0,.9);
+  --ok:#3ddc97; --warn:#ffbf55; --bad:#ff7a85;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f6f7fb;
+  --bg-glow:radial-gradient(720px 400px at 10% -10%,rgba(13,148,136,.14),transparent 70%),
+            radial-gradient(620px 340px at 94% 2%,rgba(214,152,36,.12),transparent 72%);
+  --surface:#ffffff;
+  --surface-2:#f1f4fa;
+  --line:rgba(16,24,40,.10);
+  --line-strong:rgba(16,24,40,.18);
+  --text:#111a2c;
+  --dim:#4c5a72;
+  --faint:#6b7891;
+  --chip:rgba(16,24,40,.05);
+  --shadow:0 18px 40px -30px rgba(16,24,40,.55);
+  --accent:#0d9488;
+  --accent2:#b57512;
+  --ok:#0f9d63; --warn:#b36b09; --bad:#c02b3a;
+}
+body{
+  margin:0;font-family:var(--font);color:var(--text);
+  background:var(--bg);background-image:var(--bg-glow);background-repeat:no-repeat;
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-bottom:40px;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar .row{max-width:var(--maxw);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.2px;font-size:15px;flex:1;min-width:0}
+.brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent);flex:none}
+.brand span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iconbtn{width:38px;height:38px;flex:none;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;display:grid;place-items:center}
+.iconbtn:active{transform:scale(.96)}
+
+/* ---------- mode switch ---------- */
+.modeswitch{position:sticky;top:59px;z-index:45;background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.modeswitch .inner{max-width:var(--maxw);margin:0 auto;padding:10px 16px 12px}
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:16px;
+  background:var(--surface-2);border:1px solid var(--line)}
+.seg button{
+  position:relative;z-index:2;appearance:none;border:0;background:transparent;color:var(--dim);
+  font-family:inherit;font-size:15px;font-weight:800;padding:11px 8px;border-radius:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:color .18s}
+.seg .thumb{position:absolute;z-index:1;top:5px;bottom:5px;left:5px;width:calc(50% - 8px);border-radius:12px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 88%,#fff 12%),color-mix(in srgb,var(--accent) 62%,#000 38%));
+  transition:transform .26s cubic-bezier(.22,1,.36,1);box-shadow:0 8px 20px -12px color-mix(in srgb,var(--accent) 80%,transparent)}
+html[data-mode="drive"] .seg .thumb{transform:translateX(calc(100% + 6px));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent2) 90%,#fff 10%),color-mix(in srgb,var(--accent2) 60%,#000 40%))}
+.seg button[aria-selected="true"]{color:#06121a}
+html[data-theme="light"] .seg button[aria-selected="true"]{color:#121a2c}
+html[data-mode="drive"] .seg button[aria-selected="true"]{color:#1b1204}
+
+/* ---------- hero ---------- */
+.hero{padding:22px 0 6px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);padding:5px 10px;border-radius:999px}
+h1{font-size:clamp(25px,7.2vw,38px);line-height:1.2;margin:12px 0 6px;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--accent);display:block;font-size:.62em;letter-spacing:0;margin-top:6px;color:var(--dim);font-weight:700}
+.lede{margin:8px 0 0;color:var(--dim);font-size:14.5px}
+.weather{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--text);
+  background:var(--chip);border:1px solid var(--line);padding:6px 11px;border-radius:999px;white-space:nowrap}
+
+/* ---------- key numbers ---------- */
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.key{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 10px;text-align:center;box-shadow:var(--shadow)}
+.key b{display:block;font-size:19px;font-family:var(--mono);letter-spacing:-.5px;line-height:1.25}
+.key small{display:block;color:var(--faint);font-size:11px;font-weight:700;margin-top:3px}
+
+/* ---------- sections ---------- */
+section{margin-top:26px}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+h2 .n{font-family:var(--mono);font-size:12px;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:8px;padding:2px 7px}
+.sub{color:var(--faint);font-size:13px;margin:0 0 12px}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:37px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--line-strong),var(--line))}
+.tl li{position:relative;padding:0 0 12px 58px}
+.tl .t{position:absolute;left:0;top:12px;width:44px;text-align:center;font-family:var(--mono);font-size:12px;
+  font-weight:700;color:var(--dim)}
+.tl .t.mut{color:var(--faint);opacity:.75}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 4px;font-size:15.5px;line-height:1.35}
+.card p{margin:5px 0 0;font-size:13.5px;color:var(--dim)}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--chip);color:var(--dim);border:1px solid var(--line)}
+.tag.hot{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 34%,transparent);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.tag.good{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 34%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 36%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+a.maplink{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:12.5px;font-weight:800;
+  color:var(--accent);text-decoration:none;border-bottom:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);padding-bottom:1px}
+a.maplink:hover{opacity:.8}
+
+/* ---------- mode visibility ---------- */
+html[data-mode="mrt"] .only-drive{display:none !important}
+html[data-mode="drive"] .only-mrt{display:none !important}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);background:var(--surface-2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td b{font-family:var(--mono);font-weight:700}
+td.num{font-family:var(--mono);white-space:nowrap}
+
+/* ---------- grid cards ---------- */
+.grid{display:grid;gap:10px}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.item h4{margin:0 0 3px;font-size:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.item .where{font-size:12px;color:var(--faint);font-weight:700}
+.item ul{margin:9px 0 0;padding-left:18px;font-size:13px;color:var(--dim)}
+.item li{margin:3px 0}
+.price{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--warn);
+  background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);
+  padding:2px 7px;border-radius:7px;white-space:nowrap}
+
+/* ---------- parking ---------- */
+.park{border-left:3px solid var(--accent2)}
+.park .rank{font-family:var(--mono);font-size:11px;font-weight:800;color:var(--accent2);letter-spacing:.08em}
+.park dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:9px 0 0;font-size:13px}
+.park dt{color:var(--faint);font-weight:700;white-space:nowrap}
+.park dd{margin:0;color:var(--dim)}
+
+/* ---------- callout ---------- */
+.callout{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:var(--surface);box-shadow:var(--shadow)}
+.callout.alert{border-color:color-mix(in srgb,var(--bad) 34%,transparent);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+.callout.tip{border-color:color-mix(in srgb,var(--accent) 32%,transparent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.callout h4{margin:0 0 6px;font-size:14.5px}
+.callout ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--dim)}
+.callout li{margin:4px 0}
+
+/* ---------- checklist ---------- */
+.check{display:grid;gap:8px}
+.check label{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;font-size:13.5px;cursor:pointer;box-shadow:var(--shadow)}
+.check input{margin:3px 0 0;width:17px;height:17px;accent-color:var(--accent);flex:none}
+.check input:checked + span{text-decoration:line-through;color:var(--faint)}
+
+/* ---------- footer ---------- */
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;text-align:center}
+footer b{color:var(--dim)}
+footer .sig{margin-top:6px;font-weight:800;color:var(--text)}
+.note{font-size:11.5px;color:var(--faint);margin-top:10px;line-height:1.65}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="row">
+    <div class="brand"><span class="dot"></span><span>12/13 松菸・大巨蛋一日行程</span></div>
+    <button class="iconbtn" id="themeBtn" aria-label="切換深／淺色" title="切換深／淺色">◐</button>
+  </div>
+</div>
+
+<div class="modeswitch">
+  <div class="inner">
+    <div class="seg" role="tablist" aria-label="交通版本切換">
+      <div class="thumb" aria-hidden="true"></div>
+      <button role="tab" id="tabMrt" aria-selected="true" data-set="mrt">🚇 搭捷運版</button>
+      <button role="tab" id="tabDrive" aria-selected="false" data-set="drive">🚗 開車自駕版</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="kicker">2026 / 12 / 13　星期日</span>
+    <h1>消失的法老 → 咒術迴戰 → 大巨蛋
+      <em>一家三口・松山文創園區＋遠東 Garden City 一日</em>
+    </h1>
+    <p class="lede">《消失的法老》11:00 場次（11:00 前 15 分鐘報到，Klook 訂單 SNB329761，假日單人票 ×3）。行程依「看展 → 減肥友善午餐 → 園區快閃與市集 → 遠東 Garden City 逛街晚餐 → 回北投」排，兩個版本交通與停車各自獨立。</p>
+    <div class="weather">
+      <span class="pill">🌤 信義區 20–28°C</span>
+      <span class="pill">☁️ 晴時多雲</span>
+      <span class="pill">🌧 降雨 20%</span>
+      <span class="pill">👟 全天步行約 4–5 km</span>
+    </div>
+
+    <div class="keys only-mrt">
+      <div class="key"><b>09:20</b><small>捷運北投站到站</small></div>
+      <div class="key"><b>10:45</b><small>展場報到</small></div>
+      <div class="key"><b>20:24</b><small>回抵北投站</small></div>
+    </div>
+    <div class="keys only-drive">
+      <div class="key"><b>09:30</b><small>全聯稻香店出發</small></div>
+      <div class="key"><b>10:45</b><small>展場報到</small></div>
+      <div class="key"><b>20:06</b><small>回抵全聯稻香店</small></div>
+    </div>
+  </header>
+
+  <!-- ===== 交通 ===== -->
+  <section>
+    <h2><span class="n">01</span>交通與時間（實查）</h2>
+    <p class="sub only-mrt">捷運北投站 ⇄ 國父紀念館站，Google Maps 12/13 當日時刻表實查。</p>
+    <p class="sub only-drive">全聯福利中心北投稻香店 ⇄ 松菸，週日行車時間實查（含高架）。</p>
+
+    <div class="tablewrap only-mrt">
+      <table>
+        <thead>
+          <tr><th>行程</th><th>時間</th><th>路線</th><th>票價</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>去程</td><td class="num">09:23 → 10:08</td>
+            <td>北投站 1 號入口 → 淡水信義線（往廣慈／奉天宮）12 站到台北車站 → 站內轉乘約 4 分 → 板南線（往南港展覽館）5 站 → 國父紀念館站 4 號出口</td>
+            <td class="num">$40／人</td>
+          </tr>
+          <tr>
+            <td>步行進園</td><td class="num">10:08 → 10:17</td>
+            <td>4 號出口沿光復南路往北，約 600 m／9 分鐘到東向製菸工廠</td>
+            <td class="num">—</td>
+          </tr>
+          <tr>
+            <td>回程</td><td class="num">19:35 → 20:24</td>
+            <td>Garden City 步行 10 分到市政府站 2 號入口 → 板南線（往頂埔）6 站到台北車站 → 淡水信義線（往北投）12 站 → 北投站 1 號出口</td>
+            <td class="num">$40／人</td>
+          </tr>
+          <tr>
+            <td>合計</td><td class="num">全程 46–49 分／趟</td>
+            <td>三人來回 <b>240 元</b>（悠遊卡直接嗶）</td>
+            <td class="num">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tablewrap only-drive">
+      <table>
+        <thead>
+          <tr><th>行程</th><th>時間</th><th>路線</th><th>距離</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>去程</td><td class="num">09:30 → 10:02</td>
+            <td>稻香路 → 大業路 → 洲美快速道路 → 環河南北快速道路 → 市民大道高架 → 光復南路出口 → 市民大道五段（嘟嘟房偶戲博物館站）</td>
+            <td class="num">16.7 km／32 分</td>
+          </tr>
+          <tr>
+            <td>步行進園</td><td class="num">10:02 → 10:10</td>
+            <td>市民大道五段 99 號 B1 出場，經菸廠路約 500 m／7 分鐘到東向製菸工廠</td>
+            <td class="num">0.5 km</td>
+          </tr>
+          <tr>
+            <td>回程</td><td class="num">19:35 → 20:06</td>
+            <td>忠孝東路 → 建國高架 → 國道 1 號（有過路費）→ 重慶北路 → 洲美快速道路 → 大業路 → 稻香路</td>
+            <td class="num">16.6 km／32 分</td>
+          </tr>
+          <tr>
+            <td>備註</td><td class="num">回程約 20:06</td>
+            <td>週日 19:30 後建國高架與國道 1 號北向大致順暢；<b>過路費約 20 元內</b></td>
+            <td class="num">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 時間軸 ===== -->
+  <section>
+    <h2><span class="n">02</span>行程時間軸</h2>
+    <p class="sub">灰色時間是「另一個版本」的對照，切換版本會同步換掉。</p>
+
+    <ul class="tl">
+      <li>
+        <span class="t only-mrt">09:10</span><span class="t only-drive">09:20</span>
+        <div class="card">
+          <h3 class="only-mrt">出家門 → 捷運北投站</h3>
+          <h3 class="only-drive">集合 → 全聯福利中心北投稻香店</h3>
+          <p class="only-mrt">09:20 前進站（1 號入口），趕 09:23 那班。早一班可搭 08:5x，彈性更大。</p>
+          <p class="only-drive">車上備水與薄外套；09:30 出發，10:02 抵達停車場。</p>
+        </div>
+      </li>
+
+      <li>
+        <span class="t only-mrt">10:17</span><span class="t only-drive">10:10</span>
+        <div class="card">
+          <h3>抵達松山文創園區（東向製菸工廠前）</h3>
+          <p>先上二樓確認報到櫃檯位置、上洗手間；展場內寄物後再進場，VR 裝備會壓頭型，綁頭髮較舒服。</p>
+          <div class="meta"><span class="tag good">提早 35 分到</span><span class="tag">園區室內 8:00–22:00</span></div>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=松山文創園區 東向製菸工廠" target="_blank" rel="noopener">📍 東向製菸工廠（松菸 A7 棟 2F）</a>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">10:45</span>
+        <div class="card">
+          <h3>《消失的法老》報到　<span class="tag warn">逾時票券失效</span></h3>
+          <p>場次 11:00，須於 10:45–10:59 完成報到。地點：XR 沉浸玩家（東向製菸工廠 2 樓）。</p>
+          <div class="meta"><span class="tag">Klook SNB329761</span><span class="tag">假日單人票 ×3</span><span class="tag">已付款</span></div>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">11:00</span>
+        <div class="card">
+          <h3>VR 走動式體驗：走進古夫金字塔</h3>
+          <p>多人自由行走式 VR，跟導覽員莫娜穿密室、登塔頂、搭太陽船看葬禮。實際體驗約 45–60 分鐘（主辦標示體驗總長約 1 小時，含穿脫裝備）。展場 10:00–18:00、17:00 最後入場。</p>
+          <div class="meta"><span class="tag">約 12:00 結束</span><span class="tag good">國二女兒可玩（限 8 歲↑、110cm↑）</span></div>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">12:05</span>
+        <div class="card">
+          <h3>午餐：誠品生活松菸 B1（減肥友善）</h3>
+          <p>走出東向製菸工廠就是菸廠路，隔壁一棟就是誠品，<b>不用再移動</b>。詳細點餐見下方「03 減肥友善吃法」。</p>
+          <div class="meta"><span class="tag good">步行 1 分</span><span class="tag">美食街 11:00 起</span></div>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=誠品生活松菸 菸廠路88號" target="_blank" rel="noopener">📍 誠品生活松菸（菸廠路 88 號）</a>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">13:20</span>
+        <div class="card">
+          <h3>《咒術迴戰》快閃店　<span class="tag hot">12/13 最後一天</span></h3>
+          <p>藝巷空間（W111），免費入場，11:00–19:00、最後入場 18:30。三大篇章「懷玉・玉折／劇場版 0／澀谷事變」造景＋限定周邊。最後一天預期排隊，人潮多會管制人流。</p>
+          <div class="meta"><span class="tag good">免費</span><span class="tag warn">建議 13:00 前卡位</span></div>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=松山文創園區 藝巷空間 W111" target="_blank" rel="noopener">📍 藝巷空間（W111）</a>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">14:10</span>
+        <div class="card">
+          <h3>台北蚤之市 第 33 回（2、3、4、5 號倉庫）</h3>
+          <p>史上最大回：四大倉庫全開、300+ 攤、百萬件古物，免費。2 號倉庫玩具收藏、3 號倉庫古著飾品、4 號倉庫萬件黑膠、5 號倉庫台日歐古道具。12/13 有女高音 Kattie 演唱歌劇與聖誕歌曲。</p>
+          <div class="meta"><span class="tag">11:00–19:00</span><span class="tag good">室內有空調</span><span class="tag">挖禮物好地方</span></div>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=松山文創園區 2號倉庫" target="_blank" rel="noopener">📍 松菸 2–5 號倉庫</a>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">15:20</span>
+        <div class="card">
+          <h3>耶誕禮物採買：南向製菸工廠＋誠品 2F</h3>
+          <p>先到南向製菸工廠：<b>台灣角川偶像盛典感謝祭</b>（1F，11:00–19:30）與 <b>知翎文化／平心出版冬日藏書祭</b>（11:00–19:30），再回誠品 2F 文具館。三個點都在 3 分鐘步行圈內。</p>
+          <div class="meta"><span class="tag good">預算 220 內有解</span><span class="tag">清單見 05</span></div>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=松山文創園區 南向製菸工廠" target="_blank" rel="noopener">📍 南向製菸工廠</a>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">16:40</span>
+        <div class="card">
+          <h3>散步 6 分鐘到遠東 Garden City</h3>
+          <p>沿菸廠路往南穿過松菸大道——這兩天剛好是「2026 拾光祭－聚光」音樂市集（11:00–20:00，免費），順路逛一圈再進商場。</p>
+          <div class="meta"><span class="tag warn">人多請牽好小孩</span></div>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=遠東Garden City 台北大巨蛋" target="_blank" rel="noopener">📍 遠東 Garden City（忠孝東路四段 505 號）</a>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">17:00</span>
+        <div class="card">
+          <h3>逛 Garden City（B 區莫內花園 B2–8F）</h3>
+          <p>動線建議：B2 LOPIA 日本超市（11/6 開幕）與美食街 → 5F 童裝玩具（小小森世界、THANQ PARK）→ B1 運動美妝（8 米香水噴泉）。想找便宜小物先看 B2 LOPIA。</p>
+          <div class="meta"><span class="tag">週日 11:00–21:30</span><span class="tag good">室內雨天備案</span></div>
+        </div>
+      </li>
+
+      <li>
+        <span class="t">18:00</span>
+        <div class="card">
+          <h3>晚餐：Garden City 減肥吃法（見 03）</h3>
+          <p>建議 B2 美食街（速度快、可各點各的）或 7F 世界風味餐廳（坐下來吃）。吃完 19:20 前離席。</p>
+          <div class="meta"><span class="tag">19:20 離席</span></div>
+        </div>
+      </li>
+
+      <li>
+        <span class="t only-mrt">19:25</span><span class="t only-drive">19:20</span>
+        <div class="card">
+          <h3 class="only-mrt">走到市政府站 → 回北投</h3>
+          <h3 class="only-drive">走回停車場取車 → 回北投</h3>
+          <p class="only-mrt">19:25 離開商場，步行 10 分到市政府站，19:38 上車，20:24 抵北投站。</p>
+          <p class="only-drive">Garden City 步行約 10 分回偶戲博物館站取車，19:35 出發，20:06 回到全聯北投稻香店。</p>
+          <div class="meta"><span class="tag good">20:05–20:25 到家</span></div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===== 吃 ===== -->
+  <section>
+    <h2><span class="n">03</span>減肥友善吃法（週日實際有開）</h2>
+    <p class="sub">午餐在誠品生活松菸 B1（11:00 起）；晚餐在 Garden City。全部查過週日營業時間，價格為現場菜單估計。</p>
+
+    <h3 style="font-size:14px;color:var(--dim);margin:14px 0 8px">午餐 · 誠品生活松菸 B1</h3>
+    <div class="grid two">
+      <div class="item">
+        <h4>HALOA POKE 夏威夷拌飯 <span class="price">約 180–260</span></h4>
+        <div class="where">誠品生活松菸 B1・11:00–21:00</div>
+        <ul>
+          <li>選：糙米半碗／加倍生菜、雞胸或鮭魚、和風或柚香醬「另放」。</li>
+          <li>不加：炸物配料、玉米、蜜汁醬。熱量約 450–550 大卡。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=HALOA POKE 誠品松菸店" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>舞古賀 mini 鍋物 <span class="price">約 250–350</span></h4>
+        <div class="where">誠品生活松菸 B1 美食街・11:00–22:00</div>
+        <ul>
+          <li>點昆布／番茄清湯，肉選雞肉或海鮮，菜盤全下、火鍋料與餃類留給家人。</li>
+          <li>不喝湯、不沾沙茶，主食換寬粉或只吃半碗飯。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=舞古賀mini鍋物 松菸店" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>丸龜製麵 <span class="price">約 100–160</span></h4>
+        <div class="where">誠品生活松菸 B1・最後點餐 21:00</div>
+        <ul>
+          <li>冷烏龍（中）＋溫泉蛋，湯只喝兩口；跳過天婦羅與炸雞。</li>
+          <li>三人分食一份炸物當「味道」而不是主食。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=丸龜製麵 誠品松菸店" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>溫嶼 WellOn × KEEP FIT <span class="price">約 150–250</span></h4>
+        <div class="where">光復南路 200 巷 7 號・11:00–20:00・步行 12 分</div>
+        <ul>
+          <li>想吃「正港健康餐盒」再走這段：舒肥雞胸／多菜少飯，熱量標示清楚。</li>
+          <li>園區周邊的便當店（午食穗、七分飽、食吉）週日公休，不要撲空。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=溫嶼 WellOn KEEP FIT 健康料理" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+    </div>
+
+    <h3 style="font-size:14px;color:var(--dim);margin:20px 0 8px">晚餐 · 遠東 Garden City</h3>
+    <div class="grid two">
+      <div class="item">
+        <h4>B2 美食街：米達人／度小月／MAMI COOKING <span class="price">約 120–220</span></h4>
+        <div class="where">B 區 B2・約 550 席公共座位</div>
+        <ul>
+          <li>米達人：飯糰＋壽司，低油好控份量。</li>
+          <li>度小月：小碗擔仔麵＋燙青菜，湯少喝。</li>
+          <li>MAMI COOKING：韓式飯捲（蔬菜多、飯量小）。</li>
+          <li>避開：金子半之助天婦羅、胡椒廚房鐵板飯、興葉蚵仔煎（油量高）。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=遠東Garden City B2美食街" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>LOPIA 超市熟食（最省控卡） <span class="price">約 150–300</span></h4>
+        <div class="where">B 區 B2・11/6 開幕・商場 11:00–21:30</div>
+        <ul>
+          <li>生魚片／烤雞胸／和風沙拉／無糖優格，份量自己配。</li>
+          <li>可順便買隔天早餐與日本零食當禮物（見 05）。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=LOPIA 台北大巨蛋" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>7F 金澤美味壽司＆鮨珠姬 <span class="price">約 400–700／人</span></h4>
+        <div class="where">B 區 7F 世界風味花園</div>
+        <ul>
+          <li>生魚握壽司 8–10 貫約 400–500 大卡，蛋白質夠、澱粉少。</li>
+          <li>不點炸物捲、玉子燒與甜醬油漬。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=金澤美味壽司 台北大巨蛋" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>7F 越舍 MAISON VIET <span class="price">約 350–550／人</span></h4>
+        <div class="where">B 區 7F・越南料理</div>
+        <ul>
+          <li>生春捲＋烤雞／牛肉河粉（湯底只喝幾口），蔬菜量最多的一餐。</li>
+          <li>三人可合點一份炸物嚐味道。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=越舍 MAISON VIET 台北大巨蛋" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+    </div>
+    <div class="callout tip" style="margin-top:10px">
+      <h4>💡 控卡小抄</h4>
+      <ul>
+        <li>整天下來最容易爆的是「飲料＋甜點」：手搖選無糖微冰、冰淇淋三人分一份。</li>
+        <li>午餐吃 7–8 分飽，下午蚤之市與 Garden City 走動量大，晚餐正常吃不會超。</li>
+        <li>一天至少 1,500–2,000 cc 水；松菸各館與商場都有飲水機。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 禮物 ===== -->
+  <section>
+    <h2><span class="n">04</span>220 元以內・國二女生耶誕禮物</h2>
+    <p class="sub">依「順路、週日有開、預算內」排序。價格為現場標價的合理帶，結帳前看標籤確認。</p>
+    <div class="grid two">
+      <div class="item">
+        <h4>1. 知翎文化／平心出版 冬日藏書祭 <span class="price">7 折起</span></h4>
+        <div class="where">南向製菸工廠・12/11–12/14・11:00–19:30・免費</div>
+        <ul>
+          <li>全品項 7 折起、12 月新書平裝 79 折起、周邊 5 折起。</li>
+          <li>定價 250–280 的輕小說／原創小說打完 7 折約 <b>175–200 元</b>，最貼預算又有「收到書」的份量。</li>
+          <li>現場結帳一次為限、不能拆單，僅收現金與信用卡。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=松山文創園區 南向製菸工廠" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>2. 台灣角川 偶像盛典感謝祭 <span class="price">百元級小物</span></h4>
+        <div class="where">南向製菸工廠 1F・12/11–12/14・11:00–19:30・免費</div>
+        <ul>
+          <li>話題新刊與動漫周邊：徽章、資料夾、壓克力鑰匙圈多落在 <b>100–200 元</b>。</li>
+          <li>刷國泰世華 CUBE 滿 168 元送限量福袋（數量有限）。</li>
+          <li>先問女兒喜歡哪部作品再挑角色，比盲買安全。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=松山文創園區 南向製菸工廠 一樓" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>3. 誠品生活松菸 2F 文具館 <span class="price">60–220</span></h4>
+        <div class="where">菸廠路 88 號 2F・11:00–22:00</div>
+        <ul>
+          <li>紙膠帶、貼紙、手帳、造型筆、小扭蛋：日系與台灣設計款都齊。</li>
+          <li>同層 Pintoo 拼圖有小盒數與立體款，挑「300 片內」才不會破預算。</li>
+          <li>3F 書店 24 小時，可以順手帶一張卡片。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=誠品生活松菸 2樓 文具館" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>4. 台北蚤之市（3 號倉庫飾品／2 號倉庫玩具） <span class="price">100–200 挖寶</span></h4>
+        <div class="where">松菸 2–5 號倉庫・12/11–12/13・11:00–19:00・免費</div>
+        <ul>
+          <li>古著飾品、復古小玩具、老文具、舊唱片封面，獨一無二。</li>
+          <li>可以殺價、可以用現金；適合「不想跟同學撞禮物」的選項。</li>
+          <li>最後一天，好貨會被掃，看到喜歡就下手。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=松山文創園區 3號倉庫" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>5. Garden City B2 LOPIA 日本超市 <span class="price">約 100–220</span></h4>
+        <div class="where">B 區 B2・商場 11:00–21:30</div>
+        <ul>
+          <li>日本零食小禮盒、角色造型文具（吉伊卡哇等）好包裝、好帶走。</li>
+          <li>適合「最後一刻補禮物」：選 200 元內的組合包＋緞帶。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=LOPIA 台北大巨蛋 B2" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+      <div class="item">
+        <h4>6. 同場加映：一生香遇（不花錢的靈感） <span class="price">免費</span></h4>
+        <div class="where">西向製菸工廠 W209・12/11–12/17・9:00–17:00</div>
+        <ul>
+          <li>視障香氛職人成果展，可以聞香、抽籤、寫卡片。</li>
+          <li>若禮物想加一張手寫卡片，這裡的香氣卡片很有記憶點。</li>
+        </ul>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=松山文創園區 W209 文創交流中心" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 停車（自駕） ===== -->
+  <section class="only-drive">
+    <h2><span class="n">05</span>停車攻略（12/13 實查）</h2>
+    <p class="sub">假日費率、格數、步行時間都以官方公告為準；價差一天可到 400 元以上，值得看完再決定。</p>
+
+    <div class="grid">
+      <div class="item park">
+        <div class="rank">首選 · 最便宜</div>
+        <h4>嘟嘟房 偶戲博物館站 <span class="price">假日 40 元／時</span></h4>
+        <div class="where">市民大道五段 99 號 B1・24 小時・限高 2.0 m</div>
+        <dl>
+          <dt>費率</dt><dd>週六日與假日 40 元／時，全程以半小時計費</dd>
+          <dt>格位</dt><dd>小型車 69 格（含身障 2、婦幼 2、電動車充電 2）</dd>
+          <dt>步行</dt><dd>到松菸東向製菸工廠 7 分（500 m）、到大巨蛋約 10 分</dd>
+          <dt>預估</dt><dd>10:05 進場、19:35 出場約 9.5 小時 → <b>約 380 元</b>；若合作卡免費時數生效可再省 80–120 元</dd>
+        </dl>
+        <div class="meta"><span class="tag warn">10:00 前進場，只有 69 格</span><span class="tag hot">大巨蛋活動日可能調成 80 元／時</span></div>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=嘟嘟房 偶戲博物館站 市民大道五段99號" target="_blank" rel="noopener">📍 導航（市民大道五段 99 號 B1）</a>
+      </div>
+
+      <div class="item park">
+        <div class="rank">備案 A · 離會場最近</div>
+        <h4>台北文創大樓地下停車場（誠品松菸） <span class="price">假日 70 元／時</span></h4>
+        <div class="where">菸廠路 88 號 B3–B5・入口在菸廠路（忠孝東路 553 巷進不去）</div>
+        <dl>
+          <dt>費率</dt><dd>平日 50、假日 70 元／時，半小時計收；機車每次 20 元</dd>
+          <dt>格位</dt><dd>汽車約 500 格、機車約 1,000 格</dd>
+          <dt>步行</dt><dd>電梯直上誠品，走到東向製菸工廠 3 分</dd>
+          <dt>預估</dt><dd>約 9.5 小時 → <b>約 665 元</b>；誠品消費可折抵（依館內當日公告）</dd>
+        </dl>
+        <div class="meta"><span class="tag warn">週末約 11:00 後易滿</span><span class="tag">偶戲滿位時的直覺備案</span></div>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=台北文創大樓 地下停車場 菸廠路88號" target="_blank" rel="noopener">📍 導航（菸廠路入口）</a>
+      </div>
+
+      <div class="item park">
+        <div class="rank">備案 B · 吃飯免走路</div>
+        <h4>臺北大巨蛋園區停車場 <span class="price">假日 80 元／時</span></h4>
+        <div class="where">忠孝東路四段 515 號 B1、B3–B5・逸仙路／菸廠路／忠孝東路三入口</div>
+        <dl>
+          <dt>費率</dt><dd>假日與活動日 80 元／時，無每日上限；第 2 小時起半小時計</dd>
+          <dt>折抵</dt><dd>Garden City 當日消費滿 500 折 1 小時、滿 1,000 折 2 小時（上限 3 小時）</dd>
+          <dt>預估</dt><dd>9.5 小時 ≈ 760 元 − 折 2 小時 160 元 → <b>約 600 元</b></dd>
+        </dl>
+        <div class="meta"><span class="tag hot">拾光祭 11:00–20:00 人車多</span><span class="tag">現場牌價另有 100 元／時公告，進場前看牌</span></div>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=台北大巨蛋園區停車場 忠孝東路四段515號" target="_blank" rel="noopener">📍 導航</a>
+      </div>
+    </div>
+
+    <div class="callout alert" style="margin-top:10px">
+      <h4>⚠️ 今天要特別注意的三件事</h4>
+      <ul>
+        <li><b>停管處公告：偶戲博物館場「常因配合大巨蛋活動調整費率為 80 元／時」。</b>12/13 大巨蛋松菸大道有拾光祭，進場前先看入口牌價；若已調成 80 元／時，改停台北文創（70 元／時、車位多）反而划算。</li>
+        <li>松菸園區內禁止車輛進入，忠孝東路 553 巷<b>無法</b>通往菸廠路，導航請直接設停車場名稱。</li>
+        <li>蚤之市＋拾光祭＋咒術最後一天＝三個大活動同日，11:00 後周邊會很滿；<b>10:00 前停好車</b>最保險。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 費用 ===== -->
+  <section>
+    <h2><span class="n">06</span>費用概估（三人）</h2>
+    <p class="sub">展票已付，以下為當天現金／刷卡支出估算。</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>項目</th><th class="only-mrt">搭捷運版</th><th class="only-drive">開車自駕版</th><th>說明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>交通</td><td class="num only-mrt">240</td><td class="num only-drive">約 400（停車 380＋油資與過路費）</td><td>捷運三人來回；自駕以偶戲博物館站 40 元／時估</td></tr>
+          <tr><td>午餐</td><td colspan="2" class="num" style="text-align:left">700–900</td><td>誠品 B1 美食街，三人各點一份</td></tr>
+          <tr><td>晚餐</td><td colspan="2" class="num" style="text-align:left">1,000–1,800</td><td>B2 美食街約 600–800；7F 餐廳約 1,500 上下</td></tr>
+          <tr><td>禮物</td><td colspan="2" class="num" style="text-align:left">≤ 220</td><td>預算上限</td></tr>
+          <tr><td>門票</td><td colspan="2" class="num" style="text-align:left">0</td><td>《消失的法老》已購（Klook SNB329761）；松菸各檔期免費</td></tr>
+          <tr><td><b>小計</b></td><td class="num only-mrt"><b>2,000–3,200</b></td><td class="num only-drive"><b>2,200–3,400</b></td><td>不含臨時買的飲料、零食</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 提醒 ===== -->
+  <section>
+    <h2><span class="n">07</span>出門前確認</h2>
+    <div class="check" id="checklist">
+      <label><input type="checkbox"><span><b>Klook 憑證</b>（SNB329761）已存手機或截圖，10:45–10:59 完成報到</span></label>
+      <label><input type="checkbox"><span>悠遊卡三張都儲值（每人來回 80 元）／車鑰匙、汽車停車卡</span></label>
+      <label><input type="checkbox"><span>薄外套＋好走的鞋（20–28°C、降雨 20%，室內外溫差大）</span></label>
+      <label><input type="checkbox"><span>行動電源（一整天拍照、查地圖、報到掃碼）</span></label>
+      <label><input type="checkbox"><span>先問女兒：喜歡哪部動漫／缺什麼文具，禮物 10 分鐘就能買完</span></label>
+      <label><input type="checkbox"><span>禮物預算 220 元現金或卡分開放，避免失手超支</span></label>
+    </div>
+
+    <div class="callout alert" style="margin-top:12px">
+      <h4>📌 現場狀況（實查，12/12 更新）</h4>
+      <ul>
+        <li><b>咒術迴戰快閃店 12/13 是最後一天</b>（11:00–19:00、最後入場 18:30、免費），人潮多會管制、依序排隊；建議 13:00–13:30 就進去。</li>
+        <li><b>台北蚤之市第 33 回</b> 12/13 最後一天，2–5 號倉庫全開、300+ 攤、免費，11:00–19:00。</li>
+        <li><b>2026 拾光祭－聚光</b> 在大巨蛋松菸大道，12/13 11:00–20:00 有音樂舞台與市集，傍晚人最多；從松菸走到 Garden City 會穿過會場。</li>
+        <li>《消失的法老》17:00 最後入場、須提前 15 分鐘報到，遲到票券失效、不可退換。</li>
+        <li>Garden City 週日營業到 21:30，19:20 離席剛好避開散場人潮。</li>
+      </ul>
+    </div>
+
+    <div class="callout tip" style="margin-top:10px">
+      <h4>🌙 如果時間還早</h4>
+      <ul>
+        <li>松菸巴洛克花園「松菸夜光花園」光影展每天 18:00–22:00 免費（園區有活動時順延），飯後想再散步可以繞回來。</li>
+        <li>誠品 3F 書店與音樂館 24 小時營業，回程前想補書、買唱片都還開著。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div>資料來源：松山文創園區展演頁、Klook／KKday 展覽資訊、遠東 Garden City 官網、臺北市停車管理工程處、Google Maps 路線（2026-12-12 查證）。費率與檔期以現場公告為準。</div>
+    <div class="sig">由 皮哥（Pickle）設計與部署</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+
+  // ---- mode switch ----
+  var tabs=[document.getElementById('tabMrt'),document.getElementById('tabDrive')];
+  function setMode(m,persist){
+    root.setAttribute('data-mode',m);
+    tabs.forEach(function(b){b.setAttribute('aria-selected', String(b.dataset.set===m));});
+    if(persist){try{localStorage.setItem('songshan-trip-mode',m);}catch(e){}}
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){setMode(b.dataset.set,true);});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        var next=b.dataset.set==='mrt'?'drive':'mrt';
+        setMode(next,true);
+        document.getElementById(next==='mrt'?'tabMrt':'tabDrive').focus();
+      }
+    });
+  });
+  setMode(root.getAttribute('data-mode')==='drive'?'drive':'mrt',false);
+
+  // ---- theme ----
+  var tBtn=document.getElementById('themeBtn');
+  tBtn.addEventListener('click',function(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('songshan-trip-theme',next);}catch(e){}
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta){meta.setAttribute('content', next==='dark'?'#0b1020':'#f6f7fb');}
+  });
+
+  // ---- persist checklist ----
+  var boxes=[].slice.call(document.querySelectorAll('#checklist input'));
+  boxes.forEach(function(b,i){
+    try{if(localStorage.getItem('songshan-trip-check-'+i)==='1'){b.checked=true;}}catch(e){}
+    b.addEventListener('change',function(){
+      try{localStorage.setItem('songshan-trip-check-'+i,b.checked?'1':'0');}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
