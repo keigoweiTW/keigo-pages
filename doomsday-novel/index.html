@@ -151,11 +151,30 @@ main{min-width:0}
 .chapter__note{margin:30px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:10px;font-family:var(--ui);font-size:11.5px;line-height:1.8;color:var(--faint)}
 
 /* audiobook */
-.audiobook{margin:18px 0 0;padding:11px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.audiobook{margin:18px 0 0;padding:11px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);display:flex;flex-direction:column;gap:8px;transition:border-color .2s,background .2s}
+.audiobook.is-active{border-color:var(--gold);background:rgba(216,178,90,.06)}
 .audiobook__label{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--gold);display:flex;align-items:center;gap:7px;line-height:1.4}
 .audiobook__label svg{width:15px;height:15px;flex:0 0 auto}
 .audiobook audio{display:block;width:100%;height:40px;color-scheme:dark}
 html[data-theme="light"] .audiobook audio{color-scheme:light}
+
+/* sticky mini-player for listen-while-reading */
+.miniplayer{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,130%);z-index:80;width:min(640px,calc(100vw - 24px));background:var(--surface);border:1px solid var(--line-2);border-radius:16px;padding:10px 14px 12px;box-shadow:0 18px 48px -12px rgba(0,0,0,.65);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s;opacity:0;pointer-events:none;font-family:var(--ui)}
+.miniplayer.is-open{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.miniplayer__top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.miniplayer__title{background:none;border:0;padding:0;margin:0;color:var(--text);font:600 13px/1.3 var(--ui);text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.miniplayer__title:hover{color:var(--gold)}
+.miniplayer__time{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.miniplayer__seek{width:100%;height:4px;accent-color:var(--gold);cursor:pointer;margin:0 0 8px;display:block}
+.miniplayer__ctrl{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.miniplayer__grp{display:flex;align-items:center;gap:6px}
+.mp-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--text-2);border-radius:999px;height:32px;padding:0 10px;font:500 11.5px/1 var(--ui);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.mp-btn:hover{border-color:var(--line-2);color:var(--text)}
+.mp-btn--play{background:var(--gold);border-color:var(--gold);color:#0b0c10;font-weight:700;padding:0 14px}
+.mp-btn--play:hover{background:var(--gold-2);border-color:var(--gold-2);color:#0b0c10}
+.mp-btn.is-on{border-color:var(--gold);color:var(--gold)}
+.mp-btn--close{width:32px;padding:0;font-size:15px}
+body.has-miniplayer .foot{padding-bottom:108px}
 
 /* appendix */
 .appendix{border-top:1px solid var(--line);padding:clamp(48px,7vw,78px) 0 20px}
@@ -1376,6 +1395,25 @@ table.names td:nth-child(3){width:28%;color:var(--faint);font-size:12px}
     </footer>
   </main>
 </div>
+<div class="miniplayer" id="miniplayer" role="region" aria-label="有聲書隨行播放器">
+  <div class="miniplayer__top">
+    <button type="button" class="miniplayer__title" id="mpTitle" title="跳回目前章節">—</button>
+    <span class="miniplayer__time" id="mpTime">00:00 / 00:00</span>
+  </div>
+  <input type="range" class="miniplayer__seek" id="mpSeek" min="0" max="100" value="0" step="0.1" aria-label="播放進度">
+  <div class="miniplayer__ctrl">
+    <div class="miniplayer__grp">
+      <button type="button" class="mp-btn" id="mpBack" aria-label="倒轉 15 秒">-15s</button>
+      <button type="button" class="mp-btn mp-btn--play" id="mpPlay">播放</button>
+      <button type="button" class="mp-btn" id="mpFwd" aria-label="快轉 15 秒">+15s</button>
+    </div>
+    <div class="miniplayer__grp">
+      <button type="button" class="mp-btn" id="mpSpeed" title="切換語速">1.0×</button>
+      <button type="button" class="mp-btn is-on" id="mpAuto" title="播完自動接續下一章">連播</button>
+      <button type="button" class="mp-btn mp-btn--close" id="mpClose" aria-label="關閉隨行播放器">✕</button>
+    </div>
+  </div>
+</div>
 <script>
 (function(){
   var root=document.documentElement,KEY='doomsday-novel-theme',
@@ -1460,6 +1498,115 @@ table.names td:nth-child(3){width:28%;color:var(--faint);font-size:12px}
   if(tocClose)tocClose.addEventListener('click',closeDrawer);
   if(scrim)scrim.addEventListener('click',closeDrawer);
   [].slice.call(document.querySelectorAll('.drawer .toc a')).forEach(function(a){a.addEventListener('click',closeDrawer)});
+
+  /* Sticky mini-player + auto-next chapter */
+  var audios=[].slice.call(document.querySelectorAll('.audiobook audio')),
+      mp=document.getElementById('miniplayer'),
+      mpTitle=document.getElementById('mpTitle'),
+      mpTime=document.getElementById('mpTime'),
+      mpSeek=document.getElementById('mpSeek'),
+      mpPlay=document.getElementById('mpPlay'),
+      mpBack=document.getElementById('mpBack'),
+      mpFwd=document.getElementById('mpFwd'),
+      mpSpeed=document.getElementById('mpSpeed'),
+      mpAuto=document.getElementById('mpAuto'),
+      mpClose=document.getElementById('mpClose'),
+      curIdx=-1,rates=[1,1.25,1.5],rateIdx=0,autoNext=true,seeking=false;
+
+  function fmt(sec){
+    if(!isFinite(sec)||sec<0)return '00:00';
+    sec=Math.floor(sec);
+    var m=Math.floor(sec/60),s=sec%60;
+    return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+  }
+  function setActiveCard(idx){
+    audios.forEach(function(a,i){
+      var box=a.closest('.audiobook');
+      if(box)box.classList.toggle('is-active',i===idx);
+    });
+  }
+  function syncPlayer(){
+    if(curIdx<0||!audios[curIdx])return;
+    var a=audios[curIdx],dur=a.duration||0,cur=a.currentTime||0;
+    if(mpTime)mpTime.textContent=fmt(cur)+' / '+fmt(dur);
+    if(mpSeek&&!seeking)mpSeek.value=dur>0?(cur/dur*100):0;
+    if(mpPlay)mpPlay.textContent=a.paused?'播放':'暫停';
+  }
+  function activate(idx){
+    curIdx=idx;
+    setActiveCard(idx);
+    var ch=audios[idx].closest('.chapter'),
+        n=ch&&ch.querySelector('.chapter__no b'),
+        t=ch&&ch.querySelector('h2');
+    if(mpTitle)mpTitle.textContent=(n?n.textContent+' · ':'')+(t?t.textContent:'有聲書');
+    audios[idx].playbackRate=rates[rateIdx];
+    if(mp)mp.classList.add('is-open');
+    document.body.classList.add('has-miniplayer');
+    syncPlayer();
+  }
+  audios.forEach(function(a,idx){
+    a.addEventListener('play',function(){
+      audios.forEach(function(other,j){if(j!==idx&&!other.paused)other.pause()});
+      activate(idx);
+    });
+    a.addEventListener('pause',function(){if(curIdx===idx)syncPlayer()});
+    a.addEventListener('timeupdate',function(){if(curIdx===idx)syncPlayer()});
+    a.addEventListener('loadedmetadata',function(){if(curIdx===idx)syncPlayer()});
+    a.addEventListener('ended',function(){
+      if(autoNext&&idx+1<audios.length){
+        var nxt=audios[idx+1];
+        nxt.currentTime=0;
+        nxt.play().catch(function(){});
+      }else{syncPlayer()}
+    });
+  });
+  if(mpPlay)mpPlay.addEventListener('click',function(){
+    if(curIdx<0)return;
+    var a=audios[curIdx];
+    if(a.paused)a.play().catch(function(){});else a.pause();
+  });
+  if(mpBack)mpBack.addEventListener('click',function(){
+    if(curIdx<0)return;
+    audios[curIdx].currentTime=Math.max(0,audios[curIdx].currentTime-15);
+    syncPlayer();
+  });
+  if(mpFwd)mpFwd.addEventListener('click',function(){
+    if(curIdx<0)return;
+    var a=audios[curIdx],d=isFinite(a.duration)?a.duration:a.currentTime+15;
+    a.currentTime=Math.min(d,a.currentTime+15);
+    syncPlayer();
+  });
+  if(mpSpeed)mpSpeed.addEventListener('click',function(){
+    rateIdx=(rateIdx+1)%rates.length;
+    var r=rates[rateIdx];
+    mpSpeed.textContent=r.toFixed(r===1?1:2).replace(/\.00$/,'')+'×';
+    if(curIdx>=0)audios[curIdx].playbackRate=r;
+  });
+  if(mpAuto)mpAuto.addEventListener('click',function(){
+    autoNext=!autoNext;
+    mpAuto.classList.toggle('is-on',autoNext);
+  });
+  if(mpTitle)mpTitle.addEventListener('click',function(){
+    if(curIdx<0)return;
+    var ch=audios[curIdx].closest('.chapter');
+    if(ch)ch.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  if(mpSeek){
+    mpSeek.addEventListener('input',function(){seeking=true});
+    mpSeek.addEventListener('change',function(){
+      seeking=false;
+      if(curIdx<0)return;
+      var a=audios[curIdx];
+      if(isFinite(a.duration)&&a.duration>0)a.currentTime=(parseFloat(mpSeek.value)/100)*a.duration;
+      syncPlayer();
+    });
+  }
+  if(mpClose)mpClose.addEventListener('click',function(){
+    if(curIdx>=0&&!audios[curIdx].paused)audios[curIdx].pause();
+    if(mp)mp.classList.remove('is-open');
+    document.body.classList.remove('has-miniplayer');
+    setActiveCard(-1);
+  });
 })();
 </script>
 </body>
