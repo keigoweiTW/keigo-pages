@@ -11,6 +11,8 @@ keigo-pages/
 │   └── index.html          # 皮哥工具箱：能力總覽（外加工具、已連帳號、內建超能力）
 ├── doomsday/
 │   └── index.html          # 《復仇者聯盟：末日崛起》終極懶人包
+├── doomsday-novel/
+│   └── index.html          # 《末日降臨》：13 章前導小說（深淺色、目錄、進度條）
 └── README.md
 ```
 

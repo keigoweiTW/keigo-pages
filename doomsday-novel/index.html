@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090c">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="《復仇者聯盟：末日崛起》前導小說《末日降臨》：從終局之戰的那六下打鐵聲，到三個宇宙同時抬頭。13 章、約 2.3 萬字。">
+<title>末日降臨 ｜《復仇者聯盟：末日崛起》前導小說</title>
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<script>(function(){try{var k='doomsday-novel-theme',s=localStorage.getItem(k);
+var t=(s==='dark'||s==='light')?s:'dark';
+document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+:root{
+  --maxw:1200px;
+  --ui:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","Songti TC","Songti SC","PMingLiU","MingLiU","PingFang TC",serif;
+  --bar-h:62px;
+  --gutter:clamp(18px,4vw,44px);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#08090c;--bg-2:#0d0f14;--surface:#11141b;--surface-2:#161a22;
+  --text:#e9e6df;--text-2:#b6b2a8;--dim:#8b8f99;--faint:#646a76;
+  --gold:#d8b25a;--gold-2:#f0d492;--ember:#d94a3d;--line:rgba(233,230,223,.11);
+  --line-2:rgba(233,230,223,.2);
+  --shadow:0 30px 80px -40px rgba(0,0,0,.95);
+  --hero:radial-gradient(900px 520px at 78% -12%,rgba(217,74,61,.20),transparent 62%),
+         radial-gradient(760px 460px at 12% 4%,rgba(70,110,190,.18),transparent 64%),
+         radial-gradient(520px 320px at 50% 108%,rgba(216,178,90,.08),transparent 70%);
+  --u-616:#69a9ff;--u-x:#ff6b6b;--u-f4:#45d6c6;--u-tva:#ffa14a;--u-time:#b6a1ff;--u-doom:#78d98d;
+  --paper:rgba(255,255,255,.03);
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f5f2ea;--bg-2:#efece3;--surface:#fffdf8;--surface-2:#faf7ef;
+  --text:#1d2026;--text-2:#4c5059;--dim:#6d7280;--faint:#8d919c;
+  --gold:#8a6a1c;--gold-2:#a9822c;--ember:#a8322a;--line:rgba(29,32,38,.12);
+  --line-2:rgba(29,32,38,.22);
+  --shadow:0 26px 60px -42px rgba(29,32,38,.45);
+  --hero:radial-gradient(900px 520px at 78% -12%,rgba(168,50,42,.10),transparent 62%),
+         radial-gradient(760px 460px at 12% 4%,rgba(70,110,190,.10),transparent 64%),
+         radial-gradient(520px 320px at 50% 108%,rgba(138,106,28,.07),transparent 70%);
+  --u-616:#2f6fd0;--u-x:#b83232;--u-f4:#1c8d80;--u-tva:#a4631a;--u-time:#6b53c9;--u-doom:#2f8a4a;
+  --paper:rgba(29,32,38,.025);
+}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--serif);font-size:17.5px;line-height:1.95;
+  letter-spacing:.015em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;overflow-wrap:break-word;
+  transition:background-color .4s ease,color .4s ease;
+}
+img{max-width:100%}
+a{color:inherit}
+::selection{background:rgba(216,178,90,.28)}
+
+/* progress */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:80;pointer-events:none}
+.progress__bar{height:100%;width:0;background:linear-gradient(90deg,var(--ember),var(--gold));box-shadow:0 0 14px rgba(216,178,90,.5);transition:width .1s linear}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:70;background:rgba(8,9,12,.94);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid var(--line)}
+html[data-theme="light"] .topbar{background:rgba(245,242,234,.95)}
+.topbar__in{max-width:var(--maxw);margin:0 auto;height:var(--bar-h);padding:0 var(--gutter);display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:baseline;gap:11px;min-width:0;text-decoration:none}
+.brand__t{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:.22em;white-space:nowrap}
+.brand__s{font-family:var(--ui);font-size:10.5px;letter-spacing:.24em;color:var(--faint);white-space:nowrap}
+.crumb{flex:1 1 auto;min-width:0;text-align:center;font-family:var(--ui);font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--gold);font-weight:600}
+.tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.meta-mini{font-family:var(--ui);font-size:12px;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+.iconbtn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text-2);border-radius:999px;height:34px;padding:0 13px;display:inline-flex;align-items:center;gap:7px;font-family:var(--ui);font-size:12.5px;cursor:pointer;transition:.2s}
+.iconbtn:hover{border-color:var(--line-2);color:var(--text)}
+.iconbtn svg{width:15px;height:15px}
+#tocBtn{display:none}
+
+/* shell */
+.shell{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter) 0;display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+main{min-width:0}
+
+/* toc */
+.toc{position:sticky;top:calc(var(--bar-h) + 26px);max-height:calc(100vh - var(--bar-h) - 52px);overflow:auto;padding:6px 6px 30px 0;scrollbar-width:thin}
+.toc__label{font-family:var(--ui);font-size:10.5px;letter-spacing:.3em;color:var(--faint);margin:0 0 14px 10px}
+.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc li{margin:0}
+.toc a{display:block;position:relative;padding:8px 10px 8px 14px;text-decoration:none;font-family:var(--ui);font-size:12.5px;line-height:1.5;color:var(--dim);border-left:2px solid transparent;margin-left:-1px;transition:.18s}
+.toc a:hover{color:var(--text)}
+.toc a .n{display:block;font-size:10px;letter-spacing:.16em;color:var(--faint);margin-bottom:2px}
+.toc a.is-active{color:var(--gold);border-left-color:var(--gold)}
+.toc a.is-active .n{color:var(--gold)}
+.toc a.is-active::after{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.toc__note{margin:18px 6px 0 14px;font-family:var(--ui);font-size:11px;line-height:1.7;color:var(--faint)}
+
+/* hero */
+.hero{position:relative;padding:clamp(54px,8vw,104px) 0 clamp(38px,5vw,60px);border-bottom:1px solid var(--line);isolation:isolate;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -20% auto;height:150%;background:var(--hero);z-index:-2;pointer-events:none}
+.hero__kicker{font-family:var(--ui);font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin:0 0 26px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,10.5vw,96px);line-height:1.02;letter-spacing:.1em;margin:0 0 18px;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:var(--gold-2)}
+.hero__sub{font-family:var(--ui);font-size:clamp(13px,2.2vw,15px);letter-spacing:.16em;color:var(--text-2);margin:0 0 30px}
+.hero__sub b{color:var(--text);font-weight:600}
+.hero__meta{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 30px;padding:0;list-style:none}
+.chip{font-family:var(--ui);font-size:11.5px;letter-spacing:.1em;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--paper)}
+.chip b{color:var(--gold);font-weight:600}
+.hero__warn{font-family:var(--ui);font-size:12px;line-height:1.8;color:var(--dim);max-width:46em;border-left:2px solid var(--ember);padding:2px 0 2px 14px;margin:0}
+.orb{position:absolute;right:-4%;top:-6%;width:min(46vw,520px);aspect-ratio:1;z-index:-1;opacity:.5;pointer-events:none}
+.orb i{position:absolute;border-radius:50%;display:block;filter:blur(1px)}
+.orb i:nth-child(1){inset:0;background:radial-gradient(circle at 32% 30%,rgba(105,169,255,.55),rgba(20,40,80,.05) 62%,transparent 68%);border:1px solid rgba(105,169,255,.25)}
+.orb i:nth-child(2){inset:16% -6% -8% 22%;background:radial-gradient(circle at 40% 36%,rgba(217,74,61,.5),rgba(70,20,18,.04) 60%,transparent 66%);border:1px solid rgba(217,74,61,.22)}
+.orb i:nth-child(3){inset:40% 36% 34% 40%;background:radial-gradient(circle,rgba(240,212,146,.85),rgba(240,212,146,0) 70%);filter:blur(6px)}
+
+/* intro */
+.lede{padding:clamp(34px,5vw,52px) 0 10px}
+.lede p{margin:0 0 1.05em;color:var(--text-2);font-size:17px;line-height:1.95}
+.lede p:first-child{font-size:clamp(19px,2.6vw,22px);line-height:1.85;color:var(--text);font-weight:600}
+.universe{margin:34px 0 8px;padding:22px 22px 8px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.universe__h{font-family:var(--ui);font-size:10.5px;letter-spacing:.3em;color:var(--faint);margin:0 0 16px}
+.universe ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.universe li{display:flex;gap:11px;align-items:flex-start;font-family:var(--ui);font-size:12px;line-height:1.65;color:var(--dim)}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:0 0 auto;box-shadow:0 0 0 4px rgba(255,255,255,.04)}
+.universe b{display:block;color:var(--text);font-size:12.5px;font-weight:600;letter-spacing:.04em}
+.u-616 .dot,.dot.u-616{background:var(--u-616)}.u-x .dot,.dot.u-x{background:var(--u-x)}.u-f4 .dot,.dot.u-f4{background:var(--u-f4)}.u-tva .dot,.dot.u-tva{background:var(--u-tva)}.u-time .dot,.dot.u-time{background:var(--u-time)}.u-doom .dot,.dot.u-doom{background:var(--u-doom)}.u-all .dot,.dot.u-all{background:linear-gradient(135deg,var(--u-616),var(--u-x),var(--u-f4))}
+
+/* chapter */
+.chapter{padding:clamp(44px,6vw,68px) 0;border-top:1px solid var(--line);scroll-margin-top:calc(var(--bar-h) + 18px)}
+.chapter:first-of-type{border-top:0}
+.chapter__head{margin:0 0 30px}
+.chapter__no{font-family:var(--ui);font-size:11px;letter-spacing:.34em;color:var(--gold);margin:0 0 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.12em;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--paper);white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tag.u-616{color:var(--u-616);border-color:color-mix(in srgb,var(--u-616) 34%,transparent)}
+.tag.u-x{color:var(--u-x);border-color:color-mix(in srgb,var(--u-x) 34%,transparent)}
+.tag.u-f4{color:var(--u-f4);border-color:color-mix(in srgb,var(--u-f4) 34%,transparent)}
+.tag.u-tva{color:var(--u-tva);border-color:color-mix(in srgb,var(--u-tva) 34%,transparent)}
+.tag.u-time{color:var(--u-time);border-color:color-mix(in srgb,var(--u-time) 34%,transparent)}
+.tag.u-doom{color:var(--u-doom);border-color:color-mix(in srgb,var(--u-doom) 34%,transparent)}
+.tag.u-all{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.chapter h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.6vw,42px);line-height:1.3;letter-spacing:.08em;margin:0 0 16px}
+.epigraph{margin:0 0 8px;padding:2px 0 2px 18px;border-left:2px solid var(--gold);color:var(--text-2);font-size:15px;line-height:1.85}
+.chapter__meta{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--faint);margin-top:16px;display:flex;gap:14px;flex-wrap:wrap}
+.chapter__body{font-size:17.5px;line-height:2.02}
+.chapter__body p{margin:0 0 1.12em;text-align:left}
+.chapter__body p:first-of-type::first-letter{float:left;font-family:var(--serif);font-size:3.05em;line-height:.92;padding:.06em .12em 0 0;color:var(--gold);font-weight:700}
+.chapter__note{margin:30px 0 0;padding:12px 16px;border:1px dashed var(--line);border-radius:10px;font-family:var(--ui);font-size:11.5px;line-height:1.8;color:var(--faint)}
+
+/* appendix */
+.appendix{border-top:1px solid var(--line);padding:clamp(48px,7vw,78px) 0 20px}
+.appendix__kicker{font-family:var(--ui);font-size:11px;letter-spacing:.34em;color:var(--gold);margin:0 0 12px}
+.appendix h2{font-family:var(--serif);font-size:clamp(26px,4vw,36px);letter-spacing:.06em;margin:0 0 26px}
+.appendix h3{font-family:var(--ui);font-size:13px;letter-spacing:.2em;color:var(--text-2);margin:38px 0 16px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 8px}
+.info div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--paper)}
+.info dt{font-family:var(--ui);font-size:10.5px;letter-spacing:.16em;color:var(--faint);margin:0 0 5px}
+.info dd{margin:0;font-size:14.5px;line-height:1.7;color:var(--text)}
+.watch{list-style:none;margin:0;padding:0;counter-reset:w}
+.watch li{position:relative;padding:0 0 18px 44px;margin:0 0 18px;border-bottom:1px dashed var(--line)}
+.watch li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.watch li::before{counter-increment:w;content:"0" counter(w);position:absolute;left:0;top:0;font-family:var(--ui);font-size:11px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:3px 7px}
+.watch b{display:block;font-size:15.5px;line-height:1.7;margin-bottom:4px}
+.watch span{font-family:var(--ui);font-size:13px;line-height:1.8;color:var(--dim)}
+.opt{font-family:var(--ui);font-size:13px;line-height:1.9;color:var(--dim);margin:14px 0 0}
+.tablewrap{margin:6px 0 0}
+table.names{width:100%;border-collapse:collapse;font-family:var(--ui);font-size:13px}
+table.names caption{caption-side:top;text-align:left;font-size:12px;letter-spacing:.18em;color:var(--gold);padding:18px 0 10px}
+table.names th{text-align:left;font-weight:600;font-size:10.5px;letter-spacing:.16em;color:var(--faint);padding:9px 10px;border-bottom:1px solid var(--line-2)}
+table.names td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.65;color:var(--text-2)}
+table.names td:first-child{color:var(--text);width:38%}
+table.names td:nth-child(2){width:34%;color:var(--dim)}
+table.names td:nth-child(3){width:28%;color:var(--faint);font-size:12px}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--paper)}
+.card h4{margin:0 0 12px;font-family:var(--ui);font-size:12px;letter-spacing:.16em;color:var(--gold)}
+.card ul{margin:0;padding-left:1.1em}
+.card li{font-family:var(--ui);font-size:12.5px;line-height:1.85;color:var(--text-2);margin-bottom:8px}
+.note-box{margin:30px 0 0;border:1px solid var(--line-2);border-left:3px solid var(--ember);border-radius:0 12px 12px 0;padding:17px 20px;background:var(--paper);font-family:var(--ui);font-size:12.5px;line-height:1.9;color:var(--text-2)}
+.note-box b{color:var(--text)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);margin-top:clamp(46px,7vw,72px);padding:34px 0 46px;text-align:center;font-family:var(--ui);font-size:12px;line-height:2;color:var(--faint)}
+.foot b{color:var(--text-2);letter-spacing:.08em;font-weight:600}
+.foot span{display:block}
+.foot a{color:var(--gold);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:65}
+.scrim.is-open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:min(84vw,340px);background:var(--bg-2);border-right:1px solid var(--line-2);transform:translateX(-104%);transition:transform .3s cubic-bezier(.22,.8,.3,1);z-index:75;display:flex;flex-direction:column;padding:20px 0 20px}
+.drawer.is-open{transform:none;box-shadow:var(--shadow)}
+.drawer__top{display:flex;align-items:center;justify-content:space-between;padding:0 20px 16px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.drawer__top b{font-family:var(--serif);letter-spacing:.16em;font-size:14px}
+.drawer .toc{position:static;max-height:none;padding:8px 0 0;overflow:auto;flex:1}
+.drawer .toc a{font-size:13.5px;padding:10px 18px 10px 20px}
+.drawer .toc ol{border-left:0}
+.drawer .toc a{border-left:2px solid transparent}
+
+@media (max-width:1080px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:820px}
+  .toc--side{display:none}
+  #tocBtn{display:inline-flex}
+  .crumb{display:none}
+  .meta-mini{display:none}
+}
+@media (max-width:720px){
+  body{font-size:17px}
+  .hero{padding-top:46px}
+  .hero__sub{letter-spacing:.1em}
+  .lede p{font-size:16.5px}
+  .chapter__body{font-size:17px;line-height:1.98}
+  .universe ul{grid-template-columns:1fr}
+  .info{grid-template-columns:1fr}
+  .two-col{grid-template-columns:1fr}
+  table.names thead{display:none}
+  table.names,table.names tbody,table.names tr,table.names td{display:block;width:100%}
+  table.names tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:10px 13px;background:var(--paper)}
+  table.names td{border:0;padding:2px 0;width:auto!important}
+  table.names td:first-child{font-size:14px;color:var(--text)}
+  table.names td:nth-child(2){font-size:12px;color:var(--dim)}
+  table.names td:nth-child(3){font-size:11px;color:var(--faint)}
+  table.names td:nth-child(2)::before{content:"英文／原名：";color:var(--faint)}
+  table.names td:nth-child(3)::before{content:"出處：";color:var(--faint)}
+  .brand__s{display:none}
+  .iconbtn{padding:0 11px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="#top">
+      <span class="brand__t">末日降臨</span>
+      <span class="brand__s">DOOMSDAY · 前導小說</span>
+    </a>
+    <div class="crumb" id="crumbNow"><b>導讀</b>　進戲院前，先對好這些事</div>
+    <div class="tools">
+      <span class="meta-mini">23,246 字 · 約 65 分</span>
+      <button class="iconbtn" id="themeToggle" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+        <span class="iconbtn__t">淺色</span>
+      </button>
+      <button class="iconbtn" id="tocBtn" type="button" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span>目錄</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="章節目錄">
+  <div class="drawer__top"><b>章節目錄</b><button class="iconbtn" id="tocClose" type="button" aria-label="關閉目錄">關閉</button></div>
+  <nav class="toc"><ol><li><a href="#ch-00-prologue" data-target="ch-00-prologue"><span class="n">序章　拉托維尼亞</span>鐵砧之聲</a></li><li><a href="#ch-01-dance" data-target="ch-01-dance"><span class="n">第一章　616 主宇宙</span>那支跳完的舞</a></li><li><a href="#ch-02-throne" data-target="ch-02-throne"><span class="n">第二章　時間盡頭</span>時間盡頭的王座</a></li><li><a href="#ch-03-three-thousand" data-target="ch-03-three-thousand"><span class="n">第三章　TVA</span>三千</a></li><li><a href="#ch-04-chess" data-target="ch-04-chess"><span class="n">第四章　X 戰警宇宙</span>另一個宇宙的棋局</a></li><li><a href="#ch-05-fourth-child" data-target="ch-05-fourth-child"><span class="n">第五章　驚奇4超人宇宙</span>第四個孩子</a></li><li><a href="#ch-06-ship" data-target="ch-06-ship"><span class="n">第六章　616 主宇宙</span>天外來船</a></li><li><a href="#ch-07-wakanda" data-target="ch-07-wakanda"><span class="n">第七章　616 主宇宙</span>瓦干達的客人</a></li><li><a href="#ch-08-daughter" data-target="ch-08-daughter"><span class="n">第八章　616 主宇宙</span>雷神的女兒</a></li><li><a href="#ch-09-wundagore" data-target="ch-09-wundagore"><span class="n">第九章　616 主宇宙</span>溫達戈爾山下</a></li><li><a href="#ch-10-bunker" data-target="ch-10-bunker"><span class="n">第十章　616 主宇宙</span>地下室的錄影帶</a></li><li><a href="#ch-11-sanctum" data-target="ch-11-sanctum"><span class="n">第十一章　616 主宇宙</span>聖所失守</a></li><li><a href="#ch-12-finale" data-target="ch-12-finale"><span class="n">終章　三個宇宙</span>末日降臨</a></li></ol></nav>
+</aside>
+
+<div class="shell" id="top">
+  <nav class="toc toc--side" aria-label="章節目錄">
+    <p class="toc__label">CONTENTS</p>
+    <ol><li><a href="#ch-00-prologue" data-target="ch-00-prologue"><span class="n">序章</span>鐵砧之聲</a></li><li><a href="#ch-01-dance" data-target="ch-01-dance"><span class="n">第一章</span>那支跳完的舞</a></li><li><a href="#ch-02-throne" data-target="ch-02-throne"><span class="n">第二章</span>時間盡頭的王座</a></li><li><a href="#ch-03-three-thousand" data-target="ch-03-three-thousand"><span class="n">第三章</span>三千</a></li><li><a href="#ch-04-chess" data-target="ch-04-chess"><span class="n">第四章</span>另一個宇宙的棋局</a></li><li><a href="#ch-05-fourth-child" data-target="ch-05-fourth-child"><span class="n">第五章</span>第四個孩子</a></li><li><a href="#ch-06-ship" data-target="ch-06-ship"><span class="n">第六章</span>天外來船</a></li><li><a href="#ch-07-wakanda" data-target="ch-07-wakanda"><span class="n">第七章</span>瓦干達的客人</a></li><li><a href="#ch-08-daughter" data-target="ch-08-daughter"><span class="n">第八章</span>雷神的女兒</a></li><li><a href="#ch-09-wundagore" data-target="ch-09-wundagore"><span class="n">第九章</span>溫達戈爾山下</a></li><li><a href="#ch-10-bunker" data-target="ch-10-bunker"><span class="n">第十章</span>地下室的錄影帶</a></li><li><a href="#ch-11-sanctum" data-target="ch-11-sanctum"><span class="n">第十一章</span>聖所失守</a></li><li><a href="#ch-12-finale" data-target="ch-12-finale"><span class="n">終章</span>末日降臨</a></li></ol>
+    <p class="toc__note">按 <b>T</b> 切換深淺色。<br>手機版可由右上角「目錄」開啟。</p>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="hero__kicker">A Prelude Novel · 2026</p>
+      <h1>末日<em>降臨</em></h1>
+      <p class="hero__sub"><b>《復仇者聯盟：末日崛起》</b>前導小說 · 進戲院前，把所有鋪陳一次補完</p>
+      <ul class="hero__meta">
+        <li class="chip"><b>13</b> 章</li>
+        <li class="chip"><b>23,246</b> 字</li>
+        <li class="chip">約 <b>65</b> 分鐘</li>
+        <li class="chip">三條宇宙線</li>
+        <li class="chip">台灣 2026.12.16 上映</li>
+      </ul>
+      <p class="hero__warn">取材自上映前所有官方公開素材：加碼重映、預告、影集片尾與劇組訪談。電影正片尚未上映，本篇不是劇情洩漏，而是沿著已知的線索，把「為什麼會走到這一步」串成一個故事。</p>
+    </section>
+
+    <section class="lede" aria-label="導讀">
+      <p>這不是影評，也不是劇情洩漏。這是一條沿著官方已公開的碎片，往回鋪的路。</p><p>《復仇者聯盟：末日崛起》2026 年 12 月 16 日在台灣上映，比美日還早兩天。你來不及補的課，這篇小說幫你補：從《終局之戰 加碼重映》最後那六下打鐵聲開始，穿過 TVA 的監控室、X 學院的棋局、巴克斯特大樓的育兒室、瓦干達的湖、新阿斯嘉的外海、溫達戈爾山的碎石，最後停在至聖所那扇綠色的門前。</p><p>全篇 13 章、約 2.3 萬字，閱讀時間約一小時。可以一口氣讀完，也可以按目錄挑想補的那條線。每章開頭都標了「取材」，說明它對應哪一段官方素材；最後的附錄把「官方已確認」與「小說補白」分開列，讓你進戲院時知道哪些是伏筆，哪些只是好看的推測。</p><p>譯名一律採台灣官方或常見版本。片名是《復仇者聯盟：末日崛起》——香港才叫《末日降臨》，這篇小說借它的氣勢當篇名。</p>
+      <div class="universe">
+        <p class="universe__h">THREE UNIVERSES · 三條宇宙線</p>
+        <ul><li class="u-616"><span class="dot"></span><div><b>616 主宇宙</b>復仇者、新復仇者、瓦干達、阿斯嘉、至聖所</div></li><li class="u-x"><span class="dot"></span><div><b>Earth-10005</b>X 戰警的宇宙：X 學院、變種人</div></li><li class="u-f4"><span class="dot"></span><div><b>Earth-828</b>驚奇4超人的復古未來世界</div></li><li class="u-tva"><span class="dot"></span><div><b>TVA／時間盡頭</b>時間變異管理局與世界樹</div></li></ul>
+      </div>
+    </section>
+
+    
+<article class="chapter" id="ch-00-prologue">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>序章</b><span class="tag u-doom">拉托維尼亞｜宇宙之外</span></p>
+    <h2>鐵砧之聲</h2>
+    <blockquote class="epigraph">有些聲音不會消失，它們只是換一雙手，繼續敲下去。</blockquote>
+    <p class="chapter__meta"><span>1,441 字</span><span>約 4 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>雪落在拉托維尼亞的山脊上，像一層沒有人敢拂去的灰。</p>
+<p>城堡最深的鍛造室裡沒有窗。爐火是唯一的光，把牆上的影子拉得很長，長到不像人的形狀。一個男人站在鐵砧前，左手持鉗，右手持鎚，赤著上身。他的背上有舊傷，肩胛骨之間有一道燒灼的痕跡，像某種被強行烙上去的星圖。蒸氣從他的皮膚升起，在冷空氣裡化成白霧，旋即被爐火吞掉。</p>
+<p>他敲下第一鎚。</p>
+<p>噹。</p>
+<p>那聲音很乾淨。不是金屬撞金屬的鈍響，而是某種更古老的東西被喚醒時，才會發出的清音。他又敲了第二下，第三下，節奏穩定得像心跳。鐵塊在砧上慢慢彎曲，彎成一張臉的弧度——不是他的臉。那是一張沒有表情的臉，眼窩深處留著兩個黑洞，等著被裝上鏡片；額頭與鼻樑之間有一道筆直的脊，像一把未出鞘的刀。</p>
+<p>男人停下來，用拇指抹過那道脊。他的指腹有一層厚厚的繭，抹過去的時候發出細微的沙沙聲。</p>
+<p>「還要多久？」門邊有人問。</p>
+<p>那是個女人的聲音，帶著拉托維尼亞特有的、把每個子音都咬得很清楚的腔調。她穿著深色的長袍，兜帽壓得很低，只露出下半張臉。她的手上戴著一副薄薄的鐵手套，指尖鏤空，露出蒼白的指甲。</p>
+<p>「等到它不會再記得我原本的樣子。」男人說。</p>
+<p>他把鐵塊翻面，繼續敲。噹。噹。噹。爐火在他的瞳孔裡跳動，那雙眼睛在火光下看起來是琥珀色的，但如果你看得夠久，會發現更深的地方有一層綠，像某種沉在湖底的礦石。</p>
+<p>女人沉默了一會兒，又問：「外面的人說，你已經死了。」</p>
+<p>「外面的人記性不好。」男人說。「他們記得一張臉，卻不記得那張臉做過什麼。他們把一個名字刻在石頭上，然後假裝那個名字從此只屬於死人。」</p>
+<p>他放下鎚子，拿起一塊濕布，覆在逐漸成形的面具上。白煙猛地竄起，發出嘶嘶的聲音。等煙散去，他把它舉到眼前，端詳著那兩個空的眼窩。</p>
+<p>「我花了很久才想明白一件事。」他說，聲音很輕，像在對面具說話。「這世界上的每一條時間線，都是從別人手裡偷來的。有人回到過去，改了一個念頭；有人在別人的歷史裡活了一輩子；有人為了救一個人，讓整條河流改道。他們叫那個做英雄。」</p>
+<p>他把面具翻過來，看著內側粗糙的焊痕。</p>
+<p>「可是河流改道之後，被淹掉的那些田呢？那些本來應該出生、卻再也沒有出生的人呢？」</p>
+<p>女人沒有回答。</p>
+<p>「他們不會問這種問題。」男人替她回答了。「他們只會說，那是必要的犧牲。」</p>
+<p>爐火啪地爆了一聲。火星濺到他的手臂上，他連眉頭都沒有動一下。他把面具放在鐵砧上，拿起一把細鑿，開始修整眼窩的邊緣。鑿子刮過金屬，發出尖細的、幾乎像哭聲的聲響。</p>
+<p>「很多年前，在一個很遠的地方，有一個人也在山洞裡敲鐵。」他說。「那時候他什麼都沒有，只有一箱廢料，和一個快要死掉的心臟。他用那些東西替自己造了一張臉。那六下敲擊聲，後來被當成整個時代的開場白。」</p>
+<p>他停頓了一下。</p>
+<p>「我聽過那個聲音。它很了不起。可是它有一個問題——它太急著要成為英雄，急到沒有問過，這個世界配不配。」</p>
+<p>他把鑿子放下，雙手捧起面具。金屬的溫度透過繭傳進掌心，像握住另一個人剛剛停止的心跳。</p>
+<p>「現在，換我來敲了。」</p>
+<p>他把面具戴上。</p>
+<p>咔。卡榫咬合的聲音很輕，卻在石室裡迴盪了很久。當他抬起頭時，那張鐵臉在火光下沒有表情，只有眼窩深處亮起兩點極淡的綠。斗篷從他肩後垂落，像一片被夜色浸透的旗。</p>
+<p>女人單膝跪下。門外，長廊裡傳來其他人的腳步聲——不只一個，是三個。她們的鐵靴踩在石板上，節奏一致，像某種古老儀式的節拍。</p>
+<p>「主人。」女人低聲說。「時候到了。」</p>
+<p>「我知道。」戴著面具的男人說。</p>
+<p>他走向鍛造室的盡頭。那裡原本是一面牆，如今牆上浮現出一道巨大的、發著綠光的圓。圓的邊緣有符文在緩慢轉動，像被攪動的星群。透過那層綠，可以看見另一邊的世界——有高樓，有雨，有人類的燈火在夜裡亮著，無知而溫暖。</p>
+<p>他停下腳步，回頭看了一眼鐵砧。</p>
+<p>那上面還躺著一小片沒有用完的鐵，邊緣帶著剛被敲出的、銳利的弧度。它看起來就像一顆牙。</p>
+<p>「這世界欠我的，不是一條命。」他說。「是它欠所有人的、那些被偷走的人生。」</p>
+<p>綠色傳送門亮了一瞬。</p>
+<p>鍛造室裡只剩下爐火、鐵砧，和最後一縷尚未散去的白煙。牆上的影子恢復成人的形狀，又慢慢縮小，縮回爐火的核心，變成一粒看不見的炭。</p>
+<p>雪還在落。拉托維尼亞的山谷裡，什麼聲音都沒有了。</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《復仇者聯盟：終局之戰 加碼重映》新增片尾。</p>
+</article>
+<article class="chapter" id="ch-01-dance">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第一章</b><span class="tag u-616">616 主宇宙｜分支時間線</span></p>
+    <h2>那支跳完的舞</h2>
+    <blockquote class="epigraph">他打了整輩子的仗，只為了換來一個平凡的星期二。</blockquote>
+    <p class="chapter__meta"><span>1,618 字</span><span>約 5 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>一九五三年，紐澤西，一個沒有名字的小鎮。</p>
+<p>那間房子是白色的，屋前的草坪剪得很短，信箱上寫著「羅傑斯」。每天早上七點，史蒂夫會穿著毛衣、提著公事包出門，走到街角搭七點二十的公車；傍晚六點，他會沿著同一條路走回來，鞋底沾著一點點草屑。鄰居說他是個安靜的人，對太太很好，會在週末修屋簷、替孩子做木頭飛機。沒有人知道他曾經用一面盾牌擋下一個世界。</p>
+<p>佩姬保留了她的口音、她的固執，還有一把藏在廚房第三個抽屜裡的槍。她不再穿軍裝，改穿剪裁俐落的套裝，在電話裡用三種語言談判，偶爾把文件帶回家，趁史蒂夫洗碗時在餐桌一角批示。她懷孕的時候，史蒂夫把地下室改成一間小工作室；孩子出生那天，他在走廊上哭得比嬰兒還大聲。</p>
+<p>他們替他取名史蒂文·格蘭特·羅傑斯。</p>
+<p>小史蒂夫。鄰居都叫他 Stevie。</p>
+<p>那孩子六歲時就知道，父親跟別人不一樣。不是因為他在學校的作文裡寫「我的爸爸打過一場很大的仗」——那篇作文被老師退回，說「請寫真實的事」——而是因為有一次，一輛失控的卡車衝上人行道，史蒂夫單手把整輛車的車頭抬了起來，然後若無其事地放下，回頭對兒子說：「去把媽媽叫來。」</p>
+<p>那天晚上，佩姬在廚房裡低聲說：「你不能這樣。」</p>
+<p>「我不能看著他被撞。」</p>
+<p>「我不是說你不該救他。」佩姬把水龍頭關掉，轉身看著他。「我是說，你不能每次都覺得，這個世界少了你就會塌下來。」</p>
+<p>史蒂夫沒有回答。他看著窗外，路燈下有個孩子在騎腳踏車，車輪壓過水窪，濺起一小片亮。</p>
+<p>「我已經不在那個世界了。」他最後說。</p>
+<p>「你永遠都在。」佩姬說。「你只是換了一種方式在站崗。」</p>
+<p>那支舞，他們跳了很多年。</p>
+<p>唱片是哈利·詹姆斯樂團的〈It's Been a Long, Long Time〉，黑膠邊緣有一道細細的刮痕，每次唱到第二段副歌就會跳一下。史蒂夫總在那個時候把佩姬轉一圈，讓她笑出來。客廳的地毯被他們的鞋跟磨出兩個淺淺的圓。</p>
+<p>事情發生的那個晚上，是十二月。屋外下著雨，壁爐裡的火燒得剛好。小史蒂夫在樓上睡覺，佩姬赤著腳，史蒂夫的襯衫袖子捲到手肘。唱針落下，音樂響起來。</p>
+<p>他們跳得很慢。慢到像是在數時間，而不是在消磨它。</p>
+<p>「你知道嗎，」佩姬把臉靠在他的肩上說，「我這輩子做過最冒險的事，不是跳進飛機，也不是建立神盾局。」</p>
+<p>「是什麼？」</p>
+<p>「是相信你不會再走。」</p>
+<p>史蒂夫的手在她背上停了一下。</p>
+<p>「我不會再走了。」他說。</p>
+<p>然後門鈴響了。</p>
+<p>不是那種客氣的、按一下的門鈴。是連續三下，節奏很穩，像有人在門外打拍子。佩姬抬起頭，眼神在零點幾秒內從妻子的柔軟變成局長的銳利。史蒂夫已經擋在她身前，他的身體比意識先動了起來。</p>
+<p>「我去。」他說。</p>
+<p>「不。」</p>
+<p>「佩姬——」</p>
+<p>「這是我的房子。」她說，然後越過他，走向門口。</p>
+<p>編劇們常說，命運敲門的時候，聲音會很大。其實不是。它很輕，輕得像一個知道你在家的人，怕吵醒樓上的孩子。</p>
+<p>佩姬把門打開。</p>
+<p>門外站著一個男人。他穿著一套剪裁奇怪、領口鑲著橙色細線的制服，肩上落著雨。他瘦，頭髮向後梳，笑的時候嘴角先動，眼睛才跟上來。他的手上沒有武器，但他站的位置恰好是門框的死角——一個習慣了被暗殺的人，才會站的位置。</p>
+<p>「晚安，卡特探員。」他說。「噢，抱歉。卡特局長。」</p>
+<p>佩姬沒有動。「你是誰？」</p>
+<p>「我是洛基。」男人微微欠身。「你可能聽過我的另一個版本。那個版本比較……有戲劇性。」</p>
+<p>史蒂夫走到佩姬身後，看到了那張臉。他的下顎收緊了。</p>
+<p>「你來做什麼？」</p>
+<p>「我來幫你們。」洛基說。「你們兩個。」</p>
+<p>雨順著他的下顎滴下來，落在門檻的銅條上。遠處有一輛車開過，車燈掃過門廊，照亮了洛基制服胸口那個小小的、燃燒中的沙漏標誌。</p>
+<p>「時間變異管理局。」佩姬讀出了那個標誌。「我以為那只是傳說。」</p>
+<p>「所有真實的東西，一開始都是傳說。」洛基說。「但我們可以在門口把整件事講完，也可以進去坐下來。我個人偏好第二種，因為我要說的話，實在不適合讓雨聽。」</p>
+<p>史蒂夫看了佩姬一眼。佩姬沒有回頭，只是把手伸到門框內側，打開了客廳的燈。</p>
+<p>「進來吧。」她說。「把鞋擦乾淨。」</p>
+<p>洛基跨過門檻，在踏進客廳的那一刻，他停了下來。他的目光落在壁爐上方的一張照片上——史蒂夫、佩姬，還有一個騎在史蒂夫肩上的男孩，三個人都在笑。</p>
+<p>「原來你真的做到了。」洛基輕聲說。「我以為那條分支會在你落地的那一刻就崩掉。」</p>
+<p>「什麼分支？」史蒂夫問。</p>
+<p>洛基轉過身，臉上的笑意收了一些。</p>
+<p>「你知道時空旅行是怎麼運作的嗎，羅傑斯？」他說。「不是電影裡那種——按一個按鈕，過去就變成你的遊樂場。每一次你回到過去，每一次你多待一分鐘，你都在原本的時間線上剪開一道口子。那道口子會自己長大，長成一條新的河。你以為你在這裡過的是退休生活，其實你在這裡養出了一整個宇宙。」</p>
+<p>他伸手指了指窗外。「這個世界。這個小鎮。樓上那個孩子。它們全部都是從別人的時間裡，剪下來的一塊布。」</p>
+<p>壁爐裡的火縮了一下。</p>
+<p>「而現在，」洛基說，「有人開始把這些布，一塊一塊地收回去。」</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《終局之戰 加碼重映》加長結局：洛基現身史蒂夫家門口。</p>
+</article>
+<article class="chapter" id="ch-02-throne">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第二章</b><span class="tag u-time">時間盡頭｜世界樹</span></p>
+    <h2>時間盡頭的王座</h2>
+    <blockquote class="epigraph">他花了幾千年想坐上王座，最後發現，王座的意思是：你不能坐著。</blockquote>
+    <p class="chapter__meta"><span>1,830 字</span><span>約 5 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>時間的盡頭沒有時間。</p>
+<p>那裡只有一座崩塌了一半的堡壘，和一張椅背高得不像樣的椅子。椅子懸在虛空裡，四周漂著無數條發光的線，像一棵被連根拔起的樹，根鬚朝外，伸進每一場還未發生的雨。那些線的顏色各不相同：有的偏金，有的偏藍，有的已經開始發黑，邊緣捲曲，像被火燒過的紙。</p>
+<p>洛基坐在那裡。</p>
+<p>他的斗篷垂在椅側，頭髮比從前長，臉上的稜角比從前深。他的兩隻手向兩側張開，掌心朝上，每一根手指都牽著一條主幹。他不敢握緊，因為握緊會斷；也不敢放鬆，因為放鬆會散。他就這樣坐著，像一個替整片森林扶住樹幹的人。</p>
+<p>他已經坐了很久。久到他不再確定「久」是什麼意思。</p>
+<p>有時候他會閉上眼睛，聽見那些線裡傳來的聲音：一個女孩在生日蛋糕前許願；一列火車穿過平原；某個宇宙的雨落在鐵皮屋頂上，發出炒豆子一樣的聲響。他很喜歡那個聲音。他小的時候，阿斯嘉很少下雨。母親會在他睡不著的時候，用手掌覆住他的額頭，說：「閉上眼，聽。雨會幫你把煩惱洗掉。」</p>
+<p>他那時候不相信。他覺得煩惱這種東西，只會被更大的謊言洗掉。</p>
+<p>現在他知道了。煩惱不會被洗掉，只會被別人替你承擔。</p>
+<p>他想起自己第一次走進時間變異管理局的那一天。那時他剛從紐約逃走，手裡握著宇宙魔方，鞋底還沾著史塔克大樓的灰。他以為自己終於贏了一次——騙過了復仇者，騙過了命運，騙過了那個總是用失望看著他的哥哥。接下來的事他記得很清楚：一群穿制服的人從地板裡升起來，動作整齊得像一場排練過的葬禮。他被按在地上，臉貼著冰冷的白色地板，看見自己的倒影在拋光的地面裡扭曲成一個可笑的人。</p>
+<p>「你會被裁減。」他們說。「你的時間線已經偏離神聖時間線。」</p>
+<p>他當時笑了。他以為那只是一個更精緻的牢房。</p>
+<p>後來他遇見莫比烏斯。那個男人拿著一杯難喝的咖啡，問他：「你覺得你是為了什麼而活？」洛基說了一大串謊，連自己都差點相信。莫比烏斯聽完，只說：「你知道最好笑的是什麼嗎？你講了這麼多，卻一次都沒有提到你哥哥。」</p>
+<p>後來他遇見希薇。她把刀架在他脖子上，問他：「你一輩子都在別人的影子裡，你不累嗎？」他說不累。她說：「騙子。」然後吻了他，把他推回時間的門裡。</p>
+<p>後來他遇見那個在時間盡頭等著他們的人。那個人說，時間線必須只有一條，其他的都要剪掉，否則會爆發戰爭，會有無數個自己，互相毀滅。希薇問他：「誰有權決定？」那個人說：「我。」</p>
+<p>希薇殺了那個「我」。</p>
+<p>然後整個宇宙開始漏水。時間的織布機過載，分支像癌細胞一樣長出來，每一條都亮著，每一條都在喊：「讓我活。」洛基站在織布機前，看著那些線，突然明白了一件事——他這一生做過的所有事，都是為了讓別人注意到他。可現在，有幾兆條生命，正因為沒有人注意到它們，而要一起消失。</p>
+<p>他對希薇說：「我知道我想要什麼了。」</p>
+<p>他想要全部。他想要每一條線都活著。他想要那個在雨裡騎腳踏車的孩子，那個在生日蛋糕前許願的女孩，那個在超市裡為了兩塊錢跟店員爭執的老人——他想要他們全部。</p>
+<p>於是他拉開了門，走進虛空，把那些線一條一條撿起來，接在自己身上。熱度燒穿了他的掌心，痛得他跪了下來。他聽見自己身體裡有什麼東西斷掉，又長出來。他看見自己的手變成樹枝，腳變成根。他最後一次抬頭，看見希薇在門的另一邊哭。</p>
+<p>「再見。」他說。</p>
+<p>然後他坐上了那張椅子。</p>
+<p>他成了故事之樹。他不是國王，他是支架。他不能離開太久，因為每一秒的離開，都會讓某個地方少一個明天。</p>
+<p>所以當他出現在史蒂夫家的門廊時，他只剩下一個晚上的時間。</p>
+<p>一個晚上。他自己算過：他離開王座最多只能撐九個小時。九個小時之後，那些線會開始互相摩擦，產生火花；再過三十分鐘，第一個宇宙就會開始塌。</p>
+<p>他為什麼要來？</p>
+<p>因為他看過所有分支。在那些線裡，他看見人們做選擇：有人選擇遺忘，有人選擇復仇，有人選擇原諒，有人選擇什麼都不選。他看了很久，久到他以為自己已經不會再有感覺。直到他看見一條很細的線——細得幾乎要被其他線吞掉——一個男人在紐澤西的廚房裡洗碗，一個女人在餐桌前批示文件，一個孩子在樓上睡覺，床頭放著一架木頭飛機。</p>
+<p>那條線沒有什麼了不起的。它不會誕生英雄，不會改變歷史，不會有人替它寫史詩。它唯一的特別之處是：它是被人故意選出來的。在所有的可能性裡，有人放棄了神的位置，走進這條線，只為了把一支舞跳完。</p>
+<p>洛基在虛空裡看了那條線很久。</p>
+<p>他想起母親。想起她說「雨會幫你把煩惱洗掉」的那個晚上。想起自己從來沒有好好跟她說過一次再見。</p>
+<p>他站起來，對自己說：就一個晚上。</p>
+<p>他穿過時間的門，走進雨裡，敲了三下門。</p>
+<p>當佩姬打開門時，他看見史蒂夫站在她身後，身體微微前傾，像一張拉滿的弓。他差點笑出來——這個男人明明已經不在戰場上了，卻還是把自己擺在別人的前面。</p>
+<p>「我來幫你們。」他說。「你們兩個。」</p>
+<p>這句話不是謊言。這是他這一生說過最真的話之一。</p>
+<p>只是他沒有說出口的是：他幫的方式，可能比他們想像的更殘酷。因為在所有的時間線裡，只有一種方法能讓那顆樹撐得夠久——而那個方法，需要一個願意再次失去一切的人。</p>
+<p>他坐在史蒂夫家的客廳裡，接過佩姬遞來的熱茶，看著壁爐裡的火。雨水從他的制服下擺滴到地毯上，暈開一小塊深色。</p>
+<p>「你想聽實話嗎？」他問。</p>
+<p>「我們這種人，」佩姬說，「從來不聽別的話。」</p>
+<p>洛基點了點頭。</p>
+<p>「那好。」他說。「我時間不多，所以我們從最壞的部分開始。」</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自影集《洛基》第二季結局與 TVA 時間線設定。</p>
+</article>
+<article class="chapter" id="ch-03-three-thousand">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第三章</b><span class="tag u-tva">TVA｜時間變異管理局</span></p>
+    <h2>三千</h2>
+    <blockquote class="epigraph">宇宙不會發出聲音。它只會從螢幕上消失。</blockquote>
+    <p class="chapter__meta"><span>1,817 字</span><span>約 5 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>時間變異管理局的監控室，永遠是同一個溫度。</p>
+<p>二十二度。濕度百分之四十五。日光燈的嗡嗡聲維持在一個剛好能被忽略的頻率。牆上那排螢幕從地板延伸到天花板，每一格都映著不同的宇宙：有的正在下雪，有的正在戰爭，有的什麼都沒有，只有一片還沒成形的星雲。值班的人坐在椅子上，咖啡放在桌角，杯底壓著一張上週的排班表。</p>
+<p>莫比烏斯·M·莫比烏斯走進來的時候，手裡照例拿著一杯咖啡。他看了一眼杯面，皺眉。「這台機器是不是只會做一種咖啡？」</p>
+<p>「它只會做『咖啡』。」凱西說。他坐在控制台前，襯衫領口扣得太緊，像是隨時準備被叫去開會。「沒有別的口味。這是設計上的選擇。」</p>
+<p>「誰設計的？」</p>
+<p>「不知道。我問過，他們說檔案被裁減了。」</p>
+<p>莫比烏斯哼了一聲，走到自己的位置坐下。他把椅子往後推了一點，讓自己能夠看見整面牆。這是他多年來的習慣——不看單一螢幕，看整體。單一螢幕會騙人，整體不會。</p>
+<p>「今天有什麼事？」</p>
+<p>「沒有。」凱西說。「很安靜。」</p>
+<p>「安靜是好事。」</p>
+<p>「安靜是好事。」凱西重複了一次，像在確認這句話還有效。</p>
+<p>然後警報響了。</p>
+<p>不是那種尖銳的、讓人心跳加速的警報。是一聲低沉的、從地板深處傳上來的嗡鳴，像某個巨大的東西翻了個身。牆上的螢幕同時閃了一下，所有畫面都被切換成同一種顏色——暗紅，像血在清水裡散開。</p>
+<p>「報告。」莫比烏斯站起來。</p>
+<p>「10005 號地球與 1127 號地球。」凱西的手指在面板上飛快移動。「軌道正在交會。距離……十七萬公里。十五萬。十三萬。」</p>
+<p>「宇宙對撞。」莫比烏斯說。「啟動防護協議。」</p>
+<p>「已經啟動了。問題是——」凱西停頓了一下。「它們在開火。」</p>
+<p>主螢幕放大。兩顆藍綠色的星球懸在黑色的背景裡，像兩顆被同一條線拉近的彈珠。從其中一顆的表面，升起幾道極細的白線；幾秒後，另一顆的表面也亮起同樣的白線。白線在兩者之間的黑裡交錯，然後消失。接著，第一顆星球的邊緣出現了一塊焦黑。</p>
+<p>「它們在互相發射飛彈。」凱西說，聲音有點發抖。「它們知道對方要撞上來了。所以它們想先把對方打掉。」</p>
+<p>「這沒有用。」莫比烏斯說。「撞擊不會因為你打掉對方而停止。」</p>
+<p>「它們不是想停止撞擊。」O.B. 的聲音從門口傳來。他抱着一疊資料，眼鏡滑到鼻尖，走路的時候還在看手上的東西。「它們是想確保，就算自己死了，對方也活不成。」</p>
+<p>莫比烏斯回頭看他。「你怎麼知道？」</p>
+<p>「因為這是標準反應。」O.B. 把資料放在桌上。「我研究過三百多種文明第一次面對宇宙對撞時的行為模式。有百分之八十七會先攻擊對方。剩下百分之十三會試著溝通——但通常溝通到一半，就開始攻擊。」</p>
+<p>「那成功的案例呢？」</p>
+<p>O.B. 推了推眼鏡。「零。」</p>
+<p>監控室的門又開了。這次進來的是分鐘小姐。她還是那副老樣子：小小的身體，橙色的臉，指標式的眼睛，笑的時候指針會轉一圈。</p>
+<p>「早安，各位！」她的聲音甜得像糖漿。「提醒一下，根據時間變異管理局第三條規章，所有人員都應該待在自己的時間線裡，不要互相串門子喔。宇宙就像公寓，你有你的房間，別人有別人的房間，大家相親相愛，不要亂開門——」</p>
+<p>「分鐘小姐。」莫比烏斯打斷她。</p>
+<p>「是的，莫比烏斯先生？」</p>
+<p>「現在不是宣導的時候。」</p>
+<p>「永遠都是宣導的時候。」她說，但指針停了下來。她看向主螢幕，那雙眼睛裡的指針突然不轉了。「噢。」</p>
+<p>第二個警報響了。</p>
+<p>「第三起。」凱西說。「804 號地球與 619 號地球。」</p>
+<p>「第四起。1220 與 217。」</p>
+<p>「第五起。第六起——」</p>
+<p>O.B. 走到主控台前，把資料夾翻開。「這不是隨機的。」他說。「對撞的頻率在加速。第一起跟第二起之間隔了四十分鐘；第二起跟第三起隔了七分鐘；現在每三十秒就有一起。」</p>
+<p>「為什麼？」</p>
+<p>「因為樹在撐不住。」O.B. 說。</p>
+<p>所有人都安靜了。牆上的螢幕裡，那棵看不見的樹正在發光——不是健康的金色，而是被火燒過之後、還會亮一下的那種紅。每一條分支的末端都在顫抖，像秋天最後一批葉子。</p>
+<p>「洛基。」莫比烏斯低聲說。</p>
+<p>「他在撐。」O.B. 說。「但有人在鋸樹根。」</p>
+<p>主螢幕的角落彈出一個新的視窗。那是一段被攔截到的能量訊號，波形呈現一種不自然的、整齊的綠色。O.B. 把它放大，背景裡出現一個模糊的畫面：某個宇宙的街道上，空氣裂開一道圓，圓裡走出一個披著綠色斗篷的人影。他沒有停留，只是抬手，街道兩側的燈同時熄滅。</p>
+<p>「認得這個訊號嗎？」O.B. 問。</p>
+<p>凱西搖頭。</p>
+<p>「我認得。」莫比烏斯說。他的聲音變得很輕。「這是拉托維尼亞的符文。我們在檔案裡看過——很多年前，某個被裁減的時間線裡。」</p>
+<p>「末日博士。」O.B. 說。</p>
+<p>分鐘小姐的指針開始瘋狂轉動。「這個名字不在我的資料庫裡。這個名字不在我的資料庫裡。這個名字——」</p>
+<p>「夠了。」莫比烏斯說。他轉向凱西。「聯絡所有外勤小隊。把所有能動的探員都叫回來。」</p>
+<p>「要守哪裡？」</p>
+<p>莫比烏斯看著牆上的數字。</p>
+<p>那個數字本來是「3」。現在是「20」。然後是「100」。然後是「300」。數字跳動的速度越來越快，快到螢幕來不及重新整理，只剩下一片模糊的紅。</p>
+<p>最後，它停在「3000」。</p>
+<p>「三千個宇宙。」凱西說。他的手放在鍵盤上，卻沒有敲下任何一個鍵。「三千個。」</p>
+<p>「其中一個是 X 戰警的宇宙。」O.B. 指著角落的一格螢幕。畫面裡是一所學校：紅磚建築，草坪，旗桿，幾十個孩子在操場上跑。天空的顏色不太對，像有人把一整罐藍色顏料倒進了水裡，然後忘了攪拌。</p>
+<p>「10005 號地球。」莫比烏斯說。「變種人的世界。」</p>
+<p>他看著那個畫面。孩子們還在跑。有一個孩子跌倒了，另一個停下來扶他。他們不知道天空怎麼了。他們只知道下課時間快結束了。</p>
+<p>「他們撐不了多久。」O.B. 說。「如果對撞繼續加速，10005 會在四十分鐘內進入大氣層摩擦。」</p>
+<p>莫比烏斯拿起咖啡，喝了一口，發現已經涼了。</p>
+<p>「洛基把樹撐住，」他說，「不是為了讓我們坐在這裡，看著它燒。」</p>
+<p>他把杯子放下。「叫醒所有人。」</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《終局之戰 加碼重映》TVA 片尾片段。</p>
+</article>
+<article class="chapter" id="ch-04-chess">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第四章</b><span class="tag u-x">X 戰警宇宙｜Earth-10005</span></p>
+    <h2>另一個宇宙的棋局</h2>
+    <blockquote class="epigraph">他們吵了一輩子，只為了證明對方不該存在；到頭來，要活下來，得先承認對方也在。</blockquote>
+    <p class="chapter__meta"><span>1,835 字</span><span>約 5 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>澤維爾天才少年學院的下午，總是有陽光。</p>
+<p>那間書房的窗子朝西，午後的日照會斜斜地切進來，把棋盤照成一半明、一半暗。查爾斯·賽維爾坐在輪椅上，雙手交疊放在膝上；艾瑞克·藍歇爾坐在他對面，穿著深色的高領毛衣，手指拈著一枚黑騎士，遲遲沒有落下。</p>
+<p>「你在拖時間。」查爾斯說。</p>
+<p>「我在想。」</p>
+<p>「你想了四十年。」</p>
+<p>「那是因為你每次都走同一種開局。」艾瑞克把騎士放下。「保守。溫和。永遠留著後路。」</p>
+<p>查爾斯笑了笑，把白主教移到一個看起來毫無威脅的位置。「後路不是軟弱，艾瑞克。後路是給那些還想活下去的人走的。」</p>
+<p>「活著不是目的。」</p>
+<p>「那什麼是？」</p>
+<p>艾瑞克沒有回答。他伸手拿起一枚兵，往前推了一格。那一步很普通，普通到查爾斯挑了挑眉。</p>
+<p>「你在讓棋。」</p>
+<p>「我在給你一個機會。」</p>
+<p>「你從來不給我機會。」</p>
+<p>「我給過。」艾瑞克說。「四十年前，我給過你一次。你選擇了他們。」</p>
+<p>書房裡安靜了一會兒。窗外的草坪上，幾個孩子在玩球。球滾到樹下，一個男孩跑過去撿，另一個女孩在後面喊他名字。陽光把他們的影子拉得很長，長到幾乎要碰到書房的門檻。</p>
+<p>「他們今天很吵。」查爾斯說。</p>
+<p>「他們每天都很吵。」</p>
+<p>「不。」查爾斯的語氣變了。「今天不一樣。」</p>
+<p>他閉上眼睛。</p>
+<p>艾瑞克看著他。他認識這個表情：查爾斯在聽。不是用耳朵，是用整個世界。他的意識會像水一樣滲進每一條縫隙，聽見每一個人最不想被聽見的那句話。</p>
+<p>通常，他會在幾秒後睜開眼，說一句無關緊要的話，比如「三號房的男孩在偷吃糖」或「廚房阿姨在跟園丁談戀愛」。但這一次，他沒有睜開眼。他的手指抓住了輪椅的扶手，指節泛白。</p>
+<p>「查爾斯？」</p>
+<p>「太多了。」查爾斯說。他的聲音很輕，像在夢裡說話。「太多了……他們都在叫。」</p>
+<p>「誰在叫？」</p>
+<p>「不是這裡的人。」查爾斯的額頭冒出冷汗。「是別的……世界。很多個。他們在往下掉。他們知道自己要死了。」</p>
+<p>艾瑞克站起來，走到窗邊。他抬頭看天。</p>
+<p>天空是藍的。雲是白的。草坪上的孩子還在跑。但他活了這麼久，知道天空可以同時是藍的，又是錯的。他閉上眼，感受金屬。</p>
+<p>地球本身就是一塊巨大的磁鐵。地核在轉，磁場在流動，每一根鋼筋、每一顆螺絲、每一枚藏在抽屜深處的硬幣，都在向他報告自己的位置。他習慣了這種低語，像一個住在海邊的人習慣了浪聲。</p>
+<p>但今天，浪聲裡多了一種東西。</p>
+<p>「有東西在上方。」他說。「很高。不是衛星。」</p>
+<p>「多大？」</p>
+<p>「很大。」艾瑞克睜開眼。「而且不只一個。」</p>
+<p>走廊傳來腳步聲，沉穩、規律。門被推開，史考特·桑瑪斯走進來，墨鏡後面的臉沒有表情，但他握著門把的手指太用力了。</p>
+<p>「教授。」他說。「你最好出來看。」</p>
+<p>他們走到庭院。孩子們已經被老師帶回室內，草坪上只剩下一顆沒人撿的球。天空還是藍的，但在藍的深處，有兩個圓。</p>
+<p>它們很淡，淡得像玻璃上的指紋。一個偏紅，一個偏藍。它們不該在那裡——它們太大了，大到不可能是雲，也不可能是月亮。它們像兩顆被釘在天頂的星球，正緩慢地、不可逆地，向彼此靠近。</p>
+<p>「那是什麼？」史考特問。</p>
+<p>「那是另一個世界。」查爾斯說。「兩個。它們正在對撞。」</p>
+<p>「對撞會怎樣？」</p>
+<p>「會死。」查爾斯說。「不是這裡的人先死。是它們上面的人先死。然後是它們的太陽，它們的歷史，它們所有來不及做完的事。最後，如果沒有人阻止，會輪到我們。」</p>
+<p>艾瑞克看著那兩個圓，忽然笑了。那笑容很淡，沒有一點愉快。</p>
+<p>「你知道最諷刺的是什麼嗎？」他說。「我們花了這麼多年，爭論人類跟變種人誰該活下來。結果宇宙連問都沒問，就把我們歸類成同一種東西——活的。」</p>
+<p>「那你要怎麼做？」史考特問。</p>
+<p>「做我們一向做的事。」艾瑞克說。「活下來。」</p>
+<p>「不是。」查爾斯說。</p>
+<p>所有人都看向他。他抬頭看著天空，輪椅在草地上壓出兩道淺痕。</p>
+<p>「如果我們只是在這裡等，」他說，「那兩個世界撞完之後，下一個就是我們。我們的學校、我們的孩子、我們吵了四十年的那些事——全部都會變成別人的螢幕上，一格紅色的數字。」</p>
+<p>他轉過輪椅，看向史考特。</p>
+<p>「我們得過去。」</p>
+<p>「過去？」史考特皺眉。「教授，我們連那是哪裡都不知道。」</p>
+<p>「我知道。」查爾斯說。「我剛才聽到了。那邊有人的腦子裡，有一扇門。門的另一邊，有人正在召集所有能站起來的人。」</p>
+<p>「你確定那是邀請？」</p>
+<p>「不是。」查爾斯說。「是求救。」</p>
+<p>艾瑞克沉默了很久。他低頭看著自己的手，那雙可以撕開城市的手，此刻只是兩隻普通的手，指節上有年紀的斑。</p>
+<p>「如果我們過去，」他說，「可能會有人回不來。」</p>
+<p>「我知道。」</p>
+<p>「孩子們怎麼辦？」</p>
+<p>「所以我們要贏。」查爾斯說。</p>
+<p>他抬起頭。書房的窗裡，幾十張年輕的臉貼在玻璃後面，眼睛睜得很大。他們不知道天空怎麼了，但他們知道大人們的表情不對。</p>
+<p>查爾斯舉起手，向他們比了一個手勢——那是學院裡的暗號，意思是「沒事了，去吃飯」。</p>
+<p>孩子們猶豫了一下，慢慢散開。</p>
+<p>艾瑞克看著他。「你騙他們。」</p>
+<p>「我給他們十分鐘。」查爾斯說。「十分鐘之後，我們出發。」</p>
+<p>他轉動輪椅，往書房的方向去。經過史考特身邊時，他停了下來。</p>
+<p>「史考特。」</p>
+<p>「是。」</p>
+<p>「把所有人集合起來。」查爾斯說。「不是演習。」</p>
+<p>史考特摘下墨鏡，擦了擦鏡片，又戴回去。他的眼睛在鏡片後面亮了一下，像一道被壓抑的紅色閃電。</p>
+<p>「了解。」他說。</p>
+<p>他轉身走進走廊。腳步聲在空蕩的校舍裡迴響，一聲比一聲快。</p>
+<p>那天下午，澤維爾學院的鐘聲比平常早響了十分鐘。孩子們以為是火警演習，嘻嘻哈哈地排隊。只有幾個年紀比較大的，看見校門口站著一個他們從來沒見過的男人。</p>
+<p>那人穿著一套不合時宜的棕色西裝，手裡拿著一杯外帶咖啡，另一手舉著一個發著橙光的小裝置。他抬頭看了看天空，又低頭看了看裝置，嘆了口氣。</p>
+<p>「三千個。」他自言自語。「我連咖啡都還沒喝完。」</p>
+<p>他按下裝置上的一個鍵。空氣裡出現一道門。</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《末日崛起》前導預告：X 學院、查爾斯與艾瑞克的棋局。</p>
+</article>
+<article class="chapter" id="ch-05-fourth-child">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第五章</b><span class="tag u-f4">驚奇4超人宇宙｜Earth-828</span></p>
+    <h2>第四個孩子</h2>
+    <blockquote class="epigraph">每個父母都相信自己的孩子與眾不同。只有極少數的父母，是對的。</blockquote>
+    <p class="chapter__meta"><span>2,301 字</span><span>約 6 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>巴克斯特大樓的育兒室，是整棟樓裡最安靜的地方。</p>
+<p>牆上漆著淡藍色的雲，天花板垂下一座會自己轉的星象儀，行星按照真實的比例排列，只是縮小了幾十億倍。窗邊有一張搖椅，椅背上搭著一條手織的毛毯，毯子的邊角繡著一個歪歪扭扭的「F」——那是強尼繡的，他堅持要繡，結果把 F 繡成了 E，蘇沒有拆掉。</p>
+<p>富蘭克林躺在搖籃裡，眼睛睜著。他不常哭。護士說這是好事，蘇知道不是。他只是不需要哭。他餓的時候，奶瓶會自己飄過來；他冷的時候，毯子會自己蓋好；他做夢的時候，房間裡的光會跟著他的呼吸變亮。</p>
+<p>蘇·史東坐在搖椅裡，把故事書攤在膝上。</p>
+<p>「從前，」她唸道，「有一個小男孩，住在一個很小很小的星球上。那個星球上只有一間房子、一棵樹，和一口井。小男孩每天的工作，是替星星點燈。」</p>
+<p>搖籃裡傳來一聲小小的、像氣泡破掉的聲音。蘇抬起頭。富蘭克林正看著她，眼神專注得不像嬰兒。</p>
+<p>「你聽得懂，對不對？」她輕聲說。「你什麼都聽得懂。」</p>
+<p>她翻過一頁。星象儀的影子在天花板上緩慢移動，把木星投在她的額頭上。</p>
+<p>「有一天，一顆流星掉進了他的井裡。小男孩問流星：你從哪裡來？流星說：我從一個很遠的地方來，那裡有很多人，很多燈，很多聲音。小男孩問：那裡好嗎？流星說：很好，可是那裡的人，總是忘記自己已經擁有什麼。」</p>
+<p>蘇停下來，摸了摸兒子的頭。他的頭髮很軟，帶著奶香。</p>
+<p>「後來呢？」門口傳來一個聲音。</p>
+<p>李德·理查斯靠在門框上，襯衫下擺沒有紮好，眼鏡推到額頭，手裡還拿著一支筆。他看起來像三天沒睡，但眼睛很亮。</p>
+<p>「後來小男孩決定，」蘇說，「把井裡的水，分給每一個路過的旅人。」</p>
+<p>「聽起來像一個很不會算資源配置的故事。」</p>
+<p>「這叫慷慨，李德。」</p>
+<p>「我知道。」李德走進來，在搖椅邊蹲下，看著兒子。「我只是覺得，那個小男孩最後會渴死。」</p>
+<p>蘇笑了。「你小的時候，你媽唸什麼故事給你聽？」</p>
+<p>「物理學入門。」</p>
+<p>「難怪你長成這樣。」</p>
+<p>李德伸手，讓富蘭克林的小手抓住他的食指。嬰兒的力氣很小，但李德總覺得，那隻手裡藏著整個宇宙的重量。</p>
+<p>「外面怎麼樣？」蘇問。</p>
+<p>「大氣層的讀數還有點怪。」李德說。「行星吞噬者離開之後，我們的地球軌道偏移了零點三度。不是大問題，但也不正常。」</p>
+<p>「會恢復嗎？」</p>
+<p>「應該會。」他停了一下。「如果我們有足夠的時間。」</p>
+<p>樓下傳來爭執聲。強尼的聲音穿過三層樓板：「——我說過了，那塊披薩是我的！」</p>
+<p>「上面寫了我的名字！」班·格林姆回吼。「用你的火焰筆寫的！你以為我看不懂英文？」</p>
+<p>「那是標記！標記不等於所有權！」</p>
+<p>「你他媽的——」</p>
+<p>「班。」蘇揚聲說，聲音不大，但整棟樓都聽見了。「語言。」</p>
+<p>樓下安靜了半秒。</p>
+<p>「……抱歉。」班悶悶地說。「但那塊披薩真的是我的。」</p>
+<p>李德揉了揉眼睛。「我下去看看。」</p>
+<p>「不用。」蘇說。「他們十分鐘後就會和好。每次都是這樣。」</p>
+<p>她把故事書合上，放在膝上。</p>
+<p>「李德。」</p>
+<p>「嗯？」</p>
+<p>「Victor 的事，你有再想過嗎？」</p>
+<p>李德的表情沒有變，但他握著兒子手指的手緊了一下。</p>
+<p>「想過。」他說。「每天都在想。」</p>
+<p>維克多·馮·杜姆。這個名字在巴克斯特大樓裡，像一道沒有完全癒合的傷。他曾經是李德最優秀的同學，是蘇在實驗室裡最早認識的人之一，是那種一走進房間，所有人都會不自覺把背挺直的人。他聰明、傲慢、永遠比別人早三步看到答案。他最後一次出現在他們的雷達上，是在一次前往拉托維尼亞的實驗途中——然後就沒有然後了。官方說他死了。李德從來不信。</p>
+<p>「如果他还活著，」蘇說，「他會來找我們嗎？」</p>
+<p>「他會的。」李德說。「他只是還沒決定，要用什麼方式。」</p>
+<p>樓下的爭執聲又起來了。這次多了赫比的電子音，似乎在試圖調解。</p>
+<p>蘇低頭看著兒子。富蘭克林打了個哈欠，眼睛慢慢閉上。</p>
+<p>「我唸最後一段給你聽。」她說。「然後你要睡覺。」</p>
+<p>她翻到最後一頁。星象儀的光在天花板上轉到海王星，房間的藍色變得更深。</p>
+<p>「小男孩點亮了最後一顆星。他抬頭看著天空，發現每一個他點過的燈，都在對他眨眼。他忽然明白，他不需要離開他的小星球，才能看見整個宇宙。因為整個宇宙，早就住在他給出去的每一束光裡。」</p>
+<p>她合上書。</p>
+<p>「晚安，富蘭克林。」</p>
+<p>她彎下腰，親了親兒子的額頭。然後站起來，走到門邊，把大燈關掉，只留下牆角那盞小小的夜燈。</p>
+<p>她轉身。</p>
+<p>搖籃邊站著一個男人。</p>
+<p>他很高，穿著深綠色的斗篷，臉被一張金屬面具覆蓋。面具的線條很冷，眼窩深處沒有一點光。他站在那裡，沒有聲音，沒有氣息，像一個被錯放進這個房間的影子。</p>
+<p>蘇沒有尖叫。她做了更可怕的事——她認出了他。</p>
+<p>「Victor。」她說。</p>
+<p>面具後的人微微偏頭。</p>
+<p>「你總是這樣叫。」他說。聲音透過金屬，變得低沉而遙遠，但那個咬字、那個把每個音節都收得很乾淨的習慣，沒有變。「即使在我們最後一次見面的時候，你還是在叫我 Victor。」</p>
+<p>「你怎麼進來的？」</p>
+<p>「走進來的。」他說。「你們的大樓很好客。門沒有鎖。」</p>
+<p>「李德——」</p>
+<p>「他聽不見。」維克多說。「不是因為我做了什麼。是因為這個房間，現在不在他的時間裡。」</p>
+<p>蘇的手背在身後，無聲地握緊。她的力場在皮膚下蓄積，像一層看不見的薄膜。</p>
+<p>「你想做什麼？」</p>
+<p>維克多沒有回答。他往前走了一步，低頭看著搖籃裡的嬰兒。富蘭克林睜著眼，沒有哭。他看著那張鐵臉，像看著一個熟悉的玩具。</p>
+<p>「他認得我。」維克多說。</p>
+<p>「他只是不怕你。」</p>
+<p>「不。」維克多說。「他認得我。因為他跟我一樣。」</p>
+<p>蘇的力場亮了起來，藍色的光在房間裡擴散，把星象儀的影子切成碎片。</p>
+<p>「你不一樣。」她說。「你跟我們一起工作過。你吃過我們家的晚餐。你抱過他。」</p>
+<p>「我抱過他。」維克多重複了一次。他的聲音裡第一次出現裂縫。「在那個世界裡。在那個已經不存在的世界裡。」</p>
+<p>他伸出手，隔著手套，輕輕碰了碰搖籃的邊緣。金屬與木頭接觸，發出一聲很輕的叩響。</p>
+<p>「蘇，」他說，「你知道宇宙是怎麼運作的嗎？」</p>
+<p>「我研究過。」</p>
+<p>「那你應該知道，每一次有人回到過去，每一次有人改寫時間，都會有一整個世界，被替換掉。不是死。是被替換。像換掉一張唱片的曲子，而原本那首歌裡的人，從來不知道自己被換掉了。」</p>
+<p>他的手收回斗篷裡。</p>
+<p>「我來自一個被替換掉的世界。我的母親、我的實驗室、我認識的每一個人——他們全部都是『沒有發生過的事』。而你們，」他看向蘇，「你們活在一個偷來的世界裡，還以為那是你們挣來的。」</p>
+<p>「所以你要報復？」</p>
+<p>「我要還原。」維克多說。「把每一個人，還給他們原本應該擁有的人生。」</p>
+<p>「包括他？」蘇看向搖籃。</p>
+<p>維克多沉默了。</p>
+<p>富蘭克林發出一個聲音，很小，像在笑。</p>
+<p>「他不在任何人的計算裡。」維克多最後說。「他是這一切裡面，唯一沒有被偷走的東西。」</p>
+<p>他退後一步。斗篷掃過地板，留下一道極淡的綠光。</p>
+<p>「我不是來搶他的。」他說。「我來給他一個，沒有人能從他手裡奪走的世界。」</p>
+<p>蘇的力場終於撐不住了，房間的空氣像玻璃一樣裂開。她衝上前，把兒子抱進懷裡。</p>
+<p>等她抬起頭，搖籃邊已經沒有人了。地板上留著一枚燒灼的符文，形狀像一個被拉長的「D」。窗外，天空的藍色深了一層。</p>
+<p>樓下，李德終於推開門衝上來。「蘇？我剛才——我剛才好像有一分鐘，完全不記得自己在做什麼——」</p>
+<p>蘇抱著兒子，背對著他。她的肩膀在發抖。</p>
+<p>「李德，」她說，「把所有人叫醒。」</p>
+<p>「現在是半夜。」</p>
+<p>「我知道。」她說。「他回來了。」</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《驚奇4超人：第一步》片尾與《末日崛起》預告：末日博士與富蘭克林。</p>
+</article>
+<article class="chapter" id="ch-06-ship">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第六章</b><span class="tag u-616">616 主宇宙｜新復仇者大樓</span></p>
+    <h2>天外來船</h2>
+    <blockquote class="epigraph">招牌可以註冊，勇氣不行。</blockquote>
+    <p class="chapter__meta"><span>1,762 字</span><span>約 5 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>紐約的復仇者大樓，現在有兩個地址。</p>
+<p>一個在官方文件上，叫「復仇者總部」；另一個在媒體嘴裡，叫「新復仇者大樓」。兩邊為了這個名字，已經在法院見了三次面。第一次是山姆·威爾森提起的商標侵權訴訟，第二次是對方申請駁回，第三次是雙方律師在走廊上互相瞪著，瞪到法官不耐煩，說：「你們不如去打一架。」</p>
+<p>「我們打過了。」巴奇當時說。「在德國。」</p>
+<p>「結果呢？」</p>
+<p>「平手。」</p>
+<p>法官嘆了口氣，宣布休庭。</p>
+<p>這天下午，山姆站在頂樓的停機坪上，看著紐約的天際線。他的盾牌靠在欄杆邊，紅白藍的塗裝被夕陽照得發亮。風很大，把他的夾克吹得獵獵作響。</p>
+<p>「你又在想什麼？」華金·托雷斯從樓梯間走上來，手裡拿著兩罐汽水。他現在穿著自己的獵鷹裝，翼收起時像一件太重的背包。</p>
+<p>「想我們到底在做什麼。」山姆接過汽水，拉開拉環。「我有一個團隊，六個人，三個人還在考慮要不要簽合約。我有一棟大樓，一半的樓層租給了一家律師事務所。我有一面盾牌，還有一個稱號，這個稱號現在有兩隊人在用。」</p>
+<p>「至少你的那一隊是真的。」</p>
+<p>「什麼意思？」</p>
+<p>華金指了指樓下。隔著三條街，另一棟大樓的屋頂上，可以看到幾個人影在練習。其中一個穿著改過的美國特工制服，正在對空氣揮拳；另一個紅色的身影在舉重，槓鈴兩端各掛著一輛報廢的機車。</p>
+<p>「他們今天早上發了一支宣傳影片。」華金說。「標題是《我們才是復仇者》。背景音樂用得很激昂。紅色守衛者在裡面哭了兩次。」</p>
+<p>山姆喝了一口汽水。「他哭的時候，是真情還是演技？」</p>
+<p>「我覺得是真情。他哭完還問導演有沒有拍到他的好角度。」</p>
+<p>山姆笑了。笑完之後，他的表情又沉下去。</p>
+<p>「你知道最難的是什麼嗎？」他說。「不是打敗誰。是讓人家相信，這件事還值得做。」</p>
+<p>「那你相信嗎？」</p>
+<p>山姆沒有回答。他看著盾牌。那面盾牌是史蒂夫留給他的，不只是一個武器，還是一個問題——一面鏡子，每天照著他問：你配嗎？</p>
+<p>「我以前覺得，」他慢慢說，「接過這面盾牌，就是要變成他那樣的人。後來我發現，我永遠不會變成他那樣。我只能變成我這樣。」</p>
+<p>「那也很好。」</p>
+<p>「是嗎？」</p>
+<p>「你問過紐約的人嗎？」華金說。「上次那個事件之後，有記者在街頭採訪。一個小女孩說，她最喜歡的英雄是美國隊長，因為他會飛。」他笑了笑。「她不知道以前的美國隊長不會飛。她只知道，有一個人在天空上接住了她。」</p>
+<p>山姆低頭看著自己的手。那雙手很粗糙，指節上有舊傷。</p>
+<p>「好吧。」他說。「把大家叫來。我們要談談下一件事。」</p>
+<p>「什麼事？」</p>
+<p>「太空。」山姆說。「最近上面的讀數不太對。我問過軍方，他們說沒事。我問過天文台，他們說不知道。我希望是我多心。」</p>
+<p>他話還沒說完，大樓的警報響了。</p>
+<p>不是火警，也不是空襲。是一種更低、更沉的頻率，從建築的鋼骨裡傳出來，讓牙齒發麻。頭頂的燈閃了一下，然後全部切換成紅色。</p>
+<p>「什麼情況？」山姆抓起盾牌。</p>
+<p>「不知道。」華金已經展開翅膀。「我去看——」</p>
+<p>他還沒起飛，天空就裂開了。</p>
+<p>不是真的裂開。是雲層被某種東西推開，像有人用手抹過一張濕掉的畫。一道巨大的陰影從天頂落下，掃過曼哈頓，掃過東河，掃過自由女神像。街上的人同時抬起頭。</p>
+<p>那是一艘船。</p>
+<p>它很大，大到讓旁邊的摩天大樓看起來像玩具。船身是銀白色的，流線型，尾部拖著四道淡藍色的光。它穿過大氣層的時候沒有發出聲音，只有一種低低的、像大提琴在遠處拉長的嗡鳴。</p>
+<p>山姆舉起盾牌，擋住撲面而來的風。他瞇著眼，看清了船身側面那個標誌。</p>
+<p>一個圓，裡面是一個數字：4。</p>
+<p>「那是什麼？」華金喊。</p>
+<p>「我不知道。」山姆說。「但我知道那個標誌。」</p>
+<p>「驚奇4超人？」</p>
+<p>「對。」山姆說。「問題是，他們不該存在於這個宇宙。」</p>
+<p>船在離大樓三百公尺的上空停住。它懸在那裡，沒有降落，也沒有開火。幾秒後，船腹打開，一道階梯緩緩放下。</p>
+<p>第一個走出來的人，穿著一件舊夾克。他沒有戴頭盔，沒有拿盾牌，頭髮比記憶裡短，臉上有風霜，但那個站姿——雙腳與肩同寬，重心微微前傾，像隨時準備往前一步——沒有變。</p>
+<p>山姆的手垂了下來。</p>
+<p>「不可能。」他說。</p>
+<p>那個人沿著階梯往下走，走到一半，抬頭看見了他。他停下腳步，笑了一下。那個笑容很淺，帶著一點疲憊，像一個剛下班的人看見家裡的燈還亮著。</p>
+<p>「山姆。」史蒂夫·羅傑斯說。</p>
+<p>山姆張了張嘴，沒有發出聲音。</p>
+<p>「我知道。」史蒂夫說。「我有很多事要解釋。但可不可以先讓我下來？這個階梯比我記得的高。」</p>
+<p>華金在旁邊小聲說：「長官，這是……？」</p>
+<p>「這是，」山姆說，聲音有點啞，「一個我以為已經退休的人。」</p>
+<p>他往前走了一步，又停住。他的眼眶有點熱，但他沒有讓它掉下來。他把盾牌換到左手，伸出右手。</p>
+<p>史蒂夫走下最後一階，握住了那隻手。他的手很冷，但握得很緊。</p>
+<p>「你看起來很累。」史蒂夫說。</p>
+<p>「你看起來像老了十歲。」</p>
+<p>「差不多。」</p>
+<p>他們同時笑了。笑聲很短，像兩個人在一場葬禮上偷偷交換了一個只有彼此懂的笑話。</p>
+<p>然後史蒂夫的表情變了。他轉頭看向天空。那兩個圓——一個偏紅，一個偏藍——已經比剛才更近了。它們不再像玻璃上的指紋，而像兩顆掛在屋簷下的水滴，隨時會落下來。</p>
+<p>「山姆，」史蒂夫說，「我需要你把所有人都找來。」</p>
+<p>「所有人？」</p>
+<p>「所有還願意站起來的人。」史蒂夫說。「還有一件事。」</p>
+<p>「什麼？」</p>
+<p>史蒂夫回頭看了一眼船艙。艙門裡，四個人影並肩站著：一個穿藍色制服的高個子、一個金髮的女人、一個年輕的男人，和一個由橙色岩石構成的巨大身影。</p>
+<p>「他們來自另一個宇宙。」史蒂夫說。「他們的世界，已經沒有了。」</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《雷霆特攻隊*》片尾與《末日崛起》正式預告：驚奇4超人飛船抵達、史蒂夫歸來。</p>
+</article>
+<article class="chapter" id="ch-07-wakanda">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第七章</b><span class="tag u-616">616 主宇宙｜瓦干達</span></p>
+    <h2>瓦干達的客人</h2>
+    <blockquote class="epigraph">和平不是沒有戰爭，是兩個都知道怎麼打仗的人，決定先喝一杯。</blockquote>
+    <p class="chapter__meta"><span>1,895 字</span><span>約 5 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>瓦干達的邊境，有一片不在地圖上的湖。</p>
+<p>湖水很深，深到光線只能穿透前三十公尺，再往下就是純粹的黑。湖底有一座城市，用振金建成，牆上刻著幾百年前的星圖。那是納摩的領地，塔洛坎。幾百年來，瓦干達人知道湖的存在，湖也知道瓦干達人的存在。雙方保持著一種很微妙的默契：你不下來，我不上去。</p>
+<p>這份默契在幾年前差點破裂。後來又勉強縫了回去。縫線很細，細到一個噴嚏就會斷。</p>
+<p>這天下午，舒莉坐在湖邊的岩石上，赤著腳，腳踝浸在水裡。她穿著黑色的長袍，脖子上掛著一串由振金與獸骨串成的項鍊。恩巴庫站在她身後十步遠的地方，手裡拿著一根長矛，矛尖朝下——那是他表達「我沒有敵意，但我有長矛」的方式。</p>
+<p>「你確定他會來？」恩巴庫問。</p>
+<p>「他會來。」</p>
+<p>「你怎麼知道？」</p>
+<p>「因為他好奇。」舒莉說。「納摩最大的弱點，不是他的力量，是他受不了別人知道一些他不知道的事。」</p>
+<p>水面出現一圈漣漪。然後是第二圈，第三圈。漣漪的中心慢慢隆起，一個男人從水裡升起來，沒有濺起一點水花。</p>
+<p>他赤裸著上身，皮膚泛著一層深藍色的光，耳朵兩側有鰭狀的紋路。他的肩膀上披著一件用海藻與貝殼編成的披風，走路的時候，水會自動從他身上退開，像臣民在讓路。</p>
+<p>「舒莉。」他說。他的聲音很低，帶著一種在水裡說話的人才有的共鳴。</p>
+<p>「納摩。」舒莉沒有站起來。「謝謝你來。」</p>
+<p>「我來，是因為你說有件事，比我們的爭執更重要。」納摩在她對面的一塊岩石上坐下。「說吧。但如果你是要我簽什麼條約，我現在就可以回水裡。」</p>
+<p>「不是條約。」</p>
+<p>「那就好。我討厭條約。條約是給那些沒有牙齒的人簽的。」</p>
+<p>恩巴庫在後面咳了一聲。</p>
+<p>舒莉沒有理他。她抬頭看著天空。那兩個圓已經不再是淡淡的指紋了——它們現在清晰可見，一個偏紅，一個偏藍，邊緣帶著一層薄薄的光暈，像兩顆正在被燒紅的鐵球。</p>
+<p>納摩順著她的目光看上去。他的表情沒有變，但他的手在水裡握了一下。</p>
+<p>「那是什麼？」</p>
+<p>「我不知道。」舒莉說。「但我的探測器說，它們是兩個世界。完整的世界。有山，有海，有城市。」</p>
+<p>「它們在靠近。」</p>
+<p>「對。」</p>
+<p>「靠近會怎樣？」</p>
+<p>「會撞上。」舒莉說。「撞上之後，兩個都會碎。碎掉的東西會掉下來，掉到我們頭上。」</p>
+<p>納摩沉默了一會兒。湖面上有風，吹出一層細細的皺紋。</p>
+<p>「所以你要我幫你打仗。」</p>
+<p>「我要你幫我救人。」</p>
+<p>「有差別嗎？」</p>
+<p>「有。」舒莉說。「打仗是為了贏。救人是為了讓一些人，還有機會輸。」</p>
+<p>納摩看著她，忽然笑了。那笑容很難讀，像海面上的光，一下子亮，一下子暗。</p>
+<p>「你越來越像你哥哥了。」他說。</p>
+<p>「我知道。」舒莉說。「他有時候會出現在我的夢裡，罵我做事不夠快。」</p>
+<p>「他會罵你什麼？」</p>
+<p>「他會說，舒莉，你為什麼還在跟這個魚人聊天，還不快點去把世界修好。」</p>
+<p>納摩的笑意更深了一點。「他確實會這樣說。」</p>
+<p>就在這時，天空傳來那聲嗡鳴。</p>
+<p>低低的，像大提琴在遠處拉長。湖面的水開始震動，漣漪變成小浪，小浪變成波。納摩站起來，抬頭看著天空。一艘銀白色的船從雲層裡穿出來，船身側面印著一個圓，圓裡是一個數字：4。</p>
+<p>「你的客人？」納摩問。</p>
+<p>「不是。」舒莉說。</p>
+<p>船在湖的上空停住。它的推進器向下噴出四道淡藍色的光，把湖水壓出一個巨大的凹面。水牆從凹面的邊緣升起，越升越高，像一座正在生長的藍色山脈。</p>
+<p>「它會淹掉岸邊的村子。」恩巴庫說。</p>
+<p>「我知道。」舒莉說。</p>
+<p>她正要抬手，湖面上忽然出現一道透明的牆。</p>
+<p>那道牆憑空出現，從水面一直延伸到天空，把整道水牆擋在外面。水撞上牆，發出轟然巨響，濺起的水花像雨一樣落下，卻沒有一滴越過那條線。</p>
+<p>船腹打開，一道階梯放下。四個人走下來。</p>
+<p>第一個是李德·理查斯。他的身體在落地的最後一秒伸長，把階梯的末端墊平，讓後面的人走得穩一點。第二個是蘇·史東，她的手還舉著，那面透明的牆就是她放的。第三個是強尼·史東，他沒有用火，只是把手插在口袋裡，看著四周的叢林，吹了一聲口哨。最後是班·格林姆，他踩上湖岸的時候，地面發出一聲悶響。</p>
+<p>「抱歉。」班說。「我不是故意的。」</p>
+<p>「你是。」強尼說。</p>
+<p>「我是。」</p>
+<p>蘇把力場收起來。水牆崩塌，嘩地落回湖裡，淋了他們一身。班抹了抹臉上的水，看起來像一塊剛從河裡撈出來的石頭。</p>
+<p>「我們來找黑豹。」李德說。「我們沒有惡意。」</p>
+<p>「所有帶著武器來的人，都這麼說。」納摩說。</p>
+<p>「我們沒有帶武器。」</p>
+<p>納摩看了看班·格林姆。「他的拳頭不算？」</p>
+<p>「他的拳頭是天生的。」強尼說。「你要說那是武器，你得先跟他的媽媽討論。」</p>
+<p>「閉嘴，強尼。」蘇說。</p>
+<p>舒莉從岩石上下來，走到他們面前。她的腳踩在濕泥上，留下一串腳印。</p>
+<p>「你們從哪裡來？」</p>
+<p>「一個已經不存在的地方。」李德說。</p>
+<p>「什麼意思？」</p>
+<p>「意思是，」李德說，「我們的世界，在四十八小時前，被兩個宇宙的對撞吞掉了。我們是最後一批離開的人。」</p>
+<p>湖面上安靜了。遠處的叢林裡，有一隻鳥叫了一聲，然後就沒有了。</p>
+<p>「你們為什麼來找我們？」舒莉問。</p>
+<p>「因為你們有我們沒有的東西。」李德說。「振金。它能夠吸收能量，也能夠儲存能量。如果我們能把它改造成一個穩定器，也許可以讓對撞的速度慢下來。」</p>
+<p>「也許？」</p>
+<p>「我沒有百分之百的把握。」李德說。「但我有百分之七十。」</p>
+<p>「另外百分之三十呢？」</p>
+<p>「另外百分之三十，」李德說，「我們會一起死。」</p>
+<p>舒莉看著他，看了很久。她想起哥哥。想起他在那場最後的戰鬥裡，把一切都算進去，包括自己的命。她想起他說的「瓦干達永遠不會把任何人丟下」。</p>
+<p>她轉頭看向納摩。</p>
+<p>「你呢？」她問。「你要回水裡，還是留下？」</p>
+<p>納摩看著天空。那兩個圓又近了一點，紅色的那個邊緣已經開始剝落，像一塊正在融化的鐵。</p>
+<p>「我的城市在湖底。」他說。「如果天塌下來，湖也救不了我。」</p>
+<p>他看向李德。</p>
+<p>「百分之七十？」他說。「我不喜歡這個數字。」</p>
+<p>「我也不喜歡。」李德說。「但這是我能給的，最誠實的數字。」</p>
+<p>納摩沉默了一會兒，然後伸出手。他的手背上有一層細細的鱗，在夕陽下閃著光。</p>
+<p>「那就開始吧。」他說。</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《末日崛起》前導預告：驚奇4超人飛船降臨瓦干達、蘇·史東止水。</p>
+</article>
+<article class="chapter" id="ch-08-daughter">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第八章</b><span class="tag u-616">616 主宇宙｜新阿斯嘉外海</span></p>
+    <h2>雷神的女兒</h2>
+    <blockquote class="epigraph">他當過王子、國王、復仇者，最後才學會怎麼當一個不會走掉的大人。</blockquote>
+    <p class="chapter__meta"><span>1,308 字</span><span>約 4 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>新阿斯嘉的外海，有一座沒有名字的小島。</p>
+<p>島上只有一間木屋、一片菜園，和一條擱淺在岸邊的舊漁船。屋頂的煙囪歪了一邊，是去年冬天被風吹歪的，索爾說要修，修了半年還沒修。菜園裡的番茄長得很好，因為有人每天澆水；木屋的門軸有點鬆，因為有人每天開開關關。</p>
+<p>「鹽放太多了。」愛說。</p>
+<p>索爾低頭看著鍋子。鍋裡的湯呈現一種不太妙的深褐色，表面浮著幾塊切得大小不一的馬鈴薯。</p>
+<p>「鹽是靈魂。」他說。</p>
+<p>「鹽是鹽。」愛拿起湯勺，舀了一小口，皺眉。「而且你沒削皮。」</p>
+<p>「皮有營養。」</p>
+<p>「皮有土。」</p>
+<p>索爾沉默了一下，把鍋子從火上移開。「我們可以吃魚。」</p>
+<p>「你昨天也說要吃魚。」</p>
+<p>「魚很好。」</p>
+<p>「魚很好，」愛說，「但你釣了三個小時，只釣到一隻靴子。」</p>
+<p>「那是一隻很好的靴子。」</p>
+<p>愛笑了。她笑的時候，眼睛會彎成一條線，跟他很像——不是血緣上的像，是日子久了，連表情都會互相傳染的那種像。她今年十一歲，個子抽高了一點，頭髮留長了，總是綁成一條鬆鬆的辮子。她的手腕上戴著一條皮繩，繩上串著一顆灰色的石頭，是戈爾留給她的唯一東西。</p>
+<p>索爾看著她，忽然覺得喉嚨有點緊。</p>
+<p>他這一生失去過很多人。母親、父親、弟弟、朋友、愛人。每一次失去，他都以為自己已經到達某種極限，不會再痛了。然後下一次，痛還是會來，而且更準確，像一支早就瞄準好的箭。</p>
+<p>但愛不一樣。愛不是他失去的人，是他在失去之後，被留下來的人。</p>
+<p>「你在看什麼？」愛問。</p>
+<p>「沒什麼。」</p>
+<p>「你在想事情。」</p>
+<p>「我在想，」索爾說，「我是不是一個好爸爸。」</p>
+<p>愛放下湯勺，認真地看著他。「你為什麼這樣問？」</p>
+<p>「因為我不會煮湯。」</p>
+<p>「你不會煮湯，跟你是不是好爸爸，沒有關係。」</p>
+<p>「那什麼有關係？」</p>
+<p>愛想了想。「你有沒有在我做噩夢的時候醒來？」</p>
+<p>「有。」</p>
+<p>「你有沒有在我說不想睡的時候，假裝生氣，其實陪我坐到天亮？」</p>
+<p>「……有。」</p>
+<p>「你有沒有在我問你『我是不是很奇怪』的時候，說『奇怪很好』？」</p>
+<p>「有。」</p>
+<p>「那就是了。」她說。「而且你釣魚很爛，但你每次都帶我去。」</p>
+<p>索爾沒有說話。他轉過身，假裝在整理爐子，其實是在擦眼睛。</p>
+<p>窗外，天空的顏色不太對。</p>
+<p>不是暴風雨前的那種暗。是一種更深的、像有人把整片天空往下壓的灰。雲層的邊緣泛著不自然的紅，像被什麼東西從裡面點燃。</p>
+<p>愛走到窗邊。「爸。」</p>
+<p>「嗯。」</p>
+<p>「那個是什麼？」</p>
+<p>索爾走過來。他看見了。在雲層之上，有兩個巨大的圓，一個偏紅，一個偏藍。它們的邊緣已經開始接觸，接觸的地方亮起一道細細的白光，像兩塊冰在摩擦。</p>
+<p>他的手伸向牆角。風暴戰斧靠在那裡，斧柄上纏著一圈舊皮革，皮革被他的手磨得發亮。</p>
+<p>他握住斧柄的瞬間，整間木屋的燈閃了一下。</p>
+<p>「你要去嗎？」愛問。</p>
+<p>「我不知道。」</p>
+<p>「你知道。」</p>
+<p>索爾回頭看她。她站在窗邊，背著光，臉上的表情很平靜。太平靜了。那不是一個十一歲孩子該有的平靜。</p>
+<p>「愛。」</p>
+<p>「嗯？」</p>
+<p>「上一次，」索爾說，「我帶你去看世界。我說，我們要去看看宇宙有多大。結果我們看到的是很多壞掉的東西。」</p>
+<p>「我知道。」</p>
+<p>「這次可能更壞。」</p>
+<p>「我知道。」</p>
+<p>「你可能會受傷。」</p>
+<p>「我知道。」</p>
+<p>「你可能會——」他停住了。</p>
+<p>愛走過來，握住他的手。她的手很小，很暖。</p>
+<p>「爸，」她說，「你不是怕我受傷。你是怕我又不見。」</p>
+<p>索爾的下顎收緊。</p>
+<p>「我不會不見。」愛說。「我會站在你看得到的地方。如果你看不到我，我就喊你。如果你聽不到，我就把整個天空點亮。」</p>
+<p>索爾低頭看著她，忽然笑了。那笑容有點狼狽，像一個輸了棋的人，發現自己其實不在乎輸贏。</p>
+<p>「你媽媽如果還在，」他說，「一定會罵我。」</p>
+<p>「她會罵你什麼？」</p>
+<p>「她會說，索爾，你為什麼每次都等到世界要毀了，才想起自己該做什麼。」</p>
+<p>他把風暴戰斧扛到肩上，走到門口。門外的風很大，吹得他的斗篷往後飛。遠處的海面上，浪開始變高，天空的紅光映在水裡，像一整片燒起來的鐵。</p>
+<p>他回頭。</p>
+<p>「愛。」</p>
+<p>「嗯？」</p>
+<p>「跟上。」他說。「但不要超過我。」</p>
+<p>「為什麼？」</p>
+<p>「因為，」索爾說，「我是爸爸。爸爸要走在前面。」</p>
+<p>愛笑了。她跑過來，牽住他的手。</p>
+<p>他們一起走進風裡。背後的木屋亮著一盞燈，煙囪歪著，番茄在風裡搖晃。那盞燈一直亮著，直到他們的影子走進海裡，走進天空的紅光裡，變成兩個看不見的點。</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《末日崛起》預告：索爾與養女「愛」。</p>
+</article>
+<article class="chapter" id="ch-09-wundagore">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第九章</b><span class="tag u-616">616 主宇宙｜溫達戈爾山</span></p>
+    <h2>溫達戈爾山下</h2>
+    <blockquote class="epigraph">她花了半輩子想當一個好母親，最後發現，那個願望本身，就是最好用的鎖鏈。</blockquote>
+    <p class="chapter__meta"><span>1,590 字</span><span>約 4 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>石頭底下沒有光。</p>
+<p>汪達·馬克希莫夫在那裡躺了很久。久到她不再確定自己是躺著，還是已經變成了石頭的一部分。她的手指陷在岩縫裡，指甲斷了，頭髮沾滿灰。黑暗神書的碎片散落在她身邊，像一群終於死掉的鳥。</p>
+<p>起初她還會數：一天，兩天，一個月。後來她發現，這座山沒有白天。山腹裡只有一種均勻的、像心臟在跳的壓力，從四面八方壓著她。她就不再數了。</p>
+<p>她做夢。</p>
+<p>夢裡有一間房子，在一個沒有名字的小鎮。屋裡有壁爐，有沙發，有一台舊電視。電視上播放著黑白情境喜劇，罐頭笑聲一段接一段。廚房裡有人在煎蛋，鍋鏟敲在鍋邊，發出清脆的聲響。</p>
+<p>「媽，」比利從樓梯上跑下來，「湯米把我的作業撕了！」</p>
+<p>「我沒有！」湯米跟在後面。「我只是把它變成紙飛機！」</p>
+<p>「那還是撕了！」</p>
+<p>「它飛得起來就不算撕！」</p>
+<p>汪達站在廚房門口，看著他們。她想說點什麼，但喉嚨裡沒有聲音。她知道自己在做夢。她知道這間房子不存在。她知道這兩個孩子，是她用魔法捏出來的，又用魔法送走的。但她還是想多看一秒。</p>
+<p>「汪達。」有人在背後叫她。</p>
+<p>她回頭。幻視站在那裡，穿著他那件米色的毛衣，手裡拿著一杯茶。</p>
+<p>「你應該醒來了。」他說。</p>
+<p>「我不想。」</p>
+<p>「我知道。」</p>
+<p>「外面沒有他們。」</p>
+<p>「外面有你。」幻視說。「這樣就夠了。」</p>
+<p>「不夠。」汪達說。「從來都不夠。」</p>
+<p>幻視沒有反駁。他把茶放在桌上，走過來，伸手碰了碰她的臉。他的手很冷，但不是屍體的那種冷，是機器在待機時的那種冷。</p>
+<p>「有人來了。」他說。</p>
+<p>「誰？」</p>
+<p>「你知道是誰。」</p>
+<p>夢碎了。</p>
+<p>汪達睜開眼睛。她看見的第一件事，是綠色。</p>
+<p>一道幽綠的光從石縫裡滲進來，像水，像蛇，像某種不屬於這個世界的語言。石頭開始移動。不是崩塌，是被什麼東西托起來——一塊一塊，慢慢地、有秩序地，像有人在整理一疊牌。</p>
+<p>光越來越亮。她的眼睛刺痛，但她沒有閉上。</p>
+<p>一個身影站在碎石之上。他穿著深綠色的斗篷，臉被金屬面具覆蓋，斗篷的下擺在沒有風的山腹裡微微飄動。他的腳下，石頭自動讓開，形成一條通往她的路。</p>
+<p>「緋紅女巫。」他說。</p>
+<p>他的聲音很低，帶著東歐的口音，每個音節都咬得很清楚。</p>
+<p>汪達想動，但她的身體不聽話。她的手指在石頭上刮了一下，發出乾澀的聲音。</p>
+<p>「你是誰？」</p>
+<p>「一個記得你的人。」他說。</p>
+<p>他蹲下來，與她平視。面具的眼窩裡沒有光，但她覺得他在看她——不是看一個敵人，也不是看一個武器，而是看一個終於找到的、丟失很久的東西。</p>
+<p>「你在這裡躺了多久？」他問。</p>
+<p>「我不知道。」</p>
+<p>「四年。」他說。「四年，沒有人來找你。你的朋友們以為你死了。你的孩子們，跟他們的父親住在一間漂亮的房子裡，過著沒有你的生活。」</p>
+<p>汪達的喉嚨緊了一下。</p>
+<p>「你想說什麼？」</p>
+<p>「我想說，」他伸出手，「這個世界欠你的，比你想的更多。」</p>
+<p>他的手掌攤開。掌心浮現一團綠色的光，光裡有畫面：一間廚房，兩個男孩在餐桌前吵架，一個男人在煎蛋。汪達的呼吸停了。</p>
+<p>「這是真的嗎？」</p>
+<p>「現在不是。」他說。「但可以是。」</p>
+<p>「你在騙我。」</p>
+<p>「我從來不騙人。」他說。「我只是不說全部的實話。」</p>
+<p>汪達看著那團光。她知道自己應該拒絕。她知道自己曾經為了同一個願望，把整個小鎮的人關進一場夢裡，讓無數人痛苦。她知道自己發過誓，不會再讓那種事發生。</p>
+<p>但她也知道，那兩個男孩，是她這一生唯一沒有後悔過的事。</p>
+<p>「條件是什麼？」她問。</p>
+<p>「你的力量。」他說。「你不需要為我做什麼。你只需要，站在我旁邊。讓那些以為能阻止我的人，看見你。」</p>
+<p>「然後呢？」</p>
+<p>「然後，」他說，「我會給你一個，他們從來沒有給過你的東西。」</p>
+<p>「什麼？」</p>
+<p>「一個不會被奪走的世界。」</p>
+<p>汪達閉上眼睛。</p>
+<p>黑暗神書的碎片在她身邊顫抖。那些碎片裡還有殘留的低語，像很遠的地方有人在唸咒。她聽過那些低語很多年，她知道它們會怎麼騙人——它們會給你想要的，然後在你最幸福的時候，把一切收回去。</p>
+<p>但這一次，低語沒有說話。</p>
+<p>這一次，她自己選。</p>
+<p>她伸出手，握住了那隻戴著鐵手套的手。</p>
+<p>綠光從她的掌心湧出來，順著手臂往上爬，爬上肩膀，爬上脖子，最後淹沒了她的眼睛。她的瞳孔變成了一種很深的紅，紅得發黑，像凝固的血。</p>
+<p>「很好。」戴著面具的男人說。「站起來。」</p>
+<p>她站起來。碎石從她身上滑落，露出底下破爛的長袍。她的頭髮散在肩上，臉上滿是灰，但她站得很直。</p>
+<p>「你叫什麼名字？」她問。</p>
+<p>「維克多。」他說。「但世界會記住我另一個名字。」</p>
+<p>他轉身，往山腹的出口走去。汪達跟在後面。走到一半，她停下來，回頭看了一眼那個埋了她四年的地方。</p>
+<p>那裡什麼都沒有了。只有一個很深、很黑的洞。</p>
+<p>「你在看什麼？」維克多問。</p>
+<p>「沒什麼。」汪達說。「只是在想，我以後不會再回來了。」</p>
+<p>山腹外，天空掛著兩個正在靠近的世界。三個戴著鐵面具的女人站在出口兩側，斗篷在風裡翻飛。她們同時低頭，讓開路。</p>
+<p>汪達從她們中間走過去。她沒有看她們的臉。</p>
+<p>但她們的其中一個，在她經過的時候，輕輕吸了一口氣。那口氣很短，短到幾乎聽不見。</p>
+<p>像一個人在忍住不哭。</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《幻視任務》片尾彩蛋與《末日崛起》預告：拉托維尼亞三女巫。</p>
+</article>
+<article class="chapter" id="ch-10-bunker">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第十章</b><span class="tag u-616">616 主宇宙｜地下軍事設施</span></p>
+    <h2>地下室的錄影帶</h2>
+    <blockquote class="epigraph">他花了十幾年跟體內的怪物講和，最後發現，怪物不是他最大的問題。</blockquote>
+    <p class="chapter__meta"><span>1,623 字</span><span>約 5 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>卡帶式的攝影機立在桌上，紅燈亮著。</p>
+<p>布魯斯·班納坐在鏡頭前，穿著一件灰色的運動衫，袖子捲到手肘。他的頭髮剃得很短，臉上有一點鬍渣，眼睛下方有很深的黑眼圈。他的左手臂上戴著一個金屬護具，護具的接縫處透出淡淡的綠光。</p>
+<p>「測試日誌，第七十三天。」他說，聲音很平。「我是布魯斯·班納。今天的天氣是……沒有天氣。這裡在地底下兩英里，所以沒有天氣。」</p>
+<p>他拿起一個小瓶子，對著鏡頭晃了晃。瓶子裡是一種透明的液體，在燈光下泛著極淡的翡翠色。</p>
+<p>「這是第七十三版的伽瑪抑制血清。」他說。「前七十二版都失敗了。有的讓我昏睡三天，有的讓我變成一個綠色的大嬰兒，還有一版讓我整整一個禮拜只會說拉丁文。那一版我們不談。」</p>
+<p>他笑了一下。笑容很短，像一個人在電梯裡對陌生人擠出來的那種笑。</p>
+<p>「第七十三版不一樣。」他說。「它不會抑制伽瑪。它會重新教會身體，什麼時候該把伽瑪放出來，什麼時候該收回去。像一堂很貴的冥想課。」</p>
+<p>他把瓶子放回桌上，雙手交疊。</p>
+<p>「我知道你們在想什麼。你們在想，班納又在自言自語了。你們在想，那個綠色的傢伙是不是又失控了。你們在想，這次他又要花多久，才能把自己拼回來。」</p>
+<p>他停頓了一下。</p>
+<p>「老實說，我也在想。」</p>
+<p>設施的牆壁很厚，厚到連自己的心跳都會被吸走。他住在這裡已經四個月。四個月前，他在紐約的街頭醒過來，完全不記得自己怎麼到那裡，只知道周圍的車都被掀翻，有一棟大樓的牆上留著一個巨大的、綠色的拳印。後來他知道，有一個來自別的時間線的女孩——琴·葛雷——進了他的腦子，把那個沉睡的東西叫醒了。</p>
+<p>他不怪她。真的。他知道被別人的力量穿過是什麼感覺。他只是……累了。</p>
+<p>「有人問我，」他繼續說，「為什麼不干脆讓浩克接管。他很強。他不會累。他不會在半夜三點醒過來，看著天花板想，我這輩子到底救過誰，又害過誰。」</p>
+<p>他低頭看著自己的手。那雙手很大，指節粗壯，掌心有厚厚的繭。</p>
+<p>「但我知道答案。」他說。「因為如果讓他接管，那我就不見了。而我……我還想見一些人。我還想吃完一碗麵。我還想在下雨的時候，坐在窗邊，什麼都不做。」</p>
+<p>他抬起頭，看著鏡頭。</p>
+<p>「第七十三版的測試，會在明天早上六點開始。」他說。「如果成功，我會走出這個地方，去買一杯咖啡。如果失敗——」</p>
+<p>燈光閃了一下。</p>
+<p>布魯斯停住。他轉頭看向身後的門。門是關著的，門上的電子鎖顯示綠燈。</p>
+<p>「電力不穩。」他對著鏡頭說。「沒什麼。」</p>
+<p>燈又閃了一下。這一次，閃得更久，整間房間暗了半秒。</p>
+<p>布魯斯站起來。他的護具發出輕微的嗡鳴。</p>
+<p>「有人在嗎？」他問。</p>
+<p>沒有人回答。通風口傳來一陣很輕的、像沙子流動的聲音。</p>
+<p>然後燈全滅了。</p>
+<p>黑暗裡，只剩攝影機的紅燈還亮著。布魯斯的身影在紅光裡變成一個模糊的輪廓。他伸手去摸牆上的備用電源，手指碰到開關的瞬間，房間裡亮起了另一種光——綠色的，從他腳下的地板滲上來。</p>
+<p>「不。」他說。</p>
+<p>綠光順著地板的縫隙蔓延，像藤蔓，像血管。它們在地面交會，形成一個圓，圓裡浮現出符文。布魯斯認得那些符文。他讀過所有關於拉托維尼亞的資料，他知道那是什麼。</p>
+<p>空氣裡出現一道裂縫。裂縫張開，變成一個圓。</p>
+<p>一個戴著面具的男人走出來。</p>
+<p>「班納博士。」他說。</p>
+<p>布魯斯的護具爆出一層綠光。他的肌肉開始膨脹，骨骼發出喀喀的聲音，皮膚底下有東西在翻滾。</p>
+<p>「你是誰？」他的聲音已經變了，變得低沉，變得不像人類。</p>
+<p>「我來帶你走的。」男人說。</p>
+<p>布魯斯——或者說，那個正在從他身體裡升起來的東西——發出一聲怒吼。那聲音震得攝影機晃了一下，桌上的血清瓶子倒了一個，液體流出來，在桌上形成一小片翡翠色的湖。</p>
+<p>男人沒有動。他只是抬起一隻手。</p>
+<p>綠光從他的掌心射出，像一條蛇，纏住布魯斯的手臂。浩克的力量足以舉起一座山，但在那道光裡，他的拳頭停在半空中，像一隻被釘在標本板上的蝴蝶。</p>
+<p>「安靜。」男人說。「我不是來殺你的。」</p>
+<p>布魯斯的眼睛在綠色與人類之間閃爍。他的喉嚨裡擠出一個破碎的聲音：「你……想……要……什麼……」</p>
+<p>「我要你的腦。」男人說。「還有一點點，你的憤怒。」</p>
+<p>他往前走了一步。斗篷掃過地上的符文，符文亮了一下。</p>
+<p>「你花了這麼多年，想把自己變回一個人。」他說。「你有沒有想過，也許你本來就不該是一個人？」</p>
+<p>布魯斯沒有回答。他的身體開始縮小，綠光褪去，露出底下那張疲憊的、人類的臉。他跪在地上，喘著氣。</p>
+<p>「走吧。」男人說。「這個地方太小了，裝不下我們接下來要做的事。」</p>
+<p>他伸出手。布魯斯看著那隻手，看了很久。</p>
+<p>然後他笑了。那笑容很苦，像一個終於承認自己輸了的人。</p>
+<p>「你知道嗎，」他說，「我本來明天要去買咖啡的。」</p>
+<p>「咖啡到處都有。」</p>
+<p>「不一樣。」布魯斯說。「那家店的咖啡，會加一點肉桂。」</p>
+<p>他握住那隻手。</p>
+<p>綠光一閃。房間裡只剩下攝影機的紅燈，和桌上那一小片正在乾掉的翡翠色液體。地板上的符文慢慢熄滅，最後留下一個燒焦的、像「D」一樣的痕跡。</p>
+<p>攝影機又錄了十七分鐘。然後電池耗盡，紅燈滅了。</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《終局之戰 加碼重映》第一個片尾彩蛋。</p>
+</article>
+<article class="chapter" id="ch-11-sanctum">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>第十一章</b><span class="tag u-616">616 主宇宙｜至聖所</span></p>
+    <h2>聖所失守</h2>
+    <blockquote class="epigraph">全世界最安全的地方，是那個所有人都以為你躲在裡面、其實你不敢回去的地方。</blockquote>
+    <p class="chapter__meta"><span>1,605 字</span><span>約 5 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>至聖所的地下室，有一股舊書和灰塵混在一起的味道。</p>
+<p>王拿著一盞燈，慢慢走下樓梯。木階在他腳下發出呻吟。他已經在這裡住了很多年，知道哪一階會叫，哪一階不會。他也知道，今天有人動過東西——因為第三階上有一層薄薄的灰，灰裡有一個腳印，不是他的。</p>
+<p>他停在樓梯底部，把燈舉高。</p>
+<p>地下室不大。四面牆上都是書架，書架上塞滿了捲軸、石板、裝在玻璃罐裡的標本。正中央的地板上畫著一個圓，圓裡有符文。那個圓已經很多年沒有亮過了。</p>
+<p>現在，圓的邊緣泛著一層很淡的光。</p>
+<p>「有人在嗎？」王問。</p>
+<p>沒有人回答。他往前走了一步，把燈放在地上。他的另一隻手已經結好了法印。</p>
+<p>鏡子。</p>
+<p>地下室最裡面有一面全身鏡，鏡框是黑木雕的，鏡面擦得很乾淨。王看著鏡子裡的我，忽然發現鏡子裡的那個人，比他慢了一拍。</p>
+<p>他眨了眨眼。鏡子裡的人沒有眨。</p>
+<p>「史蒂芬。」他說。</p>
+<p>鏡面像水一樣漾開。一隻手從裡面伸出來，抓住鏡框，然後是一條手臂、一個肩膀、一個整個人。史蒂芬·史傳奇從鏡子裡跌出來，跪在地上，斗篷歪在一邊，臉上有一道很深的傷口，從左眉延伸到顴骨。</p>
+<p>「關門。」他喘著氣說。「把門關上。」</p>
+<p>王沒有問為什麼。他轉身，雙手一推，地下室的門砰地關上，門框上亮起一層金色的符文。</p>
+<p>「你受傷了。」</p>
+<p>「我知道。」</p>
+<p>「你的斗篷在哭。」</p>
+<p>史蒂芬低頭看了一眼。他的斗篷——那件有自己意志的紅色斗篷——正緊緊裹著他的肩膀，邊角微微顫抖。</p>
+<p>「它只是累了。」他說。</p>
+<p>王蹲下來，扶他坐到台階上。他從口袋裡掏出一塊布，按住那道傷口。血很快滲透了布。</p>
+<p>「你去哪了？」他問。「這四年，你去哪了？」</p>
+<p>史蒂芬沒有馬上回答。他抬頭看著地下室的天花板，好像在確認這間房間還在。</p>
+<p>「克莉亞帶我去了一個地方。」他最後說。「一個在宇宙之外的宇宙。那裡有一道牆，牆的另一邊是我們不該看的東西。」</p>
+<p>「你看了。」</p>
+<p>「我看了。」</p>
+<p>「看到什麼？」</p>
+<p>史蒂芬轉頭看著他。他的眼睛裡有一種王從來沒見過的東西——不是恐懼，恐懼王見多了。是羞愧。</p>
+<p>「我看到我們做過的事。」他說。「不是我們以為的那樣。不是英雄拯救世界。是……一群人在一張很薄的紙上畫畫，每畫一筆，紙的另一邊就有一整個世界被擦掉。」</p>
+<p>王沉默了。</p>
+<p>「然後呢？」</p>
+<p>「然後有人開始追我。」史蒂芬說。「不是軍隊。不是怪物。是一個……人。他走過的地方，時間會自己讓開。他不需要門，不需要咒語。他只是決定要去哪裡，然後他就在那裡。」</p>
+<p>「他是誰？」</p>
+<p>「我不知道他的名字。」史蒂芬說。「但我知道他收集東西。」</p>
+<p>「收集什麼？」</p>
+<p>「人。」史蒂芬說。「那些有能力阻止他的人。他先去找了布魯斯·班納。然後是卡蘿·丹弗斯。然後——」</p>
+<p>他停住了。</p>
+<p>「然後是我。」他說。</p>
+<p>地下室安靜了一會兒。樓上傳來某種聲音，像有人在敲門，又像有人在數拍子。</p>
+<p>「他為什麼要收集他們？」王問。</p>
+<p>「因為他要做一件事。」史蒂芬說。「一件他覺得只有他能做的事。而那些能阻止他的人，必須先消失。」</p>
+<p>「什麼事？」</p>
+<p>「把所有的世界，還原成它們原本的樣子。」</p>
+<p>王皺眉。「那聽起來不像是壞事。」</p>
+<p>「聽起來不像。」史蒂芬說。「但你有沒有想過，我們現在這個世界，是從哪裡來的？」</p>
+<p>王沒有回答。</p>
+<p>「我們的世界，」史蒂芬說，「是從別人的世界裡，剪下來的一塊。我們每一次回到過去，每一次改變時間，每一次在別的宇宙裡留下腳印——我們都在別人的布上剪了一刀。他要把那些布拼回去。而拼回去的方法，是把我們這塊，剪掉。」</p>
+<p>他抓住王的手臂。他的手在發抖。</p>
+<p>「王，」他說，「我們不是英雄。我們是債務人。而他是來收帳的。」</p>
+<p>樓上的敲門聲停了。</p>
+<p>然後，整棟房子暗了下來。</p>
+<p>不是停電。至聖所的燈是魔法驅動的，不會停電。是某種更大的東西，把光從空氣裡抽走了。地下室的書架開始震動，捲軸從架上掉下來，石板裂開。</p>
+<p>史蒂芬抬起頭。</p>
+<p>「他來了。」</p>
+<p>「不可能。」王站起來，雙手結印。「至聖所有三道防護圈。就算是他——」</p>
+<p>「他不需要打破防護圈。」史蒂芬說。「他只需要讓防護圈，承認他是主人。」</p>
+<p>地下室正中央的地板上，那個很多年沒有亮的圓，忽然亮了起來。不是金色，不是藍色，是綠色。</p>
+<p>圓的邊緣出現裂縫。裂縫慢慢擴大，變成一道門。</p>
+<p>門裡沒有光。只有一種很深的、像在海底抬頭看天空的綠。</p>
+<p>「史蒂芬。」王說。</p>
+<p>「我知道。」</p>
+<p>「我們打得贏嗎？」</p>
+<p>史蒂芬沉默了一秒。那一秒很長，長到足以讓王在裡面看見所有可能的未來——他看見自己舉起手，看見金色的法陣，看見自己和史蒂芬站在樓梯上，看見門裡走出一個身影，看見——</p>
+<p>「不知道。」史蒂芬說。「但我們可以讓他多花一點時間。」</p>
+<p>他站起來。斗篷從他的肩上滑落，在他身後展開，像一對疲憊的翅膀。他的第三隻眼在額頭中央微微睜開，透出一點光。</p>
+<p>王走到他身邊。兩個人的影子在綠光裡重疊。</p>
+<p>門開了。</p>
+<p>一股風從裡面吹出來，帶著雪、鐵鏽，和某種燒焦的甜味。</p>
+<p>「準備好了嗎？」史蒂芬問。</p>
+<p>「我這輩子，」王說，「從來沒有準備好過。」</p>
+<p>「那就好。」史蒂芬說。「準備好的人，通常活不久。」</p>
+<p>他抬起手。金色的法陣在他們面前展開，一層、兩層、三層。</p>
+<p>綠光撞上來。</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《蜘蛛人：重生日》加長版片尾片段（台灣檔期 2027-01-06）。</p>
+</article>
+<article class="chapter" id="ch-12-finale">
+  <header class="chapter__head">
+    <p class="chapter__no"><b>終章</b><span class="tag u-all">三個宇宙｜交會點</span></p>
+    <h2>末日降臨</h2>
+    <blockquote class="epigraph">英雄不是不會害怕的人。英雄是害怕的時候，還是往前走的人。</blockquote>
+    <p class="chapter__meta"><span>2,621 字</span><span>約 7 分鐘</span></p>
+  </header>
+  <div class="chapter__body">
+<p>那一天，三個宇宙同時抬頭。</p>
+<p>在 616 號地球，紐約的天空被兩顆星球佔滿。它們太近了，近到可以看見紅色那顆表面的裂痕，像乾涸的河床；藍色那顆的雲層被引力拉成長條，像被梳過的頭髮。陽光穿過兩者之間的縫隙，變成一道道傾斜的光柱，落在曼哈頓的街道上。有人停下來拍照。有人跪下來祈禱。有人牽著孩子往地鐵站跑。</p>
+<p>在 10005 號地球，澤維爾學院的草坪上，孩子們被帶進地下避難室。查爾斯坐在輪椅上，雙手放在膝上，閉著眼。他的意識像一張網，張在整個星球的上空，接住每一個快要崩潰的心。艾瑞克站在他身邊，雙手張開，數以千計的金屬碎片從地面升起，在學院四周形成一道緩慢旋轉的環。</p>
+<p>在 828 號地球——那個已經被吞噬、只剩下最後一塊漂浮殘骸的世界——什麼都沒有了。只有一艘銀白色的船，停在殘骸的邊緣。船上的四個人站在窗前，看著他們的家變成一團安靜的塵。</p>
+<p>然後，所有的門都開了。</p>
+<p>不是一扇一扇地開。是同時。在紐約、在瓦干達、在拉托維尼亞、在每一個還亮著燈的城市上空，空氣裂開一道道綠色的圓。圓裡走出軍隊。</p>
+<p>那不是人。那是機器。高大、沉默、沒有臉，胸口刻著一個扭曲的「D」。它們的關節在移動時發出整齊的喀嗒聲，像幾百萬個時鐘同時走動。哨兵機器人。變種人歷史裡最古老的噩夢，如今被塗成拉托維尼亞的顏色。</p>
+<p>在隊伍的最前方，站著一個男人。</p>
+<p>他沒有騎馬，沒有坐轎。他只是站在那裡，綠色斗篷垂到地面，金屬面具反射著天空的紅光。他的左右兩側，各站著一個戴鐵面具的女人，斗篷的顏色一深一淺。第三個站在他身後半步，雙手交疊在身前。</p>
+<p>「汪達。」山姆低聲說。他認出了其中一雙眼睛。</p>
+<p>汪達沒有看他。她的眼睛是紅的，但紅得很安靜，像一杯放久了的酒。</p>
+<p>「不要叫她。」史蒂夫說。他站在山姆旁邊，盾牌在左手，右手空著。「那不是她。」</p>
+<p>「你怎麼知道？」</p>
+<p>「因為，」史蒂夫說，「如果那是她，她會先看自己的孩子，不是先看我們。」</p>
+<p>在他們身後，人群正在聚集。葉蓮娜帶著新復仇者從左側走來，巴奇的機械手臂在陽光下發亮，約翰·沃克把頭盔夾在腋下，幽靈的身影半透明地閃了一下。紅色守衛者走在最後，胸前掛著一條不知道從哪裡拆下來的門牌，上面寫著「復仇者」。</p>
+<p>「這是我的點子。」他對旁邊的人說。「我覺得很有氣勢。」</p>
+<p>「閉嘴，阿列西。」葉蓮娜說。</p>
+<p>右側，尚氣握著十環，凱特·畢夏普的箭搭在弦上，凱西·朗恩縮小又放大，跳上一輛報廢的公車頂。華金·托雷斯在空中盤旋，翼尖掃過屋頂的積水。</p>
+<p>正中央，驚奇4超人站成一排。李德的身體微微伸長，把史蒂夫身後的缺口補上；蘇的力場在她掌心亮著；強尼的指尖冒出火焰；班·格林姆把拳頭互擊了一下，發出兩聲沉悶的響。</p>
+<p>「我討厭這個城市。」班說。「太多人了。」</p>
+<p>「你討厭所有有人的地方。」強尼說。</p>
+<p>「對。」</p>
+<p>索爾從天而降。他落地時，地面裂開一圈蛛網狀的縫，風暴戰斧在他手裡發出低沉的嗡鳴。愛站在他身後，個子只到他的腰，雙手握著一把小小的、用木頭削成的劍。</p>
+<p>「愛。」索爾說。「你答應過我什麼？」</p>
+<p>「站在你看得到的地方。」</p>
+<p>「對。」</p>
+<p>「可是，」愛說，「如果你看不到我，我就把整個天空點亮。」</p>
+<p>索爾看了她一眼，沒有再說什麼。他轉頭，看著前方。</p>
+<p>「我認識你們其中一些人。」他開口，聲音不大，卻傳遍了整條街。「我跟你們打過架，喝過酒，也一起埋過朋友。我不認識你們其中另一些人。我不知道你們會做什麼，也不知道你們為什麼來。」</p>
+<p>他停頓了一下。天空的紅光落在他的臉上，把他的皺紋照得很深。</p>
+<p>「但我知道一件事。」他說。「今天站在這裡的，不是哪一個團隊，不是哪一個宇宙，不是哪一個招牌。今天站在這裡的，是所有還願意相信，明天值得被活著的人。」</p>
+<p>他舉起風暴戰斧。斧刃上的閃電不再是藍色，而是黃色——像太陽，像熔化的金。</p>
+<p>「放下你們的恩怨。」他說。「站在一起。」</p>
+<p>對面，戴面具的男人往前走了一步。</p>
+<p>「說得很好。」他說。「真的。我幾乎要相信了。」</p>
+<p>他的聲音透過面具傳出來，低沉、平靜，像一個在課堂上講課的教授。</p>
+<p>「但你們有沒有想過，」他說，「你們所說的『明天』，是建立在多少個『昨天』的廢墟上？你們回到過去，改寫歷史，把不喜歡的結局刪掉，然後告訴自己，這是為了更大的善。你們有沒有問過，那些被你們刪掉的人？」</p>
+<p>他抬起手。他身後的哨兵機器人同時啟動，胸口的「D」亮起紅光。</p>
+<p>「你們每一個人，」他說，「活的都是偷來的人生。」</p>
+<p>他放下手。「現在，把它還回來。」</p>
+<p>哨兵機器人衝了上來。</p>
+<p>第一波攻擊來自天空。強尼起飛，拖著一道火焰，撞進最前面的三台機器。爆炸的光照亮了整條街。第二波從地面來，班的拳頭砸穿了一台哨兵的胸口，碎片像雨一樣落下。葉蓮娜和幽靈從側翼切入，巴奇的機械臂抓住一台哨兵的腿，把它摔進一棟大樓的二樓。</p>
+<p>山姆飛起來。他的翅膀在紅光裡張開，盾牌在他手裡轉了一圈。「史蒂夫！」他喊。「左邊！」</p>
+<p>史蒂夫轉身。他沒有盾牌——盾牌在山姆那裡。他只有右手。</p>
+<p>他伸出右手。</p>
+<p>在幾條街之外，某個被遺忘的角落，一把鎚子從地上彈了起來。它穿過玻璃、穿過車陣、穿過一整條街的混亂，帶著藍白色的閃電，飛進他的手裡。</p>
+<p>妙爾尼爾。</p>
+<p>史蒂夫握住鎚柄的瞬間，閃電從他的手臂蔓延到全身。他的頭髮被風吹起來，眼睛裡有一種很年輕的光——不是超級士兵 serum 給的那種，是更早以前、在布魯克林的小巷裡，明知道打不贏還是要站起來的那種。</p>
+<p>「山姆。」他說。</p>
+<p>「我知道。」</p>
+<p>「這次，我們不退。」</p>
+<p>「我知道。」</p>
+<p>他們背靠著背。前方，哨兵機器人的大軍像一片金屬的潮水。</p>
+<p>在戰場的另一端，艾瑞克放下了手。他周圍的金屬環解體，化成數千枚細小的刀刃，懸在空中，像一群等著命令的蜜蜂。</p>
+<p>「查爾斯。」他說。</p>
+<p>「嗯。」</p>
+<p>「如果我們今天死在這裡，」艾瑞克說，「你要記得，我從來沒有承認過你是對的。」</p>
+<p>「我知道。」查爾斯說。「我也從來沒有承認過你是錯的。」</p>
+<p>艾瑞克笑了。他舉起手。</p>
+<p>「孩子們。」他說。「該上課了。」</p>
+<p>史考特走上來。他摘下墨鏡，红色的光從他的眼睛裡湧出來，照亮了他半張臉。他身後，野獸、金牌手、魔形女、琴·葛雷，一個接一個站定。夜行者站在最前面，尾巴輕輕擺動，雙手合十。</p>
+<p>「教授，」史考特說，「我們準備好了。」</p>
+<p>查爾斯點了點頭。</p>
+<p>史考特把墨鏡收進口袋，往前一步。他的聲音不大，但在每一個變種人的耳朵裡，都像一聲雷。</p>
+<p>「To me, my X-Men.」</p>
+<p>夜行者消失了。</p>
+<p>下一秒，他出現在哨兵大軍的正中央，三隻手同時抓住三台機器的頭。他的身影一閃，又消失，帶著一整隊變種人憑空出現，像一把刀插進敵陣的心臟。金牌手的紙牌在空中劃出弧線，野獸的拳頭砸碎金屬，魔形女變成哨兵的樣子，讓它們互相開火。</p>
+<p>戰場亂了。紅色、藍色、綠色、金色，全部混在一起。</p>
+<p>在混亂的中央，汪達站在原地。她沒有動。她的眼睛看著遠方，看著某個不在這裡的東西。</p>
+<p>「汪達。」戴面具的男人說。</p>
+<p>她轉頭。</p>
+<p>「時候到了。」他說。</p>
+<p>她舉起手。混沌魔法從她的指尖湧出，紅色的光像血一樣在空氣裡流動。她面前的空間開始扭曲，建築物的線條被拉長，車輛浮起來，街道像一張被揉皺的紙。</p>
+<p>「對不起。」她輕聲說。她不知道自己在對誰說。</p>
+<p>然後，她看見了。</p>
+<p>在紅色與綠色的光之間，有一道很細的、幾乎看不見的線。那條線從她的胸口延伸出去，穿過戰場，穿過時間，連到某個很遠的地方。那裡有一間房子，一間廚房，兩個男孩在餐桌前吵架，一個男人在煎蛋。</p>
+<p>她愣住了。</p>
+<p>「汪達。」那個男人的聲音又響起來，這一次，帶著不耐。「不要看。」</p>
+<p>她沒有回頭。她的手指微微彎曲，那條線亮了一下。</p>
+<p>在那一刻，她做了一個選擇。</p>
+<p>沒有人看見。沒有人知道。但如果有人能同時看見所有的時間線，他會發現，在某一個很小的、幾乎要被忽略的分支裡，那條線沒有斷。</p>
+<p>它只是被藏了起來。</p>
+<p>而在時間的盡頭，坐在王座上的那個人，忽然睜開了眼睛。</p>
+<p>他感覺到了。樹根深處，有一條線輕輕震了一下，像一個人在睡夢中翻了個身。</p>
+<p>「來吧。」洛基說。他的聲音很輕，只有他自己聽得見。「還來得及。」</p>
+<p>他閉上眼，把所有的線，握得更緊了一點。</p>
+<p>天空中，兩顆星球終於碰在一起。</p>
+<p>白光吞沒了一切。</p>
+  </div>
+  <p class="chapter__note">取材說明：取材自《末日崛起》正式預告與前導片段；故事在此交棒給電影。</p>
+</article>
+
+    <section class="appendix" id="appendix">
+      <p class="appendix__kicker">APPENDIX</p>
+      <h2>附錄：進戲院前，先對好這些事</h2>
+
+      <h3>一、上映情報</h3>
+      <dl class="info"><div><dt>台灣上映</dt><dd>2026 年 12 月 16 日（三），比美國、日本早兩天</dd></div><div><dt>正式片名</dt><dd>《復仇者聯盟：末日崛起》（Avengers: Doomsday）</dd></div><div><dt>片長／分級</dt><dd>約 151 分鐘・保護級</dd></div><div><dt>導演</dt><dd>安東尼·羅素、喬·羅素</dd></div><div><dt>反派</dt><dd>末日博士／維克多·馮·杜姆（小勞勃·道尼飾）</dd></div><div><dt>一句話</dt><dd>三個宇宙的英雄，被一個認為「你們的人生都是偷來的」的人，逼到同一條戰線上。</dd></div></dl>
+
+      <h3>二、必看三片（時間有限就這三部）</h3>
+      <ol class="watch"><li><b>《復仇者聯盟：終局之戰 加碼重映》</b><span>新增四段：洛基拜訪史蒂夫家、班納被末日博士「收取」、TVA 偵測到三千起對撞、末日博士鍛造面具。Disney+ 台灣名稱「加碼重映」，11/13 上架。</span></li><li><b>《驚奇4超人：第一步》</b><span>Earth-828、行星吞噬者、富蘭克林·理查斯；片尾末日博士現身在搖籃邊。</span></li><li><b>《雷霆特攻隊*》</b><span>雷霆特攻隊被冠上「新復仇者」、與山姆的復仇者鬧雙胞；片尾印著 4 的太空船進入大氣層。</span></li></ol>
+      <p class="opt">行有餘力再補：《美國隊長：無畏新世界》（山姆接盾、華金·托雷斯）、《黑豹2：瓦干達萬歲》（舒莉、納摩）、《洛基》一、二季（TVA、世界樹）、《汪達幻視》與《奇異博士2：失控多重宇宙》（汪達、黑暗神書）、《蜘蛛人：重生日》加長版（奇異博士的警告）。</p>
+
+      <h3>三、台灣譯名對照表</h3>
+      <div class="tablewrap"><table class="names"><caption>末日博士與他的國度</caption><thead><tr><th scope="col">台灣譯名</th><th scope="col">英文／原名</th><th scope="col">出處</th></tr></thead><tbody><tr><td data-l="台灣譯名">末日博士／維克多·馮·杜姆</td><td data-l="英文">Doctor Doom / Victor von Doom</td><td data-l="出處">《驚奇4超人：第一步》《末日崛起》</td></tr><tr><td data-l="台灣譯名">拉托維尼亞</td><td data-l="英文">Latveria</td><td data-l="出處">末日博士的故鄉</td></tr><tr><td data-l="台灣譯名">拉托維尼亞女巫</td><td data-l="英文">Latverian Witches</td><td data-l="出處">《末日崛起》預告中的三名鐵面女巫</td></tr><tr><td data-l="台灣譯名">溫達戈爾山</td><td data-l="英文">Mount Wundagore</td><td data-l="出處">《奇異博士2：失控多重宇宙》</td></tr><tr><td data-l="台灣譯名">黑暗神書</td><td data-l="英文">Darkhold</td><td data-l="出處">同上</td></tr></tbody></table><table class="names"><caption>主宇宙：復仇者與時間</caption><thead><tr><th scope="col">台灣譯名</th><th scope="col">英文／原名</th><th scope="col">出處</th></tr></thead><tbody><tr><td data-l="台灣譯名">史蒂夫·羅傑斯／美國隊長（初代）</td><td data-l="英文">Steve Rogers</td><td data-l="出處">《終局之戰 加碼重映》</td></tr><tr><td data-l="台灣譯名">佩姬·卡特</td><td data-l="英文">Peggy Carter</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">洛基</td><td data-l="英文">Loki</td><td data-l="出處">《洛基》《終局之戰 加碼重映》</td></tr><tr><td data-l="台灣譯名">莫比烏斯·M·莫比烏斯</td><td data-l="英文">Mobius M. Mobius</td><td data-l="出處">《洛基》</td></tr><tr><td data-l="台灣譯名">O.B.／歐羅波洛</td><td data-l="英文">Ouroboros</td><td data-l="出處">《洛基》第二季</td></tr><tr><td data-l="台灣譯名">凱西</td><td data-l="英文">Casey</td><td data-l="出處">《洛基》</td></tr><tr><td data-l="台灣譯名">分鐘小姐</td><td data-l="英文">Miss Minutes</td><td data-l="出處">《洛基》</td></tr><tr><td data-l="台灣譯名">時間變異管理局</td><td data-l="英文">TVA（Time Variance Authority）</td><td data-l="出處">《洛基》</td></tr><tr><td data-l="台灣譯名">希薇</td><td data-l="英文">Sylvie</td><td data-l="出處">《洛基》</td></tr><tr><td data-l="台灣譯名">山姆·威爾森／美國隊長（現任）</td><td data-l="英文">Sam Wilson</td><td data-l="出處">《美國隊長：無畏新世界》</td></tr><tr><td data-l="台灣譯名">巴奇·巴恩斯／酷寒戰士</td><td data-l="英文">Bucky Barnes</td><td data-l="出處">《雷霆特攻隊*》</td></tr><tr><td data-l="台灣譯名">葉蓮娜·貝洛娃</td><td data-l="英文">Yelena Belova</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">約翰·沃克／美國特工</td><td data-l="英文">John Walker / U.S. Agent</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">幽靈</td><td data-l="英文">Ghost</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">阿列西·肖斯塔科夫／紅色守衛者</td><td data-l="英文">Red Guardian</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">巴布·雷諾茲／哨兵</td><td data-l="英文">Bob Reynolds / Sentry</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">舒莉／黑豹</td><td data-l="英文">Shuri</td><td data-l="出處">《黑豹2：瓦干達萬歲》</td></tr><tr><td data-l="台灣譯名">納摩</td><td data-l="英文">Namor</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">恩巴庫</td><td data-l="英文">M'Baku</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">索爾</td><td data-l="英文">Thor</td><td data-l="出處">《雷神索爾》系列</td></tr><tr><td data-l="台灣譯名">愛</td><td data-l="英文">Love</td><td data-l="出處">《雷神索爾：愛與雷霆》</td></tr><tr><td data-l="台灣譯名">汪達·馬克希莫夫／緋紅女巫</td><td data-l="英文">Wanda Maximoff / Scarlet Witch</td><td data-l="出處">《汪達幻視》《奇異博士2》《幻視任務》</td></tr><tr><td data-l="台灣譯名">幻視任務</td><td data-l="英文">VisionQuest</td><td data-l="出處">Disney+ 影集</td></tr><tr><td data-l="台灣譯名">布魯斯·班納／浩克</td><td data-l="英文">Bruce Banner / Hulk</td><td data-l="出處">《終局之戰 加碼重映》</td></tr><tr><td data-l="台灣譯名">卡蘿·丹弗斯／驚奇隊長</td><td data-l="英文">Carol Danvers</td><td data-l="出處">《驚奇隊長》</td></tr><tr><td data-l="台灣譯名">奇異博士／史蒂芬·史傳奇</td><td data-l="英文">Doctor Strange</td><td data-l="出處">《蜘蛛人：重生日》加長版</td></tr><tr><td data-l="台灣譯名">王</td><td data-l="英文">Wong</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">至聖所</td><td data-l="英文">Sanctum Sanctorum</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">蜘蛛人：重生日</td><td data-l="英文">Spider-Man: Brand New Day</td><td data-l="出處">2026 年上映</td></tr><tr><td data-l="台灣譯名">終局之戰 加碼重映</td><td data-l="英文">Avengers: Endgame Encore</td><td data-l="出處">2026 年重映</td></tr></tbody></table><table class="names"><caption>X 戰警宇宙</caption><thead><tr><th scope="col">台灣譯名</th><th scope="col">英文／原名</th><th scope="col">出處</th></tr></thead><tbody><tr><td data-l="台灣譯名">X教授／查爾斯·賽維爾</td><td data-l="英文">Professor X / Charles Xavier</td><td data-l="出處">《X 戰警》系列</td></tr><tr><td data-l="台灣譯名">萬磁王／艾瑞克·藍歇爾</td><td data-l="英文">Magneto / Erik Lehnsherr</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">獨眼龍／史考特·桑瑪斯</td><td data-l="英文">Cyclops / Scott Summers</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">琴·葛雷</td><td data-l="英文">Jean Grey</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">野獸／漢克·麥考伊</td><td data-l="英文">Beast / Hank McCoy</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">夜行者／寇特·華格納</td><td data-l="英文">Nightcrawler / Kurt Wagner</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">魔形女／瑞雯·達克霍姆</td><td data-l="英文">Mystique / Raven</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">金牌手／雷米·勒博</td><td data-l="英文">Gambit / Remy LeBeau</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">哨兵機器人</td><td data-l="英文">Sentinel</td><td data-l="出處">《X 戰警》系列</td></tr><tr><td data-l="台灣譯名">澤維爾天才少年學院</td><td data-l="英文">Xavier's School for Gifted Youngsters</td><td data-l="出處">同上</td></tr></tbody></table><table class="names"><caption>驚奇4超人宇宙</caption><thead><tr><th scope="col">台灣譯名</th><th scope="col">英文／原名</th><th scope="col">出處</th></tr></thead><tbody><tr><td data-l="台灣譯名">驚奇4超人</td><td data-l="英文">Fantastic Four</td><td data-l="出處">《驚奇4超人：第一步》</td></tr><tr><td data-l="台灣譯名">驚奇先生／李德·理查斯</td><td data-l="英文">Mister Fantastic / Reed Richards</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">隱形女／蘇·史東</td><td data-l="英文">Invisible Woman / Sue Storm</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">霹靂火／強尼·史東</td><td data-l="英文">Human Torch / Johnny Storm</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">石頭人／班·格林姆</td><td data-l="英文">The Thing / Ben Grimm</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">富蘭克林·理查斯</td><td data-l="英文">Franklin Richards</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">行星吞噬者</td><td data-l="英文">Galactus</td><td data-l="出處">同上</td></tr><tr><td data-l="台灣譯名">銀色衝浪手／莎拉-巴爾</td><td data-l="英文">Silver Surfer / Shalla-Bal</td><td data-l="出處">同上</td></tr></tbody></table></div>
+
+      <h3>四、哪些是官方、哪些是小說補白</h3>
+      <div class="two-col">
+        <div class="card"><h4>官方素材（有片為證）</h4><ul><li>六下打鐵聲，以及末日博士親手鍛造面具的畫面（《終局之戰 加碼重映》新增片尾）。</li><li>洛基穿著 TVA 制服出現在史蒂夫與佩姬家門口，說「我可以幫你們，你們兩個」（加長版結局）。</li><li>TVA 監測到 Earth-10005 與 Earth-1127 對撞，數字一路跳到三千（加碼重映片尾）。</li><li>末日博士在地下碉堡帶走班納，留下一枚發綠光的拉托維尼亞符文（加碼重映片尾）。</li><li>《幻視任務》片尾：綠光掀開溫達戈爾山的碎石，兜帽人說「緋紅女巫，醒來，你的力量將歸我所有」。</li><li>《蜘蛛人：重生日》加長版片尾：奇異博士逃回至聖所，告訴王班納與丹弗斯已被帶走，綠色傳送門開啟。</li><li>《雷霆特攻隊*》片尾：新復仇者成軍、與山姆爭奪名號，印著 4 的太空船進入大氣層。</li><li>《驚奇4超人：第一步》片尾：末日博士出現在富蘭克林的搖籃邊。</li><li>正式預告：史蒂夫與佩姬的兒子、驚奇4超人前來找他、末日博士「你們每一個人，活的都是偷來的人生」、三名拉托維尼亞女巫、哨兵機器人、獨眼龍說出「To me, my X-Men」、索爾的演說、妙爾尼爾飛向史蒂夫。</li></ul></div>
+        <div class="card"><h4>小說補白（不是電影劇情）</h4><ul><li>史蒂夫兒子的名字、婚後生活、那間白色房子與門鈴的細節。</li><li>洛基與史蒂夫夫婦的完整對話、他「只剩一個晚上」的設定與九小時的期限。</li><li>TVA 值班室的對白、O.B. 的統計數字、分鐘小姐的宣導詞。</li><li>X 學院的棋局與出發前的最後十分鐘、瓦干達湖邊的會面、索爾與愛的小島、汪達的夢與她最後的選擇、班納的日誌、聖所裡的對話。</li><li>所有「為什麼」的動機解釋。電影未必會這樣回答，甚至可能故意不回答。</li></ul></div>
+      </div>
+      <p class="note-box"><b>小說是小說，電影是電影。</b>這篇的任務，是讓你在 12 月 16 日坐進戲院時，看得懂每一顆鏡頭在說什麼；不是替電影把結局說完。真正的答案，留給羅素兄弟。</p>
+    </section>
+
+    <footer class="foot">
+      <span><b>末日降臨</b> ｜《復仇者聯盟：末日崛起》前導小說</span>
+      <span>譯名依台灣官方與常見版本 · 角色與世界觀版權歸 Marvel Studios 所有</span>
+      <span>由 <b>皮哥（Pickle）</b> 設計與部署 · <a href="https://keigo-pages.vercel.app/">keigo-pages</a></span>
+    </footer>
+  </main>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,KEY='doomsday-novel-theme',
+      toggle=document.getElementById('themeToggle'),
+      meta=document.querySelector('meta[name="theme-color"]'),
+      bar=document.getElementById('progressBar'),
+      crumb=document.getElementById('crumbNow'),
+      tocLinks=[].slice.call(document.querySelectorAll('.toc a[data-target]')),
+      chapters=tocLinks.map(function(a){return document.getElementById(a.getAttribute('data-target'));}),
+      drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim'),
+      tocBtn=document.getElementById('tocBtn'),tocClose=document.getElementById('tocClose');
+
+  function themeColor(t){return t==='dark'?'#08090c':'#f5f2ea'}
+  function paint(t){
+    root.setAttribute('data-theme',t);
+    if(meta)meta.setAttribute('content',themeColor(t));
+    if(toggle){
+      var dark=t==='dark';
+      toggle.setAttribute('aria-pressed',dark?'true':'false');
+      toggle.setAttribute('title',dark?'切換為淺色模式（T）':'切換為深色模式（T）');
+      toggle.setAttribute('aria-label',toggle.getAttribute('title'));
+      var lbl=toggle.querySelector('.iconbtn__t');
+      if(lbl)lbl.textContent=dark?'淺色':'深色';
+    }
+  }
+  paint(root.getAttribute('data-theme')==='light'?'light':'dark');
+  function flip(){
+    var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+    paint(next);
+    try{localStorage.setItem(KEY,next)}catch(e){}
+  }
+  if(toggle)toggle.addEventListener('click',flip);
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var tag=(e.target&&e.target.tagName)||'';
+    if(tag==='INPUT'||tag==='TEXTAREA'||(e.target&&e.target.isContentEditable))return;
+    if(e.key==='t'||e.key==='T'){flip()}
+    if(e.key==='Escape'){closeDrawer()}
+  });
+
+  var ticking=false;
+  function onScroll(){
+    if(ticking)return;
+    ticking=true;
+    window.requestAnimationFrame(function(){
+      ticking=false;
+      var doc=document.documentElement,
+          max=doc.scrollHeight-window.innerHeight,
+          y=window.pageYOffset||doc.scrollTop||0,
+          pct=max>0?Math.min(100,Math.max(0,y/max*100)):0;
+      if(bar)bar.style.width=pct.toFixed(2)+'%';
+      var probe=y+(document.querySelector('.topbar').offsetHeight||62)+Math.min(window.innerHeight*.28,240),
+          active=-1;
+      for(var i=0;i<chapters.length;i++){
+        if(chapters[i]&&chapters[i].offsetTop<=probe)active=i;
+      }
+      for(var j=0;j<tocLinks.length;j++){
+        var on=(j===active);
+        if(on!==tocLinks[j].classList.contains('is-active')){
+          tocLinks[j].classList.toggle('is-active',on);
+          if(on)tocLinks[j].setAttribute('aria-current','true');
+          else tocLinks[j].removeAttribute('aria-current');
+        }
+      }
+      if(crumb){
+        if(active>=0){
+          var el=chapters[active],
+              n=el.querySelector('.chapter__no b'),
+              t=el.querySelector('h2');
+          crumb.innerHTML='<b>'+(n?n.textContent:'')+'</b>　'+(t?t.textContent:'');
+        }else{crumb.innerHTML='<b>導讀</b>　進戲院前，先對好這些事'}
+      }
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  onScroll();
+
+  function openDrawer(){if(!drawer)return;drawer.classList.add('is-open');scrim.classList.add('is-open');tocBtn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
+  function closeDrawer(){if(!drawer)return;drawer.classList.remove('is-open');scrim.classList.remove('is-open');if(tocBtn)tocBtn.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+  if(tocBtn)tocBtn.addEventListener('click',openDrawer);
+  if(tocClose)tocClose.addEventListener('click',closeDrawer);
+  if(scrim)scrim.addEventListener('click',closeDrawer);
+  [].slice.call(document.querySelectorAll('.drawer .toc a')).forEach(function(a){a.addEventListener('click',closeDrawer)});
+})();
+</script>
+</body>
+</html>
