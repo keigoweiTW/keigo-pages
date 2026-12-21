@@ -620,7 +620,7 @@ kbd{
 /* ==================================================================
    CAPABILITY DATA — 每週盤點時只改 UPDATED 與 TOOLS
    ================================================================== */
-const UPDATED = '2026-12-14';
+const UPDATED = '2026-12-21';
 
 const CATS = [
   { id: 'search',  name: '搜尋與爬蟲',     icon: '🔎' },
@@ -666,19 +666,19 @@ const TOOLS = [
     cmds: ['翻譯這則 X 長文的全文：<連結>', '幫我看這個人最近的貼文在講什麼、附了哪些影片']
   },
   {
-    id: 'muse-xkit', name: 'Muse XKit · X 免登入搜尋', icon: '🔍', cat: 'search', status: 'ready', isNew: true,
+    id: 'muse-xkit', name: 'Muse XKit · X 免登入搜尋', icon: '🔍', cat: 'search', status: 'ready', isNew: false,
     desc: '純 Python 免登入的 X 搜尋工具：支援關鍵字搜尋（含繁體中文）、討論串與留言抓取、使用者時間線與趨勢查詢，不吃官方 API 的月額度，與 FxTwitter 互補。',
     limit: '僅限公開帳號與公開貼文；免費公開鏡像有時較不穩，整批失敗時會自動切換至備援搜尋。',
     cmds: ['用 XKit 搜尋這幾天 X 上關於 Muse 的中文討論', '幫我抓這個帳號最近幾天的公開時間線重點']
   },
   {
-    id: 'scrapling', name: 'Scrapling 隱身爬蟲', icon: '🕷️', cat: 'search', status: 'ready', isNew: true,
+    id: 'scrapling', name: 'Scrapling 隱身爬蟲', icon: '🕷️', cat: 'search', status: 'ready', isNew: false,
     desc: '專治反爬蟲與 Cloudflare Turnstile 挑戰頁的高階網頁擷取器，能直接繞過防護取得動態頁面內容與乾淨的 Markdown（已實測通過 Cloudflare 挑戰頁）。',
     limit: '僅適用於公開網頁；需透過工作空間專屬腳本執行，遇到需要帳號登入的私人頁面仍無法直接讀取。',
     cmds: ['這頁被 Cloudflare 擋住了，改用 Scrapling 幫我抓下來', '用隱身爬蟲把這篇技術文章轉成重點筆記']
   },
   {
-    id: 'grok-x-search', name: 'Grok X 進階搜尋', icon: '⚡', cat: 'search', status: 'ready', isNew: true,
+    id: 'grok-x-search', name: 'Grok X 進階搜尋', icon: '⚡', cat: 'search', status: 'ready', isNew: false,
     desc: '三層自動接力的 X 即時搜尋工具：優先偵測官方 Grok CLI，未授權時自動接力至內建即時搜尋與免費 XKit 備援，確保社群情報召回不斷線。',
     limit: '官方 Grok CLI 需 SuperGrok／X Premium 訂閱與本人授權；目前本機走內建計費搜尋（每次約 US$0.03）與免費 XKit 雙備援。',
     cmds: ['用 Grok 搜尋模式查一下 X 上今天最熱門的 AI 工具討論', '幫我補強這個關鍵字的 X 即時貼文召回']
@@ -698,13 +698,13 @@ const TOOLS = [
     cmds: ['把這份 40 頁簡報轉成文字，整理每頁重點', '這個 zip 裡的檔案幫我全部讀一遍做成摘要']
   },
   {
-    id: 'invoice-mcp', name: '發票存摺唯讀查詢', icon: '🧾', cat: 'data', status: 'ready', isNew: true,
+    id: 'invoice-mcp', name: '發票存摺唯讀查詢', icon: '🧾', cat: 'data', status: 'ready', isNew: false,
     desc: '串接 invos 官方遠端唯讀介面：可直接查詢雲端發票期別、消費明細清單、總金額統計與自動對獎結果，已實測當期與上期百筆明細瞬間彙整。',
     limit: '唯讀權限，僅供查詢期別、明細與統計，無法修改或捐贈發票；金鑰效期最長 180 天，到期須重新產生。',
     cmds: ['幫我查這期發票存摺總共消費多少、有沒有中獎', '列出上個月發票金額最高的前五筆消費']
   },
   {
-    id: 'jupyter-notebook', name: 'Jupyter Notebook 執行', icon: '📓', cat: 'data', status: 'ready', isNew: true,
+    id: 'jupyter-notebook', name: 'Jupyter Notebook 執行', icon: '📓', cat: 'data', status: 'ready', isNew: false,
     desc: '直接在環境內建立、執行 .ipynb 資料分析筆記本，支援 Python 數據統計與圖表產出一次完成，適合大量數據清洗與視覺化驗證。',
     limit: '受限於雲端工作空間的套件與記憶體容量，無法跑需要獨立 GPU 訓練的大型模型。',
     cmds: ['寫一個 Jupyter Notebook 分析這份 CSV 並畫出趨勢圖', '幫我執行這份 .ipynb 筆記本並把結果圖表傳給我']
@@ -742,22 +742,28 @@ const TOOLS = [
     cmds: ['把這篇文章做成一張資訊圖表', '這段文字看起來很 AI，幫我改得像人寫的', '做一個可以切換期間的互動股價圖']
   },
   {
-    id: 'google-design-kit', name: 'Google 設計與前端指南 ×3', icon: '📐', cat: 'design', status: 'ready', isNew: true,
+    id: 'google-design-kit', name: 'Google 設計與前端指南 ×3', icon: '📐', cat: 'design', status: 'ready', isNew: false,
     desc: '整合 Google 官方設計系統指南、現代網頁工程規範（Modern Web Guidance）與影音生成提示詞套件（GenMedia Prompt Kit），讓網頁視覺層次、排版對比與生圖／影片提示更專業。',
     limit: '屬設計準則與工程檢查規範，本身無額外 API 費用；Veo 影片規範僅含通用導演語言。',
     cmds: ['套用 Google 設計與現代網頁規範，幫我優化這頁的排版與對比', '用 GenMedia 提示詞結構幫我重寫這段生圖描述']
   },
   {
-    id: 'voice-clone-tts', name: 'VoxCPM2 聲音克隆語音', icon: '🗣️', cat: 'design', status: 'ready', isNew: true,
+    id: 'voice-clone-tts', name: 'VoxCPM2 聲音克隆語音', icon: '🗣️', cat: 'design', status: 'ready', isNew: false,
     desc: '免 API Key、免本機 GPU 的繁中語音克隆工具：只要一段 3～10 秒乾淨人聲樣本與一字不差逐字稿，即可克隆音色並念出流暢的繁體中文語音。',
     limit: '依賴公開 Demo 算力，尖峰時段可能需要排隊，無法保證 100% 即時出聲。',
     cmds: ['用這段音檔克隆聲音，幫我念出這段繁中歡迎詞', '幫我把這份講稿轉成自然人聲語音檔']
   },
   {
-    id: 'game-studio', name: 'AI 單頁小遊戲工坊', icon: '🎮', cat: 'design', status: 'ready', isNew: true,
+    id: 'game-studio', name: 'AI 單頁小遊戲工坊', icon: '🎮', cat: 'design', status: 'ready', isNew: false,
     desc: '快速設計並打造單頁 HTML5 互動小遊戲，內建精靈圖／視覺素材規範與自動瀏覽器試玩檢查，確保生成後就能直接打開遊玩。',
     limit: '僅限輕量級網頁單頁小遊戲，不適合開發大型 3D 或複雜連線遊戲。',
     cmds: ['幫我做一個可以手機觸控遊玩的接星星小遊戲', '幫我測試這個小遊戲的網頁操作與得分是否正常']
+  },
+  {
+    id: 'frontend-ui-kit', name: '前端 UI/UX 品質四件套', icon: '💎', cat: 'design', status: 'ready', isNew: true,
+    desc: '整合 19 支互動手感規範（物理緩動與微動畫）、194 組配色與 141 條 UX 準則設計資料庫、2,199 個離線 SVG 圖示（支援中文搜尋），以及無頭 Chromium 搭配 axe-core 4.14.1 無障礙稽核與效能探針，讓網頁與迷你 App 上線前自動檢驗、零違規交付。',
+    limit: '設計資料庫查詢關鍵字限英文；無障礙與效能稽核須使用工作空間無頭瀏覽器環境，純規則與本地運算無額外 API 費用。',
+    cmds: ['做網頁或迷你 App 時套用前端品質四件套並跑無障礙稽核', '幫我搜尋適合理財儀表板的離線 SVG 圖示']
   },
 
   /* ================================================= 開發與部署 */
@@ -780,22 +786,34 @@ const TOOLS = [
     cmds: ['用 Modal 幫我生一張 1024 的商品圖', '把這張照片做成 5 秒的 720p 動態短片']
   },
   {
-    id: 'ponytail', name: 'Ponytail 改版影響檢查', icon: '🎀', cat: 'dev', status: 'ready', isNew: true,
+    id: 'ponytail', name: 'Ponytail 改版影響檢查', icon: '🎀', cat: 'dev', status: 'ready', isNew: false,
     desc: '改動既有網頁或程式前的防呆審查流程：先盤點所有受影響模組、重用既有樣式與元件，避免「改 A 壞 B」的常見陷阱。',
     limit: '純規範與流程檢查（已剔除上游高風險測試腳本），不會自動改寫程式。',
     cmds: ['動手改這支網頁前，先用 Ponytail 流程盤點受影響範圍', '幫我檢查這次改版有沒有重用既有元件或破壞樣式']
   },
   {
-    id: 'skill-creator', name: '技能建立與封裝工坊', icon: '🧰', cat: 'dev', status: 'ready', isNew: true,
+    id: 'skill-creator', name: '技能建立與封裝工坊', icon: '🧰', cat: 'dev', status: 'ready', isNew: false,
     desc: '依照標準規格從零建立、整理並驗證新技能（SKILL.md 與附屬腳本），確保未來擴充工具箱時格式一致且易於維護。',
     limit: '內部開發與封裝規範，建立新工具前仍須先通過安全稽核。',
     cmds: ['把這套流程封裝成一個標準工作空間技能', '檢查這個新技能的結構與說明是否符合規範']
   },
   {
-    id: 'security-kit', name: '安全威脅與防禦檢查 ×2', icon: '🛡️', cat: 'dev', status: 'ready', isNew: true,
+    id: 'security-kit', name: '安全威脅與防禦檢查 ×2', icon: '🛡️', cat: 'dev', status: 'ready', isNew: false,
     desc: '結合「威脅建模（Threat Model）」與「安全最佳實踐（Best Practices）」：網站或迷你應用程式上線前自動模擬濫用路徑、掃描 XSS 與注入風險並給出修補方案。',
     limit: '屬靜態與邏輯安全分析工具，掃出問題後仍需搭配沙箱實測驗證修補成果。',
     cmds: ['幫我用安全檢查工具掃描這個網頁有沒有 XSS 或資料外洩風險', '對這個新系統做一次威脅建模與權限邊界檢查']
+  },
+  {
+    id: 'rust-cli-kit', name: 'Rust 極速檢索與重構工具 ×4', icon: '⚙️', cat: 'dev', status: 'ready', isNew: true,
+    desc: '工作空間新增四款開源加速工具：<b>rg</b>（ripgrep）極速搜尋內容、<b>fd</b> 條件找檔、<b>ast-grep</b> 依語法樹精準批次重構，以及 <b>hyperfine</b> 命令列效能壓測，減少不必要讀檔並提升大型專案分析效率。',
+    limit: '僅於命令列批次檢索、條件找檔、AST 語法樹重構或壓測時呼叫；日常單檔讀取仍優先使用內建工具以節省額度。',
+    cmds: ['用 ast-grep 幫我把整個專案的這段舊函式結構安全重構', '用 hyperfine 壓測這兩支腳本誰跑得比較快']
+  },
+  {
+    id: 'pickle-manager', name: 'Pickle 技能與專案管理器', icon: '🗂️', cat: 'dev', status: 'ready', isNew: true,
+    desc: '全工作空間的唯讀總覽儀表板：將所有已安裝技能、工具、迷你 App、公開網頁、背景排程與外部連線彙整成可搜尋、可篩選的目錄，並標出建議封存或清理的舊暫存項目，方便隨時掌握與斷捨離。',
+    limit: '採唯讀盤點呈現，實際刪除檔案、調整排程或封存項目仍須你確認後才會執行。',
+    cmds: ['打開技能與專案管理器，看看目前有哪些建議封存的舊項目', '幫我把剛裝好的新工具同步更新進專案管理器']
   },
 
   /* ================================================= 自動化與信箱 */
@@ -818,16 +836,28 @@ const TOOLS = [
     cmds: ['我想改用自己的信箱重試 Manus', 'Manus 先擱著不用，從工具箱保留紀錄就好']
   },
   {
-    id: 'mijia-home', name: '米家智慧家庭與家電總控', icon: '🏠', cat: 'auto', status: 'ready', isNew: true,
+    id: 'mijia-home', name: '米家智慧家庭與家電總控', icon: '🏠', cat: 'auto', status: 'ready', isNew: false,
     desc: '同時串接米家中國大陸區與台灣區雙帳號 42 台設備的迷你應用程式：即時檢視通電狀態、逐台開關、耗電統計、一鍵全關與進階設定面板，並具備輸入防護與快取加速。',
     limit: '依賴米家雙區帳號連線；一鍵全關遇到關鍵設備（如門鎖、熱水器、電腦插座）時必須手動勾選確認才會放行。',
     cmds: ['打開米家家電總控，幫我看看現在哪些設備還開著', '把客廳除濕機關掉，順便看一下今天總耗電']
   },
   {
-    id: 'intel-hub', name: '情報中心 · Muse × Pickle', icon: '🛰️', cat: 'auto', status: 'ready', isNew: true,
-    desc: '每日 08:00 與 16:00 自動巡邏 X、Threads、Facebook 的實戰案例，自動過濾廣告與已安裝工具、100 分制評分（≥80 分收錄）、譯成台灣繁中並附一鍵複製 Prompt 與交辦按鈕，右上角支援 ↻ 手動立即巡邏。',
+    id: 'intel-hub', name: '情報中心 · Muse × Pickle', icon: '🛰️', cat: 'auto', status: 'ready', isNew: false,
+    desc: '每日 16:00 自動巡邏 X、Threads、Facebook 的實戰案例，自動過濾廣告與已安裝工具、100 分制評分（≥80 分收錄）、譯成台灣繁中並附一鍵複製 Prompt 與交辦按鈕，右上角支援 ↻ 手動立即巡邏。',
     limit: '僅追蹤 X、Threads、Facebook 公開案例；若部分貼文未公開互動數，會如實標註「案例庫收錄」而不強行推估。',
     cmds: ['立即執行各平台情報巡邏更新', '打開情報中心，幫我挑今天最高分的兩個用法來套用']
+  },
+  {
+    id: 'stream-radar', name: '四大平台追影雷達', icon: '🎬', cat: 'auto', status: 'ready', isNew: true,
+    desc: '整合 Netflix、Disney+、HBO Max、MyVideo 四大串流平台的追劇迷你應用程式：同步各平台台灣熱門電影／影集排行、即將上架與到期提醒，片名、劇名與演職員一律台灣繁體中文在地化，支援一鍵查片在哪看。',
+    limit: '目前台灣熱門榜單與片單以四平台公開頁面與串流資料庫為主，不含未公開的個人觀看紀錄同步。',
+    cmds: ['打開追影雷達，看看這週 Netflix 和 HBO Max 有什麼熱門新片', '幫我查這部片現在台灣哪個串流平台看得到']
+  },
+  {
+    id: 'richart-navigator', name: 'Richart 卡 7+1 權益全攻略', icon: '💳', cat: 'auto', status: 'ready', isNew: true,
+    desc: '專屬的台新 Richart 卡權益試算與切換指南迷你應用程式：內建各方案回饋率試算、指定通路搜尋、假日刷倒數與達檻禮計算，並搭配每週一 09:30 自動比對台新官網公告，有實質變動才通知。',
+    limit: '回饋率與通路名單以台新銀行官網文字版公告為準，部分活動（如 Chill刷、Q4 領券）有期間上限。',
+    cmds: ['打開 Richart 權益攻略，幫我試算這筆消費該切哪個方案', '這個通路刷 Richart 卡有 3.3% 回饋嗎？']
   },
 
   /* ============================================== 已連帳號與裝置 */
